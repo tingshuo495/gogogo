@@ -1,0 +1,3528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店收款决策报表 - 海典数字医药</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">
+                    <span class="logo-blue">HYDEE</span>
+                    <span class="logo-gray">海典数字医药</span>
+                </h1>
+                <nav class="top-nav">
+                    <ul>
+                        <li class="active">决策报表</li>
+                        <li>零售明细</li>
+                        <li>采购合同</li>
+                        <li>采购计划</li>
+                        <li>配送单</li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="breadcrumb">
+                    <span>&lt;</span>
+                    <span>&gt;</span>
+                    <span>...</span>
+                </div>
+                <div class="search">
+                    <input type="text" placeholder="搜索功能名称...">
+                </div>
+                <div class="user-info">
+                    <span class="notification">59</span>
+                    <span class="user-name">中国大药房六...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main">
+            <!-- 左侧导航菜单 -->
+            <aside class="sidebar">
+                <!-- 主菜单 -->
+                <div class="main-menu">
+                    <ul>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon home-icon"></span>
+                                <span class="menu-text">首页</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon settings-icon"></span>
+                                <span class="menu-text">设置</span>
+                            </a>
+                        </li>
+                        <li class="menu-item active">
+                            <a href="#">
+                                <span class="menu-icon retail-icon"></span>
+                                <span class="menu-text">报表中心</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon marketing-icon"></span>
+                                <span class="menu-text">营销</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon member-icon"></span>
+                                <span class="menu-text">会员</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon data-icon"></span>
+                                <span class="menu-text">数据</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon purchase-icon"></span>
+                                <span class="menu-text">采购</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon inventory-icon"></span>
+                                <span class="menu-text">库存</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon distribution-icon"></span>
+                                <span class="menu-text">配调</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <span class="menu-icon price-icon"></span>
+                                <span class="menu-text">价格</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 子菜单 -->
+                <div class="sub-menu">
+                    <div class="sub-menu-header">
+                        <h3>报表中心</h3>
+                    </div>
+                    <ul>
+                        <li class="sub-menu-item has-submenu active">
+                            <a href="#">
+                                <span>零售报表</span>
+                                <span class="submenu-arrow">▼</span>
+                            </a>
+                            <ul class="sub-submenu">
+                                <li class="sub-submenu-item active">
+                                    <a href="#">门店收款决策报表</a>
+                                </li>
+                                <li class="sub-submenu-item">
+                                    <a href="#" data-page="store-sales-task">门店销售任务情况报表</a>
+                                </li>
+                                <li class="sub-submenu-item">
+                                    <a href="#">零售明细</a>
+                                </li>
+                                <li class="sub-submenu-item">
+                                    <a href="#" data-page="test-page">销售同比环比查询</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sub-menu-item has-submenu">
+                            <a href="#">
+                                <span>销售报表</span>
+                                <span class="submenu-arrow">▼</span>
+                            </a>
+                            <ul class="sub-submenu">
+                                <li class="sub-submenu-item">
+                                    <a href="#">销售概览</a>
+                                </li>
+                                <li class="sub-submenu-item">
+                                    <a href="#">销售明细</a>
+                                </li>
+                                <li class="sub-submenu-item">
+                                    <a href="#">销售趋势</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sub-menu-item has-submenu">
+                            <a href="#">
+                                <span>会员报表</span>
+                                <span class="submenu-arrow">▼</span>
+                            </a>
+                            <ul class="sub-submenu">
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- 主内容区 -->
+            <main class="content">
+                <!-- 门店收款决策报表页面 -->
+                <div id="store-receipt-report" class="page-content active">
+                    <div class="content-header">
+                        <h2>门店收款决策报表</h2>
+                        <div class="header-actions">
+                            <a href="#" class="btn" style="display: none;">打印</a>
+                        </div>
+                    </div>
+
+                    <!-- 筛选条件 -->
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-item">
+                                <label>业务机构：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="北京旗舰店">
+                                            <span class="option-code">BJSQJD</span>
+                                            <span class="option-name">北京旗舰店</span>
+                                        </div>
+                                        <div class="select-option" data-value="上海中心店">
+                                            <span class="option-code">SHZXD</span>
+                                            <span class="option-name">上海中心店</span>
+                                        </div>
+                                        <div class="select-option" data-value="广州天河店">
+                                            <span class="option-code">GZTXD</span>
+                                            <span class="option-name">广州天河店</span>
+                                        </div>
+                                        <div class="select-option" data-value="华北区域中心">
+                                            <span class="option-code">HBQYZ</span>
+                                            <span class="option-name">华北区域中心</span>
+                                        </div>
+                                        <div class="select-option" data-value="华东区域中心">
+                                            <span class="option-code">HDQYZ</span>
+                                            <span class="option-name">华东区域中心</span>
+                                        </div>
+                                        <div class="select-option" data-value="华南区域中心">
+                                            <span class="option-code">HQYQZ</span>
+                                            <span class="option-name">华南区域中心</span>
+                                        </div>
+                                        <div class="select-option" data-value="旗舰店">
+                                            <span class="option-code">QJD</span>
+                                            <span class="option-name">旗舰店</span>
+                                        </div>
+                                        <div class="select-option" data-value="中心店">
+                                            <span class="option-code">ZXD</span>
+                                            <span class="option-name">中心店</span>
+                                        </div>
+                                        <div class="select-option" data-value="社区店">
+                                            <span class="option-code">SQD</span>
+                                            <span class="option-name">社区店</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item">
+                                <label>收银员：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="张三">
+                                            <span class="option-code">001</span>
+                                            <span class="option-name">张三</span>
+                                        </div>
+                                        <div class="select-option" data-value="李四">
+                                            <span class="option-code">002</span>
+                                            <span class="option-name">李四</span>
+                                        </div>
+                                        <div class="select-option" data-value="王五">
+                                            <span class="option-code">003</span>
+                                            <span class="option-name">王五</span>
+                                        </div>
+                                        <div class="select-option" data-value="赵六">
+                                            <span class="option-code">004</span>
+                                            <span class="option-name">赵六</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item">
+                                <label>企业编码：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="10010001">
+                                            <span class="option-code">10010001</span>
+                                            <span class="option-name">北京分公司</span>
+                                        </div>
+                                        <div class="select-option" data-value="10010002">
+                                            <span class="option-code">10010002</span>
+                                            <span class="option-name">上海分公司</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item">
+                                <label>付款方式：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="现金">
+                                            <span class="option-code">001</span>
+                                            <span class="option-name">现金</span>
+                                        </div>
+                                        <div class="select-option" data-value="银行卡">
+                                            <span class="option-code">002</span>
+                                            <span class="option-name">银行卡</span>
+                                        </div>
+                                        <div class="select-option" data-value="支付宝">
+                                            <span class="option-code">003</span>
+                                            <span class="option-name">支付宝</span>
+                                        </div>
+                                        <div class="select-option" data-value="微信支付">
+                                            <span class="option-code">004</span>
+                                            <span class="option-name">微信支付</span>
+                                        </div>
+                                        <div class="select-option" data-value="支票">
+                                            <span class="option-code">005</span>
+                                            <span class="option-name">支票</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item date-range-picker">
+                                <label>会计日：</label>
+                                <div class="date-picker-container">
+                                    <div class="date-range-input">
+                                        <input type="text" class="date-range-value" placeholder="请选择日期范围">
+                                        <span class="calendar-icon">📅</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="date-picker-popup">
+                                        <div class="date-picker-header">
+                                            <div class="date-inputs">
+                                                <input type="text" class="start-date" placeholder="开始日期">
+                                                <input type="text" class="start-time" placeholder="开始时间">
+                                                <input type="text" class="end-date" placeholder="结束日期">
+                                                <input type="text" class="end-time" placeholder="结束时间">
+                                            </div>
+                                        </div>
+                                        <div class="calendar-container">
+                                            <div class="calendar">
+                                                <div class="calendar-header">
+                                                    <span class="prev-month">&lt;&lt;</span>
+                                                    <span class="month-year">2026年3月</span>
+                                                    <span class="next-month">&gt;&gt;</span>
+                                                </div>
+                                                <div class="calendar-body">
+                                                    <div class="weekdays">
+                                                        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                                                    </div>
+                                                    <div class="days">
+                                                        <span class="other-month">22</span><span class="other-month">23</span><span class="other-month">24</span><span class="other-month">25</span><span class="other-month">26</span><span class="other-month">27</span><span class="other-month">28</span>
+                                                        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                                                        <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                                                        <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                                                        <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                                                        <span>29</span><span class="selected">30</span><span class="selected">31</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="calendar">
+                                                <div class="calendar-header">
+                                                    <span class="prev-month">&lt;&lt;</span>
+                                                    <span class="month-year">2026年4月</span>
+                                                    <span class="next-month">&gt;&gt;</span>
+                                                </div>
+                                                <div class="calendar-body">
+                                                    <div class="weekdays">
+                                                        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                                                    </div>
+                                                    <div class="days">
+                                                        <span class="other-month">29</span><span class="other-month">30</span><span class="other-month">31</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                                                        <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+                                                        <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+                                                        <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+                                                        <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>1</span><span>2</span>
+                                                        <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="date-picker-footer">
+                                            <button class="confirm-btn">确定</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-row">
+                            <div class="filter-actions">
+                                <button class="btn-primary">查询</button>
+                                <button class="btn-secondary">重置</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 左侧区域和数据表格区域 -->
+                    <div class="content-main">
+                        <!-- 左侧区域 -->
+                        <div class="left-section">
+                            <div class="comparison-section">
+                                <button class="comparison-button" id="store-receipt-comparison-btn">对比分析</button>
+                                <div class="comparison-filters">
+                                    <input type="text" placeholder="筛选过滤">
+                                    <div class="filter-options sub-query-conditions">
+                                        <span class="sub-query-label">子查询条件：</span>
+                                        <label><input type="checkbox"> 分公司</label>
+                                        <label><input type="checkbox"> 业务机构</label>
+                                        <label><input type="checkbox"> 收银员</label>
+                                        <label><input type="checkbox"> 会计日</label>
+                                        <label><input type="checkbox"> 收款方式</label>
+                                        <label><input type="checkbox"> 机构类型分组</label>
+                                        <label>...</label>
+                                    </div>
+                                </div>
+                                <!-- 对比分析查询条件显示区域 -->
+                                <div class="comparison-conditions" id="comparison-conditions" style="display: none;">
+                                    <div class="conditions-header">
+                                        <h4>当前对比分析条件</h4>
+                                        <button class="clear-conditions" style="display: none;">清除</button>
+                                    </div>
+                                    <div class="conditions-content">
+                                        <!-- 对比分析条件将在这里显示 -->
+                                        <div class="no-conditions">暂无对比分析条件</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 数据表格区域 -->
+                        <div class="right-section">
+                            <div class="table-section">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>序号</th>
+                                            <th>会计日</th>
+                                            <th>会计月</th>
+                                            <th>企业编码</th>
+                                            <th>企业名称</th>
+                                            <th>业务机构编码</th>
+                                            <th>业务机构名称</th>
+                                            <th>收款方式</th>
+                                            <th>收银员</th>
+                                            <th>兑换损失</th>
+                                            <th>收款金额</th>
+                                            <th>占比</th>
+                                            <th>操作</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- 分公司示例数据 -->
+                                        <tr>
+                                            <td>1</td>
+                                            <td>2026-03-28</td>
+                                            <td>2026-03</td>
+                                            <td>10010001</td>
+                                            <td>北京分公司</td>
+                                            <td>2001</td>
+                                            <td>北京旗舰店</td>
+                                            <td>支付宝</td>
+                                            <td>张三</td>
+                                            <td>8.50</td>
+                                            <td>158000</td>
+                                            <td>35.2</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>2026-03-29</td>
+                                            <td>2026-03</td>
+                                            <td>10010002</td>
+                                            <td>上海分公司</td>
+                                            <td>2002</td>
+                                            <td>上海中心店</td>
+                                            <td>微信支付</td>
+                                            <td>李四</td>
+                                            <td>12.30</td>
+                                            <td>125000</td>
+                                            <td>27.9</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>2026-03-30</td>
+                                            <td>2026-03</td>
+                                            <td>10010001</td>
+                                            <td>北京分公司</td>
+                                            <td>2003</td>
+                                            <td>广州天河店</td>
+                                            <td>银行卡</td>
+                                            <td>王五</td>
+                                            <td>9.70</td>
+                                            <td>98000</td>
+                                            <td>21.9</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <!-- 业务机构示例数据 -->
+                                        <tr>
+                                            <td>4</td>
+                                            <td>2026-03-28</td>
+                                            <td>2026-03</td>
+                                            <td>10010002</td>
+                                            <td>上海分公司</td>
+                                            <td>3001</td>
+                                            <td>华北区域中心</td>
+                                            <td>现金</td>
+                                            <td>赵六</td>
+                                            <td>15.20</td>
+                                            <td>85000</td>
+                                            <td>18.9</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>2026-03-29</td>
+                                            <td>2026-03</td>
+                                            <td>10010001</td>
+                                            <td>北京分公司</td>
+                                            <td>3002</td>
+                                            <td>华东区域中心</td>
+                                            <td>支付宝</td>
+                                            <td>张三</td>
+                                            <td>10.80</td>
+                                            <td>72000</td>
+                                            <td>16.1</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>2026-03-30</td>
+                                            <td>2026-03</td>
+                                            <td>10010002</td>
+                                            <td>上海分公司</td>
+                                            <td>3003</td>
+                                            <td>华南区域中心</td>
+                                            <td>微信支付</td>
+                                            <td>李四</td>
+                                            <td>13.50</td>
+                                            <td>65000</td>
+                                            <td>14.5</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <!-- 收款方式示例数据 -->
+                                        <tr>
+                                            <td>7</td>
+                                            <td>2026-03-28</td>
+                                            <td>2026-03</td>
+                                            <td>10010001</td>
+                                            <td>北京分公司</td>
+                                            <td>4001</td>
+                                            <td>旗舰店</td>
+                                            <td>银行卡</td>
+                                            <td>王五</td>
+                                            <td>5.20</td>
+                                            <td>58000</td>
+                                            <td>13.0</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>2026-03-29</td>
+                                            <td>2026-03</td>
+                                            <td>10010002</td>
+                                            <td>上海分公司</td>
+                                            <td>4002</td>
+                                            <td>中心店</td>
+                                            <td>支票</td>
+                                            <td>赵六</td>
+                                            <td>7.80</td>
+                                            <td>45000</td>
+                                            <td>10.0</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>2026-03-30</td>
+                                            <td>2026-03</td>
+                                            <td>10010001</td>
+                                            <td>北京分公司</td>
+                                            <td>4003</td>
+                                            <td>社区店</td>
+                                            <td>现金</td>
+                                            <td>张三</td>
+                                            <td>6.50</td>
+                                            <td>32000</td>
+                                            <td>7.1</td>
+                                            <td><a href="#" class="drill-down">钻取分析</a></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- 分页 -->
+                            <div class="pagination">
+                                <span>共 800 条</span>
+                                <div class="page-numbers">
+                                    <a href="#" class="prev">&lt;</a>
+                                    <a href="#" class="active">1</a>
+                                    <a href="#">2</a>
+                                    <a href="#">3</a>
+                                    <a href="#">4</a>
+                                    <span>...</span>
+                                    <a href="#">24</a>
+                                    <a href="#" class="next">&gt;</a>
+                                </div>
+                                <div class="page-size">
+                                    <select>
+                                        <option>10条/页</option>
+                                        <option>20条/页</option>
+                                        <option>50条/页</option>
+                                    </select>
+                                </div>
+                                <div class="go-to-page">
+                                    <span>跳至</span>
+                                    <input type="text" size="3">
+                                    <span>页</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 门店销售任务情况报表页面 -->
+                <div id="store-sales-task" class="page-content">
+                    <div class="content-header">
+                        <h2>门店销售任务情况报表</h2>
+                        <div class="header-actions">
+                            <a href="#" class="btn" style="display: none;">打印</a>
+                        </div>
+                    </div>
+
+                    <!-- 筛选条件 -->
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-item">
+                                <label>年度：</label>
+                                <select id="year-select">
+                                    <!-- 动态生成年度选项 -->
+                                </select>
+                            </div>
+                            <div class="filter-item">
+                                <label>业务机构：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="北京分公司">
+                                            <span class="option-code">1001</span>
+                                            <span class="option-name">北京分公司</span>
+                                        </div>
+                                        <div class="select-option" data-value="上海分公司">
+                                            <span class="option-code">1002</span>
+                                            <span class="option-name">上海分公司</span>
+                                        </div>
+                                        <div class="select-option" data-value="广州分公司">
+                                            <span class="option-code">1003</span>
+                                            <span class="option-name">广州分公司</span>
+                                        </div>
+                                        <div class="select-option" data-value="华北区域中心">
+                                            <span class="option-code">HBQYZ</span>
+                                            <span class="option-name">华北区域中心</span>
+                                        </div>
+                                        <div class="select-option" data-value="华东区域中心">
+                                            <span class="option-code">HDQYZ</span>
+                                            <span class="option-name">华东区域中心</span>
+                                        </div>
+                                        <div class="select-option" data-value="华南区域中心">
+                                            <span class="option-code">HQYQZ</span>
+                                            <span class="option-name">华南区域中心</span>
+                                        </div>
+                                        <div class="select-option" data-value="西南区域中心">
+                                            <span class="option-code">XNQYZ</span>
+                                            <span class="option-name">西南区域中心</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-actions">
+                                <button class="btn-primary">查询</button>
+                                <button class="btn-secondary">重置</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 主内容区域 -->
+                    <div class="content-main store-sales-task-content">
+                        <!-- 左侧一级明细 -->
+                        <div class="left-section">
+                            <div class="table-section">
+                                <div class="table-header">
+                                    <h3>月度销售任务情况</h3>
+                                </div>
+                                <div class="table-container">
+                                    <table id="left-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>业务机构</th>
+                                                <th>月份</th>
+                                                <th>销售目标(元)</th>
+                                                <th>销售金额(元)</th>
+                                                <th>销售完成率</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 测试数据 -->
+                                            <tr class="selected">
+                                                <td>1</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年1月</td>
+                                                <td>0.00</td>
+                                                <td>1076.03</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年2月</td>
+                                                <td>0.00</td>
+                                                <td>196.60</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年3月</td>
+                                                <td>0.00</td>
+                                                <td>26241.89</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年4月</td>
+                                                <td>0.00</td>
+                                                <td>144.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年5月</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>6</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年6月</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>7</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年7月</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>8</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年8月</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>9</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年9月</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>10</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年10月</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>11</td>
+                                                <td>北京分公司</td>
+                                                <td>2026年11月</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                            <td>12</td>
+                                            <td>北京分公司</td>
+                                            <td>2026年12月</td>
+                                            <td>0.00</td>
+                                            <td>0.00</td>
+                                            <td>0.00%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>13</td>
+                                            <td>西南区域中心</td>
+                                            <td>2026年1月</td>
+                                            <td>50000.00</td>
+                                            <td>45000.00</td>
+                                            <td>90.00%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>14</td>
+                                            <td>西南区域中心</td>
+                                            <td>2026年2月</td>
+                                            <td>50000.00</td>
+                                            <td>48000.00</td>
+                                            <td>96.00%</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="table-footer">
+                                    <div class="total-row">
+                                        <span>合计</span>
+                                        <span>0.00</span>
+                                        <span>29324.32</span>
+                                        <span>0.00%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 右侧明细区域 -->
+                        <div class="right-section">
+                            <!-- 右上明细 -->
+                            <div class="table-section">
+                                <div class="table-header">
+                                    <h3>每日销售任务情况</h3>
+                                </div>
+                                <div class="table-container">
+                                    <table id="top-right-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>日期</th>
+                                                <th>销售目标(元)</th>
+                                                <th>销售金额(元)</th>
+                                                <th>销售完成率</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 测试数据 -->
+                                            <tr class="selected">
+                                                <td>1</td>
+                                                <td>2026-01-01</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>2026-01-02</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>2026-01-03</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>2026-01-04</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>2026-01-05</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>6</td>
+                                                <td>2026-01-06</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>7</td>
+                                                <td>2026-01-07</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>8</td>
+                                                <td>2026-01-08</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>9</td>
+                                                <td>2026-01-09</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>10</td>
+                                                <td>2026-01-10</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>11</td>
+                                                <td>2026-01-11</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>12</td>
+                                                <td>2026-01-12</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <!-- 右下明细 -->
+                            <div class="table-section">
+                                <div class="table-container">
+                                    <table id="bottom-right-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>营业员</th>
+                                                <th>销售目标(元)</th>
+                                                <th>销售金额(元)</th>
+                                                <th>销售完成率</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 测试数据 -->
+                                            <tr>
+                                                <td>0</td>
+                                                <td>总计</td>
+                                                <td>0.00</td>
+                                                <td>0.00</td>
+                                                <td>0.00%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="retail-detail" class="page-content">
+                    <div class="content-header">
+                        <h2>零售明细</h2>
+                        <div class="header-actions">
+                            <button class="btn" id="advanced-query-btn">高级查询</button>
+                            <div class="btn-dropdown">
+                                <button class="btn dropdown-toggle" id="export-btn">
+                                    导出 <span class="dropdown-arrow">▼</span>
+                                </button>
+                                <div class="dropdown-menu" id="export-dropdown">
+                                    <a href="#" class="dropdown-item" id="export-data">导出数据</a>
+                                    <a href="#" class="dropdown-item" id="view-export-records">查看导出记录</a>
+                                    <a href="#" class="dropdown-item" id="export-field-settings">导出字段设置</a>
+                                </div>
+                            </div>
+                            <a href="#" class="btn" style="display: none;">打印</a>
+                        </div>
+                    </div>
+
+                    <!-- 筛选条件 -->
+                    <div class="filter-section">
+                        <div class="filter-content">
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label>业务机构：</label>
+                                    <div class="multi-select">
+                                        <div class="multi-select-input">
+                                            <span class="placeholder">请选择</span>
+                                            <span class="clear-btn">×</span>
+                                        </div>
+                                        <div class="multi-select-dropdown">
+                                            <div class="select-option select-all">选择全部</div>
+                                            <div class="select-option" data-value="北京分公司">
+                                                <span class="option-code">1001</span>
+                                                <span class="option-name">北京分公司</span>
+                                            </div>
+                                            <div class="select-option" data-value="上海分公司">
+                                                <span class="option-code">1002</span>
+                                                <span class="option-name">上海分公司</span>
+                                            </div>
+                                            <div class="select-option" data-value="广州分公司">
+                                                <span class="option-code">1003</span>
+                                                <span class="option-name">广州分公司</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="filter-item">
+                                    <label>销售单号：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入销售单号">
+                                </div>
+                                <div class="filter-item">
+                                    <label>商品编码：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入商品编码">
+                                </div>
+                                <div class="filter-item">
+                                    <label>商品名称：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入商品名称">
+                                </div>
+                            </div>
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label>会员卡号：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入会员卡号">
+                                </div>
+                                <div class="filter-item date-range-picker">
+                                    <label>会计日：</label>
+                                    <div class="date-picker-container">
+                                        <div class="date-range-input">
+                                            <input type="text" class="date-range-value" placeholder="请选择日期范围">
+                                            <span class="calendar-icon">📅</span>
+                                            <span class="clear-btn">×</span>
+                                        </div>
+                                        <div class="date-picker-popup">
+                                            <div class="date-picker-header">
+                                                <div class="date-inputs">
+                                                    <input type="text" class="start-date" placeholder="开始日期">
+                                                    <input type="text" class="start-time" placeholder="开始时间">
+                                                    <input type="text" class="end-date" placeholder="结束日期">
+                                                    <input type="text" class="end-time" placeholder="结束时间">
+                                                </div>
+                                            </div>
+                                            <div class="calendar-container">
+                                                <div class="calendar">
+                                                    <div class="calendar-header">
+                                                        <span class="prev-month">&lt;&lt;</span>
+                                                        <span class="month-year">2026年3月</span>
+                                                        <span class="next-month">&gt;&gt;</span>
+                                                    </div>
+                                                    <div class="calendar-body">
+                                                        <div class="weekdays">
+                                                            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                                                        </div>
+                                                        <div class="days">
+                                                            <span class="other-month">22</span><span class="other-month">23</span><span class="other-month">24</span><span class="other-month">25</span><span class="other-month">26</span><span class="other-month">27</span><span class="other-month">28</span>
+                                                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                                                            <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                                                            <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                                                            <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                                                            <span>29</span><span class="selected">30</span><span class="selected">31</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="calendar">
+                                                    <div class="calendar-header">
+                                                        <span class="prev-month">&lt;&lt;</span>
+                                                        <span class="month-year">2026年4月</span>
+                                                        <span class="next-month">&gt;&gt;</span>
+                                                    </div>
+                                                    <div class="calendar-body">
+                                                        <div class="weekdays">
+                                                            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                                                        </div>
+                                                        <div class="days">
+                                                            <span class="other-month">29</span><span class="other-month">30</span><span class="other-month">31</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                                                            <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+                                                            <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+                                                            <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+                                                            <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>1</span><span>2</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="date-picker-footer">
+                                                <button class="btn btn-primary">确定</button>
+                                                <button class="btn">取消</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="filter-actions">
+                                    <a href="#" class="btn btn-primary">查询</a>
+                                    <a href="#" class="btn">重置</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 数据表格 -->
+                    <div class="table-section" style="overflow: auto;">
+                        <div class="table-header">
+                            <div class="table-info">
+                                <span>共 <strong id="total-count">0</strong> 条记录</span>
+                            </div>
+                        </div>
+                        <div class="table-container" style="overflow: auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>业务机构编码</th>
+                                        <th>业务机构名称</th>
+                                        <th>销售单号</th>
+                                        <th>会计日</th>
+                                        <th>会员卡号</th>
+                                        <th>会员姓名</th>
+                                        <th>结算时间</th>
+                                        <th>商品编码</th>
+                                        <th>商品名称</th>
+                                        <th>规格</th>
+                                        <th>生产企业</th>
+                                        <th>产地</th>
+                                        <th>单位</th>
+                                        <th>上市许可持有人</th>
+                                        <th>剂型</th>
+                                        <th>批准文号</th>
+                                        <th>数量</th>
+                                        <th>生产批号</th>
+                                        <th>有效期至</th>
+                                        <th>货位</th>
+                                        <th>实价金额</th>
+                                        <th>进价</th>
+                                        <th>成本金额</th>
+                                        <th>毛利</th>
+                                        <th>毛利率</th>
+                                        <th>标准数量</th>
+                                        <th>标准实价</th>
+                                        <th>拆零数量</th>
+                                        <th>组剂数</th>
+                                        <th>让利比率</th>
+                                        <th>销项税率</th>
+                                        <th>进项税率</th>
+                                        <th>无税销售额</th>
+                                        <th>无税成本额</th>
+                                        <th>无税毛利率</th>
+                                        <th>营业员</th>
+                                        <th>供应商编码</th>
+                                        <th>供应商名称</th>
+                                        <th>商品库存</th>
+                                        <th>通用名</th>
+                                        <th class="settings-column">
+                                            <span class="settings-icon" id="column-settings-btn">⚙️</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="retail-detail-table-body">
+                                    <!-- 测试数据行 -->
+                                    <tr>
+                                        <td>1</td>
+                                        <td>1001</td>
+                                        <td>北京分公司</td>
+                                        <td>S20260401001</td>
+                                        <td>2026-04-01</td>
+                                        <td>VIP001</td>
+                                        <td>张三</td>
+                                        <td>2026-04-01 10:00:00</td>
+                                        <td>P001</td>
+                                        <td>感冒灵颗粒</td>
+                                        <td>10g*9袋</td>
+                                        <td>三九医药</td>
+                                        <td>广东</td>
+                                        <td>盒</td>
+                                        <td>三九医药股份有限公司</td>
+                                        <td>颗粒剂</td>
+                                        <td>国药准字Z44021940</td>
+                                        <td>2</td>
+                                        <td>20260101</td>
+                                        <td>2029-01-01</td>
+                                        <td>A01</td>
+                                        <td>30.00</td>
+                                        <td>15.00</td>
+                                        <td>30.00</td>
+                                        <td>15.00</td>
+                                        <td>50.00%</td>
+                                        <td>2</td>
+                                        <td>15.00</td>
+                                        <td>0</td>
+                                        <td>1</td>
+                                        <td>0.00%</td>
+                                        <td>13%</td>
+                                        <td>13%</td>
+                                        <td>26.55</td>
+                                        <td>13.27</td>
+                                        <td>50.00%</td>
+                                        <td>李四</td>
+                                        <td>S001</td>
+                                        <td>三九医药供应商</td>
+                                        <td>100</td>
+                                        <td>感冒灵</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>1002</td>
+                                        <td>上海分公司</td>
+                                        <td>S20260401002</td>
+                                        <td>2026-04-01</td>
+                                        <td>VIP002</td>
+                                        <td>李四</td>
+                                        <td>2026-04-01 11:00:00</td>
+                                        <td>P002</td>
+                                        <td>布洛芬缓释胶囊</td>
+                                        <td>0.3g*20粒</td>
+                                        <td>中美天津史克</td>
+                                        <td>天津</td>
+                                        <td>盒</td>
+                                        <td>中美天津史克制药有限公司</td>
+                                        <td>胶囊剂</td>
+                                        <td>国药准字H10900089</td>
+                                        <td>1</td>
+                                        <td>20260201</td>
+                                        <td>2029-02-01</td>
+                                        <td>B01</td>
+                                        <td>25.00</td>
+                                        <td>12.50</td>
+                                        <td>12.50</td>
+                                        <td>12.50</td>
+                                        <td>50.00%</td>
+                                        <td>1</td>
+                                        <td>25.00</td>
+                                        <td>0</td>
+                                        <td>1</td>
+                                        <td>0.00%</td>
+                                        <td>13%</td>
+                                        <td>13%</td>
+                                        <td>22.12</td>
+                                        <td>11.06</td>
+                                        <td>50.00%</td>
+                                        <td>王五</td>
+                                        <td>S002</td>
+                                        <td>中美天津史克供应商</td>
+                                        <td>50</td>
+                                        <td>布洛芬</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 会员销售明细页面 -->
+                <div id="member-sales-detail" class="page-content">
+                    <div class="content-header">
+                        <h2>会员销售明细</h2>
+                        <div class="header-actions">
+                            <a href="#" class="btn">高级查询</a>
+                            <a href="#" class="btn">导出</a>
+                            <a href="#" class="btn" style="display: none;">打印</a>
+                        </div>
+                    </div>
+
+                    <!-- 筛选条件 -->
+                    <div class="filter-section">
+                        <div class="filter-content">
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label>会员卡号：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入会员卡号">
+                                </div>
+                                <div class="filter-item">
+                                    <label>会员姓名：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入会员姓名">
+                                </div>
+                                <div class="filter-item">
+                                    <label>销售单号：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入销售单号">
+                                </div>
+                                <div class="filter-item">
+                                    <label>商品编码：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入商品编码">
+                                </div>
+                            </div>
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label>商品名称：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入商品名称">
+                                </div>
+                                <div class="filter-item">
+                                    <label>销售日期：</label>
+                                    <input type="date" class="filter-input">
+                                </div>
+                                <div class="filter-actions">
+                                    <a href="#" class="btn btn-primary">查询</a>
+                                    <a href="#" class="btn">重置</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 数据表格 -->
+                    <div class="table-section" style="overflow: auto;">
+                        <div class="table-header">
+                            <div class="table-info">
+                                <span>共 <strong id="total-count">0</strong> 条记录</span>
+                            </div>
+                        </div>
+                        <div class="table-container" style="overflow: auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>会员卡号</th>
+                                        <th>会员姓名</th>
+                                        <th>会员等级</th>
+                                        <th>销售单号</th>
+                                        <th>销售日期</th>
+                                        <th>商品编码</th>
+                                        <th>商品名称</th>
+                                        <th>规格</th>
+                                        <th>数量</th>
+                                        <th>单价</th>
+                                        <th>金额</th>
+                                        <th>积分</th>
+                                        <th>营业员</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="member-sales-detail-table-body">
+                                    <!-- 测试数据行 -->
+                                    <tr>
+                                        <td>1</td>
+                                        <td>VIP001</td>
+                                        <td>张三</td>
+                                        <td>黄金会员</td>
+                                        <td>S20260401001</td>
+                                        <td>2026-04-01</td>
+                                        <td>P001</td>
+                                        <td>感冒灵颗粒</td>
+                                        <td>10g*9袋</td>
+                                        <td>2</td>
+                                        <td>30.00</td>
+                                        <td>60.00</td>
+                                        <td>60</td>
+                                        <td>李四</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>VIP002</td>
+                                        <td>李四</td>
+                                        <td>白金会员</td>
+                                        <td>S20260401002</td>
+                                        <td>2026-04-01</td>
+                                        <td>P002</td>
+                                        <td>布洛芬缓释胶囊</td>
+                                        <td>0.3g*20粒</td>
+                                        <td>1</td>
+                                        <td>25.00</td>
+                                        <td>25.00</td>
+                                        <td>25</td>
+                                        <td>王五</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 测试页面 -->
+                <div id="test-page" class="page-content">
+                    <div class="content-header">
+                        <h2>销售同比环比查询</h2>
+                        <div class="header-actions">
+                            <div class="btn-dropdown">
+                                <button class="btn dropdown-toggle" id="export-btn">
+                                    导出 <span class="dropdown-arrow">▼</span>
+                                </button>
+                                <div class="dropdown-menu" id="export-dropdown">
+                                    <a href="#" class="dropdown-item" id="export-data">导出数据</a>
+                                    <a href="#" class="dropdown-item" id="view-export-records">查看导出记录</a>
+                                    <a href="#" class="dropdown-item" id="export-field-settings">导出字段设置</a>
+                                </div>
+                            </div>
+                            <a href="#" class="btn" style="display: none;">打印</a>
+                        </div>
+                    </div>
+
+                    <!-- 筛选条件 -->
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-item">
+                                <label>业务机构：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="北京旗舰店">
+                                            <span class="option-code">BJSQJD</span>
+                                            <span class="option-name">北京旗舰店</span>
+                                        </div>
+                                        <div class="select-option" data-value="上海中心店">
+                                            <span class="option-code">SHZXD</span>
+                                            <span class="option-name">上海中心店</span>
+                                        </div>
+                                        <div class="select-option" data-value="广州天河店">
+                                            <span class="option-code">GZTXD</span>
+                                            <span class="option-name">广州天河店</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item">
+                                <label>开始日期：</label>
+                                <input type="date" class="date-input">
+                            </div>
+                            <div class="filter-item">
+                                <label>结束日期：</label>
+                                <input type="date" class="date-input">
+                            </div>
+                            <div class="filter-item">
+                                <label>环比开始日期：</label>
+                                <input type="date" class="date-input">
+                            </div>
+                            <div class="filter-item">
+                                <label>环比结束日期：</label>
+                                <input type="date" class="date-input">
+                            </div>
+                            <div class="filter-actions">
+                                <button class="btn btn-primary">查询</button>
+                                <button class="btn">重置</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 列表字段显示区域 -->
+                    <div class="table-section" style="margin-top: 30px;">
+                        <div class="table-header" style="display: none;">
+                            <h3>详细数据列表</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>业务机构编码</th>
+                                        <th>业务机构名称</th>
+                                        <th>本期金额</th>
+                                        <th>环比金额</th>
+                                        <th>环比增加金额</th>
+                                        <th>环比金额增长率</th>
+                                        <th>同比金额</th>
+                                        <th>同比增加金额</th>
+                                        <th>同比金额增长率</th>
+                                        <th>本期毛利</th>
+                                        <th>环比毛利</th>
+                                        <th>环比毛利增加金额</th>
+                                        <th>环比毛利增加率</th>
+                                        <th>同比毛利</th>
+                                        <th>同比毛利增加金额</th>
+                                        <th>本期成本</th>
+                                        <th>环比成本</th>
+                                        <th>同比成本</th>
+                                        <th>环比增加成本</th>
+                                        <th>环比成本增加率</th>
+                                        <th>同比增加成本</th>
+                                        <th>同比成本增加率</th>
+                                        <th>本期销售次数</th>
+                                        <th>环比销售次数</th>
+                                        <th>同比销售次数</th>
+                                        <th>环比增加销售次数</th>
+                                        <th>环比销售次数增长率</th>
+                                        <th>同比增加销售次数</th>
+                                        <th>同比销售次数增长率</th>
+                                        <th>本期客品次</th>
+                                        <th>环比客品次</th>
+                                        <th>环比增加客品次</th>
+                                        <th>环比客品次增加率</th>
+                                        <th>同比客品次</th>
+                                        <th>同比增加客品次</th>
+                                        <th>同比客品次增加率</th>
+                                        <th>本期客单价</th>
+                                        <th>环比客单价</th>
+                                        <th>环比增加客单价</th>
+                                        <th>环比客单价增加率</th>
+                                        <th>同比客单价</th>
+                                        <th>同比增加客单价</th>
+                                        <th>同比客单价增加率</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>BJSQJD</td>
+                                        <td>北京旗舰店</td>
+                                        <td>¥1,250,000</td>
+                                        <td>¥1,180,000</td>
+                                        <td>¥70,000</td>
+                                        <td>+5.93%</td>
+                                        <td>¥1,050,000</td>
+                                        <td>¥200,000</td>
+                                        <td>+18.10%</td>
+                                        <td>¥500,000</td>
+                                        <td>¥460,000</td>
+                                        <td>¥40,000</td>
+                                        <td>+8.70%</td>
+                                        <td>¥370,000</td>
+                                        <td>¥130,000</td>
+                                        <td>¥750,000</td>
+                                        <td>¥720,000</td>
+                                        <td>¥680,000</td>
+                                        <td>¥30,000</td>
+                                        <td>+4.17%</td>
+                                        <td>¥70,000</td>
+                                        <td>+10.29%</td>
+                                        <td>5,200</td>
+                                        <td>4,950</td>
+                                        <td>4,500</td>
+                                        <td>250</td>
+                                        <td>+5.05%</td>
+                                        <td>700</td>
+                                        <td>+15.56%</td>
+                                        <td>12,500</td>
+                                        <td>12,100</td>
+                                        <td>400</td>
+                                        <td>+3.31%</td>
+                                        <td>11,200</td>
+                                        <td>1,300</td>
+                                        <td>+11.61%</td>
+                                        <td>¥240.38</td>
+                                        <td>¥238.38</td>
+                                        <td>¥2.00</td>
+                                        <td>+0.84%</td>
+                                        <td>¥233.33</td>
+                                        <td>¥7.05</td>
+                                        <td>+3.02%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>SHZXD</td>
+                                        <td>上海中心店</td>
+                                        <td>¥980,000</td>
+                                        <td>¥920,000</td>
+                                        <td>¥60,000</td>
+                                        <td>+6.52%</td>
+                                        <td>¥850,000</td>
+                                        <td>¥130,000</td>
+                                        <td>+15.29%</td>
+                                        <td>¥392,000</td>
+                                        <td>¥368,000</td>
+                                        <td>¥24,000</td>
+                                        <td>+6.52%</td>
+                                        <td>¥323,000</td>
+                                        <td>¥69,000</td>
+                                        <td>¥588,000</td>
+                                        <td>¥552,000</td>
+                                        <td>¥527,000</td>
+                                        <td>¥36,000</td>
+                                        <td>+6.52%</td>
+                                        <td>¥61,000</td>
+                                        <td>+11.57%</td>
+                                        <td>4,100</td>
+                                        <td>3,900</td>
+                                        <td>3,600</td>
+                                        <td>200</td>
+                                        <td>+5.13%</td>
+                                        <td>500</td>
+                                        <td>+13.89%</td>
+                                        <td>9,800</td>
+                                        <td>9,500</td>
+                                        <td>300</td>
+                                        <td>+3.16%</td>
+                                        <td>8,900</td>
+                                        <td>900</td>
+                                        <td>+10.11%</td>
+                                        <td>¥239.02</td>
+                                        <td>¥235.90</td>
+                                        <td>¥3.12</td>
+                                        <td>+1.32%</td>
+                                        <td>¥236.11</td>
+                                        <td>¥2.91</td>
+                                        <td>+1.23%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>GZTXD</td>
+                                        <td>广州天河店</td>
+                                        <td>¥850,000</td>
+                                        <td>¥790,000</td>
+                                        <td>¥60,000</td>
+                                        <td>+7.59%</td>
+                                        <td>¥720,000</td>
+                                        <td>¥130,000</td>
+                                        <td>+18.06%</td>
+                                        <td>¥340,000</td>
+                                        <td>¥316,000</td>
+                                        <td>¥24,000</td>
+                                        <td>+7.59%</td>
+                                        <td>¥273,600</td>
+                                        <td>¥66,400</td>
+                                        <td>¥510,000</td>
+                                        <td>¥474,000</td>
+                                        <td>¥446,400</td>
+                                        <td>¥36,000</td>
+                                        <td>+7.59%</td>
+                                        <td>¥63,600</td>
+                                        <td>+14.25%</td>
+                                        <td>3,500</td>
+                                        <td>3,300</td>
+                                        <td>3,000</td>
+                                        <td>200</td>
+                                        <td>+6.06%</td>
+                                        <td>500</td>
+                                        <td>+16.67%</td>
+                                        <td>8,200</td>
+                                        <td>7,800</td>
+                                        <td>400</td>
+                                        <td>+5.13%</td>
+                                        <td>7,400</td>
+                                        <td>800</td>
+                                        <td>+10.81%</td>
+                                        <td>¥242.86</td>
+                                        <td>¥239.39</td>
+                                        <td>¥3.47</td>
+                                        <td>+1.45%</td>
+                                        <td>¥240.00</td>
+                                        <td>¥2.86</td>
+                                        <td>+1.19%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- 分页区域 -->
+                        <div class="pagination" style="margin-top: 20px; text-align: right;">
+                            <span class="page-info">共 3 条记录</span>
+                            <div class="page-controls">
+                                <button class="page-btn" disabled>上一页</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn" disabled>下一页</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片布局区域 -->
+                    <div class="cards-container" style="margin-top: 30px;">
+                        <!-- 金额卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>销售金额</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期金额</span>
+                                    <span class="metric-value">¥1,250,000</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item" style="display: none;">
+                                        <span class="comparison-label">环比金额</span>
+                                        <span class="comparison-value">¥1,180,000</span>
+                                    </div>
+                                    <div class="comparison-item" style="display: none;">
+                                        <span class="comparison-label">同比金额</span>
+                                        <span class="comparison-value">¥1,050,000</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+5.93%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+18.10%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 成本卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>成本</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期成本</span>
+                                    <span class="metric-value">¥750,000</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比成本</span>
+                                        <span class="comparison-value">¥720,000</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比成本</span>
+                                        <span class="comparison-value">¥680,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 销售次数卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>销售次数</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期次数</span>
+                                    <span class="metric-value">5,200</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比次数</span>
+                                        <span class="comparison-value">4,950</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比次数</span>
+                                        <span class="comparison-value">4,500</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+5.05%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+15.56%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 客品次卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>客品次</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期客品次</span>
+                                    <span class="metric-value">12,500</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比客品次</span>
+                                        <span class="comparison-value">12,100</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比客品次</span>
+                                        <span class="comparison-value">11,200</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+3.31%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+11.61%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 客单价卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>客单价</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期客单价</span>
+                                    <span class="metric-value">¥240.38</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比客单价</span>
+                                        <span class="comparison-value">¥238.38</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比客单价</span>
+                                        <span class="comparison-value">¥233.33</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+0.84%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+3.02%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 毛利率卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>毛利率</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期毛利率</span>
+                                    <span class="metric-value">40.00%</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比毛利率</span>
+                                        <span class="comparison-value">38.98%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比毛利率</span>
+                                        <span class="comparison-value">35.24%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+1.02%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+4.76%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 主页页面 -->
+                <div id="home-page" class="page-content">
+                    <div class="content-header">
+                        <h2>促销工具</h2>
+                        <div class="header-actions">
+                            <a href="#" class="btn">新建活动</a>
+                            <a href="#" class="btn">活动管理</a>
+                        </div>
+                    </div>
+                    <div class="home-content">
+                        <div class="promotion-banner">
+                            <p>基于十年专业促销经验沉淀出完整专业矩阵，结合当前业务特点，切分为以下多个营销矩阵及服务场景，以满足您的营销管理需求，提升门店营销竞争力！</p>
+                        </div>
+                        
+                        <div class="promotion-section">
+                            <h3>单品促销</h3>
+                            <p>单个商品参与的促销活动</p>
+                            <div class="promotion-cards">
+                                <div class="promotion-card">
+                                    <h4>会员活动</h4>
+                                    <p>会员积分折扣、同购会员黑卡、兑换、折让、加价购等活动，帮助提升会员复购率。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                                <div class="promotion-card">
+                                    <h4>单品限时优惠</h4>
+                                    <p>单品限时秒杀、限量单品、预约单品、限定单品等活动，吸引顾客购买。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                                <div class="promotion-card">
+                                    <h4>单品满减折</h4>
+                                    <p>单品满额减优惠、买一定金额送赠品等活动，提高客单价。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                                <div class="promotion-card">
+                                    <h4>近效期促销</h4>
+                                    <p>需近效期、临期促销、可溯源品、批次、批号等维度促销。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="promotion-section">
+                            <h3>组合价促销</h3>
+                            <p>商品组合或捆绑销售活动，共享与共享折扣价的活动</p>
+                            <div class="promotion-cards">
+                                <div class="promotion-card">
+                                    <h4>满减折(赠品)</h4>
+                                    <p>满足指定活动的金额或数量后，可以享受满减、满折、满赠等优惠。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                                <div class="promotion-card">
+                                    <h4>加价换购</h4>
+                                    <p>通过加价购买指定的换购商品，升级消费体验。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                                <div class="promotion-card">
+                                    <h4>满赠</h4>
+                                    <p>满足活动指定的金额或数量可以赠送商品。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                                <div class="promotion-card">
+                                    <h4>组合价(赠品)</h4>
+                                    <p>可任意组合商品购买，执行一口价优惠。</p>
+                                    <div class="card-actions">
+                                        <span class="new-badge">新增活动</span>
+                                        <a href="#" class="view-list">查看活动列表</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 会员销售同比环比报表页面 -->
+                <div id="member-sales-comparison" class="page-content">
+                    <div class="content-header">
+                        <h2>会员销售同比环比报表</h2>
+                        <div class="header-actions">
+                            <div class="btn-dropdown">
+                                <button class="btn dropdown-toggle" id="export-btn">
+                                    导出 <span class="dropdown-arrow">▼</span>
+                                </button>
+                                <div class="dropdown-menu" id="export-dropdown">
+                                    <a href="#" class="dropdown-item" id="export-data">导出数据</a>
+                                    <a href="#" class="dropdown-item" id="view-export-records">查看导出记录</a>
+                                    <a href="#" class="dropdown-item" id="export-field-settings">导出字段设置</a>
+                                </div>
+                            </div>
+                            <a href="#" class="btn" style="display: none;">打印</a>
+                        </div>
+                    </div>
+
+                    <!-- 筛选条件 -->
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-item">
+                                <label>业务机构：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="北京旗舰店">
+                                            <span class="option-code">BJSQJD</span>
+                                            <span class="option-name">北京旗舰店</span>
+                                        </div>
+                                        <div class="select-option" data-value="上海中心店">
+                                            <span class="option-code">SHZXD</span>
+                                            <span class="option-name">上海中心店</span>
+                                        </div>
+                                        <div class="select-option" data-value="广州天河店">
+                                            <span class="option-code">GZTXD</span>
+                                            <span class="option-name">广州天河店</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item">
+                                <label>开始日期：</label>
+                                <input type="date" class="date-input">
+                            </div>
+                            <div class="filter-item">
+                                <label>结束日期：</label>
+                                <input type="date" class="date-input">
+                            </div>
+                            <div class="filter-actions">
+                                <button class="btn btn-primary">查询</button>
+                                <button class="btn">重置</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 列表字段显示区域 -->
+                    <div class="table-section" style="margin-top: 30px;">
+                        <div class="table-header" style="display: none;">
+                            <h3>详细数据列表</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>业务机构编码</th>
+                                        <th>业务机构名称</th>
+                                        <th>本期金额</th>
+                                        <th>环比金额</th>
+                                        <th>同比金额</th>
+                                        <th>环比增长金额</th>
+                                        <th>环比金额增长率</th>
+                                        <th>本期成本</th>
+                                        <th>环比成本</th>
+                                        <th>同比成本</th>
+                                        <th>本期销售次数</th>
+                                        <th>环比销售次数</th>
+                                        <th>同比销售次数</th>
+                                        <th>环比次数增长</th>
+                                        <th>环比次数增加率</th>
+                                        <th>同比次数增长</th>
+                                        <th>同比次数增加率</th>
+                                        <th>本期客品次</th>
+                                        <th>环比客品次</th>
+                                        <th>同比客品次</th>
+                                        <th>环比客品次增长</th>
+                                        <th>环比客品次增加率</th>
+                                        <th>同比客品次增长</th>
+                                        <th>同比客品次增加率</th>
+                                        <th>本期客单价</th>
+                                        <th>环比客单价</th>
+                                        <th>同比客单价</th>
+                                        <th>环比客单价增长</th>
+                                        <th>环比客单价增加率</th>
+                                        <th>同比客单价增长</th>
+                                        <th>同比客单价增加率</th>
+                                        <th>本期客流量</th>
+                                        <th>环比客流量</th>
+                                        <th>同比客流量</th>
+                                        <th>环比客流量增长</th>
+                                        <th>环比客流量增加率</th>
+                                        <th>同比客流量增长</th>
+                                        <th>同比客流量增加率</th>
+                                        <th>本期毛利</th>
+                                        <th>环比毛利</th>
+                                        <th>同比毛利</th>
+                                        <th>环比毛利增长</th>
+                                        <th>环比毛利增加率</th>
+                                        <th>同比毛利增长</th>
+                                        <th>同比毛利增加率</th>
+                                        <th>本期毛利率</th>
+                                        <th>环比毛利率</th>
+                                        <th>同比毛利率</th>
+                                        <th>环比毛利率增长</th>
+                                        <th>环比毛利率增加率</th>
+                                        <th>同比毛利增长</th>
+                                        <th>同比毛利率增加率</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>BJSQJD</td>
+                                        <td>北京旗舰店</td>
+                                        <td>¥450,000</td>
+                                        <td>¥420,000</td>
+                                        <td>¥380,000</td>
+                                        <td>¥30,000</td>
+                                        <td>+7.14%</td>
+                                        <td>¥270,000</td>
+                                        <td>¥258,000</td>
+                                        <td>¥240,000</td>
+                                        <td>1,800</td>
+                                        <td>1,720</td>
+                                        <td>1,550</td>
+                                        <td>80</td>
+                                        <td>+4.65%</td>
+                                        <td>250</td>
+                                        <td>+16.13%</td>
+                                        <td>4,500</td>
+                                        <td>4,350</td>
+                                        <td>3,980</td>
+                                        <td>150</td>
+                                        <td>+3.45%</td>
+                                        <td>520</td>
+                                        <td>+13.07%</td>
+                                        <td>¥250.00</td>
+                                        <td>¥244.20</td>
+                                        <td>¥245.16</td>
+                                        <td>¥5.80</td>
+                                        <td>+2.38%</td>
+                                        <td>¥4.84</td>
+                                        <td>+1.98%</td>
+                                        <td>1,700</td>
+                                        <td>1,650</td>
+                                        <td>1,500</td>
+                                        <td>50</td>
+                                        <td>+3.03%</td>
+                                        <td>200</td>
+                                        <td>+13.33%</td>
+                                        <td>¥180,000</td>
+                                        <td>¥162,000</td>
+                                        <td>¥140,000</td>
+                                        <td>¥18,000</td>
+                                        <td>+11.11%</td>
+                                        <td>¥40,000</td>
+                                        <td>+28.57%</td>
+                                        <td>40.00%</td>
+                                        <td>38.57%</td>
+                                        <td>36.84%</td>
+                                        <td>1.43%</td>
+                                        <td>+3.71%</td>
+                                        <td>3.16%</td>
+                                        <td>+8.58%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>SHZXD</td>
+                                        <td>上海中心店</td>
+                                        <td>¥400,000</td>
+                                        <td>¥380,000</td>
+                                        <td>¥350,000</td>
+                                        <td>¥20,000</td>
+                                        <td>+5.26%</td>
+                                        <td>¥240,000</td>
+                                        <td>¥230,000</td>
+                                        <td>¥220,000</td>
+                                        <td>1,600</td>
+                                        <td>1,550</td>
+                                        <td>1,450</td>
+                                        <td>50</td>
+                                        <td>+3.23%</td>
+                                        <td>150</td>
+                                        <td>+10.34%</td>
+                                        <td>3,800</td>
+                                        <td>3,700</td>
+                                        <td>3,400</td>
+                                        <td>100</td>
+                                        <td>+2.70%</td>
+                                        <td>400</td>
+                                        <td>+11.76%</td>
+                                        <td>¥250.00</td>
+                                        <td>¥245.16</td>
+                                        <td>¥241.38</td>
+                                        <td>¥4.84</td>
+                                        <td>+1.98%</td>
+                                        <td>¥8.62</td>
+                                        <td>+3.57%</td>
+                                        <td>1,500</td>
+                                        <td>1,450</td>
+                                        <td>1,350</td>
+                                        <td>50</td>
+                                        <td>+3.45%</td>
+                                        <td>150</td>
+                                        <td>+11.11%</td>
+                                        <td>¥160,000</td>
+                                        <td>¥150,000</td>
+                                        <td>¥130,000</td>
+                                        <td>¥10,000</td>
+                                        <td>+6.67%</td>
+                                        <td>¥30,000</td>
+                                        <td>+23.08%</td>
+                                        <td>40.00%</td>
+                                        <td>39.47%</td>
+                                        <td>37.14%</td>
+                                        <td>0.53%</td>
+                                        <td>+1.34%</td>
+                                        <td>2.86%</td>
+                                        <td>+7.70%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>GZTXD</td>
+                                        <td>广州天河店</td>
+                                        <td>¥400,000</td>
+                                        <td>¥380,000</td>
+                                        <td>¥320,000</td>
+                                        <td>¥20,000</td>
+                                        <td>+5.26%</td>
+                                        <td>¥240,000</td>
+                                        <td>¥232,000</td>
+                                        <td>¥220,000</td>
+                                        <td>1,800</td>
+                                        <td>1,680</td>
+                                        <td>1,500</td>
+                                        <td>120</td>
+                                        <td>+7.14%</td>
+                                        <td>300</td>
+                                        <td>+20.00%</td>
+                                        <td>4,200</td>
+                                        <td>4,050</td>
+                                        <td>3,820</td>
+                                        <td>150</td>
+                                        <td>+3.70%</td>
+                                        <td>380</td>
+                                        <td>+9.95%</td>
+                                        <td>¥222.22</td>
+                                        <td>¥226.19</td>
+                                        <td>¥213.33</td>
+                                        <td>-¥3.97</td>
+                                        <td>-1.76%</td>
+                                        <td>¥8.89</td>
+                                        <td>+4.17%</td>
+                                        <td>1,650</td>
+                                        <td>1,600</td>
+                                        <td>1,450</td>
+                                        <td>50</td>
+                                        <td>+3.13%</td>
+                                        <td>200</td>
+                                        <td>+13.79%</td>
+                                        <td>¥160,000</td>
+                                        <td>¥148,000</td>
+                                        <td>¥100,000</td>
+                                        <td>¥12,000</td>
+                                        <td>+8.11%</td>
+                                        <td>¥60,000</td>
+                                        <td>+60.00%</td>
+                                        <td>40.00%</td>
+                                        <td>38.95%</td>
+                                        <td>31.25%</td>
+                                        <td>1.05%</td>
+                                        <td>+2.69%</td>
+                                        <td>8.75%</td>
+                                        <td>+28.00%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 分页区域 -->
+                        <div class="pagination" style="margin-top: 20px; text-align: right;">
+                            <span class="page-info">共 3 条记录</span>
+                            <div class="page-controls">
+                                <button class="page-btn" disabled>上一页</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn" disabled>下一页</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片布局区域 -->
+                    <div class="cards-container">
+                        <!-- 金额卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>销售金额</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期金额</span>
+                                    <span class="metric-value">¥1,250,000</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比金额</span>
+                                        <span class="comparison-value">¥1,180,000</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比金额</span>
+                                        <span class="comparison-value">¥1,050,000</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+5.93%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+18.10%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 成本卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>成本</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期成本</span>
+                                    <span class="metric-value">¥750,000</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比成本</span>
+                                        <span class="comparison-value">¥720,000</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比成本</span>
+                                        <span class="comparison-value">¥680,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 销售次数卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>销售次数</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期次数</span>
+                                    <span class="metric-value">5,200</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比次数</span>
+                                        <span class="comparison-value">4,950</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比次数</span>
+                                        <span class="comparison-value">4,500</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+5.05%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+15.56%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 客品次卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>客品次</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期客品次</span>
+                                    <span class="metric-value">12,500</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比客品次</span>
+                                        <span class="comparison-value">12,100</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比客品次</span>
+                                        <span class="comparison-value">11,200</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+3.31%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+11.61%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 客单价卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>客单价</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期客单价</span>
+                                    <span class="metric-value">¥240.38</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比客单价</span>
+                                        <span class="comparison-value">¥238.38</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比客单价</span>
+                                        <span class="comparison-value">¥233.33</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+0.84%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+3.02%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 客流量卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>客流量</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期客流量</span>
+                                    <span class="metric-value">4,850</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比客流量</span>
+                                        <span class="comparison-value">4,700</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比客流量</span>
+                                        <span class="comparison-value">4,300</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+3.19%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+12.79%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 毛利卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>毛利</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期毛利</span>
+                                    <span class="metric-value">¥500,000</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比毛利</span>
+                                        <span class="comparison-value">¥460,000</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比毛利</span>
+                                        <span class="comparison-value">¥370,000</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+8.70%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+35.14%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 毛利率卡片 -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>毛利率</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric">
+                                    <span class="metric-label">本期毛利率</span>
+                                    <span class="metric-value">40.00%</span>
+                                </div>
+                                <div class="comparison-metrics">
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比毛利率</span>
+                                        <span class="comparison-value">38.98%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比毛利率</span>
+                                        <span class="comparison-value">35.24%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+1.02%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+4.76%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- 钻取分析弹框 -->
+    <div class="drill-down-modal" id="drillDownModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>钻取分析</h3>
+                <span class="close-btn">×</span>
+            </div>
+            <div class="modal-body">
+                <p>请选择钻取维度：</p>
+                <div class="drill-dimensions">
+                    <div class="dimension-item">
+                        <input type="checkbox" id="dimension-business-org" name="dimension" value="businessOrg">
+                        <label for="dimension-business-org">业务机构</label>
+                    </div>
+                    <div class="dimension-item">
+                        <input type="checkbox" id="dimension-cashier" name="dimension" value="cashier">
+                        <label for="dimension-cashier">收银员</label>
+                    </div>
+                    <div class="dimension-item">
+                        <input type="checkbox" id="dimension-payment-method" name="dimension" value="paymentMethod">
+                        <label for="dimension-payment-method">收款方式</label>
+                    </div>
+                    <div class="dimension-item">
+                        <input type="checkbox" id="dimension-accounting-month" name="dimension" value="accountingMonth">
+                        <label for="dimension-accounting-month">会计月</label>
+                    </div>
+                    <div class="dimension-item">
+                        <input type="checkbox" id="dimension-company" name="dimension" value="company">
+                        <label for="dimension-company">分公司</label>
+                    </div>
+                    <div class="dimension-item">
+                        <input type="checkbox" id="dimension-accounting-date" name="dimension" value="accountingDate">
+                        <label for="dimension-accounting-date">会计日</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn">取消</button>
+                <button class="confirm-btn">确定</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 钻取分析结果窗口 -->
+    <div class="drill-down-result" id="drillDownResult">
+        <div class="result-header">
+            <div class="header-left">
+                <a href="#" class="back-btn">&lt; 返回</a>
+                <span class="title">钻取分析结果</span>
+            </div>
+            <div class="header-right">
+                <button class="compare-btn" id="drill-down-comparison-btn">对比分析</button>
+            </div>
+        </div>
+        <div class="result-content">
+            <div class="result-main">
+                <!-- 左侧子条件查询框 -->
+                <div class="result-sidebar">
+                    <div class="sidebar-section">
+                        <h4>子查询条件</h4>
+                        <div class="sub-query-conditions">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sub-company" name="sub-query" value="company">
+                                <label for="sub-company">分公司</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sub-business-org" name="sub-query" value="businessOrg">
+                                <label for="sub-business-org">业务机构</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sub-cashier" name="sub-query" value="cashier">
+                                <label for="sub-cashier">收银员</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sub-accounting-date" name="sub-query" value="accountingDate">
+                                <label for="sub-accounting-date">会计日</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sub-accounting-month" name="sub-query" value="accountingMonth">
+                                <label for="sub-accounting-month">会计月</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sub-payment-method" name="sub-query" value="paymentMethod">
+                                <label for="sub-payment-method">收款方式</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧表格区域 -->
+                <div class="result-table-area">
+                    <!-- 内容区域 -->
+                    <div class="result-body">
+                        <div class="result-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr id="result-table-header">
+                                        <!-- 动态生成表头 -->
+                                    </tr>
+                                </thead>
+                                <tbody id="result-table-body">
+                                    <!-- 动态生成数据行 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 高级查询弹窗 -->
+        <div id="advanced-query-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>高级查询</h3>
+                    <button class="close-btn" id="close-advanced-query">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="advanced-query-container">
+                        <div class="query-conditions-list">
+                            <p>您添加的查询模板将会出现在这里</p>
+                            <div class="search-box">
+                                <input type="text" placeholder="选择查询条件">
+                                <span class="search-icon">🔍</span>
+                            </div>
+                            <ul class="conditions-list">
+                                <li>业务机构编码</li>
+                                <li>会计日</li>
+                                <li>商品编码</li>
+                                <li>营业员</li>
+                                <li>销售单号</li>
+                                <li>商品名称</li>
+                            </ul>
+                            <div class="actions">
+                                <button class="btn btn-sm">添加条件</button>
+                                <button class="btn btn-sm">添加条件组</button>
+                                <button class="btn btn-sm">全部移除</button>
+                            </div>
+                        </div>
+                        <div class="query-conditions-config">
+                            <div class="condition-group">
+                                <div class="condition-row">
+                                    <select class="condition-field">
+                                        <option>业务机构编码</option>
+                                        <option>商品编码</option>
+                                        <option>商品名称</option>
+                                        <option>采购员</option>
+                                        <option>往来单位编码</option>
+                                        <option>往来单位名称</option>
+                                    </select>
+                                    <select class="condition-operator">
+                                        <option>等于</option>
+                                        <option>不等于</option>
+                                        <option>包含</option>
+                                        <option>不包含</option>
+                                        <option>大于</option>
+                                        <option>小于</option>
+                                        <option>大于等于</option>
+                                        <option>小于等于</option>
+                                    </select>
+                                    <select class="condition-value">
+                                        <option>请选择</option>
+                                        <option value="1001">1001 - 北京分公司</option>
+                                        <option value="1002">1002 - 上海分公司</option>
+                                        <option value="1003">1003 - 广州分公司</option>
+                                    </select>
+                                    <div class="condition-actions">
+                                        <button class="action-btn or">或</button>
+                                        <button class="action-btn add">+</button>
+                                        <button class="action-btn remove">-</button>
+                                        <button class="action-btn delete">×</button>
+                                    </div>
+                                </div>
+                                <div class="condition-row">
+                                    <select class="condition-field">
+                                        <option>业务机构编码</option>
+                                        <option selected>商品编码</option>
+                                        <option>商品名称</option>
+                                        <option>采购员</option>
+                                        <option>往来单位编码</option>
+                                        <option>往来单位名称</option>
+                                    </select>
+                                    <select class="condition-operator">
+                                        <option selected>等于</option>
+                                        <option>不等于</option>
+                                        <option>包含</option>
+                                        <option>不包含</option>
+                                        <option>大于</option>
+                                        <option>小于</option>
+                                        <option>大于等于</option>
+                                        <option>小于等于</option>
+                                    </select>
+                                    <input type="text" class="condition-input" placeholder="请输入">
+                                    <div class="condition-actions">
+                                        <button class="action-btn and">且</button>
+                                        <button class="action-btn add">+</button>
+                                        <button class="action-btn remove">-</button>
+                                        <button class="action-btn delete">×</button>
+                                    </div>
+                                </div>
+                                <div class="condition-row">
+                                    <select class="condition-field">
+                                        <option>业务机构编码</option>
+                                        <option>商品编码</option>
+                                        <option selected>商品名称</option>
+                                        <option>采购员</option>
+                                        <option>往来单位编码</option>
+                                        <option>往来单位名称</option>
+                                    </select>
+                                    <select class="condition-operator">
+                                        <option>等于</option>
+                                        <option>不等于</option>
+                                        <option selected>包含</option>
+                                        <option>不包含</option>
+                                        <option>大于</option>
+                                        <option>小于</option>
+                                        <option>大于等于</option>
+                                        <option>小于等于</option>
+                                    </select>
+                                    <div class="condition-range">
+                                        <input type="text" placeholder="最小值">
+                                        <span>-</span>
+                                        <input type="text" placeholder="最大值">
+                                    </div>
+                                    <div class="condition-actions">
+                                        <button class="action-btn and">且</button>
+                                        <button class="action-btn add">+</button>
+                                        <button class="action-btn remove">-</button>
+                                        <button class="action-btn delete">×</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="condition-group">
+                                <div class="condition-row">
+                                    <select class="condition-field">
+                                        <option>业务机构编码</option>
+                                        <option>商品编码</option>
+                                        <option>商品名称</option>
+                                        <option selected>采购员</option>
+                                        <option>往来单位编码</option>
+                                        <option>往来单位名称</option>
+                                    </select>
+                                    <select class="condition-operator">
+                                        <option selected>等于</option>
+                                        <option>不等于</option>
+                                        <option>包含</option>
+                                        <option>不包含</option>
+                                        <option>大于</option>
+                                        <option>小于</option>
+                                        <option>大于等于</option>
+                                        <option>小于等于</option>
+                                    </select>
+                                    <select class="condition-value">
+                                        <option>请选择</option>
+                                        <option>张三</option>
+                                        <option>李四</option>
+                                        <option>王五</option>
+                                    </select>
+                                    <div class="condition-actions">
+                                        <button class="action-btn and">且</button>
+                                        <button class="action-btn add">+</button>
+                                        <button class="action-btn remove">-</button>
+                                        <button class="action-btn delete">×</button>
+                                    </div>
+                                </div>
+                                <div class="condition-row">
+                                    <select class="condition-field">
+                                        <option>业务机构编码</option>
+                                        <option>商品编码</option>
+                                        <option>商品名称</option>
+                                        <option>采购员</option>
+                                        <option selected>往来单位编码</option>
+                                        <option>往来单位名称</option>
+                                    </select>
+                                    <select class="condition-operator">
+                                        <option selected>等于</option>
+                                        <option>不等于</option>
+                                        <option>包含</option>
+                                        <option>不包含</option>
+                                        <option>大于</option>
+                                        <option>小于</option>
+                                        <option>大于等于</option>
+                                        <option>小于等于</option>
+                                    </select>
+                                    <input type="text" class="condition-input" placeholder="请输入">
+                                    <div class="condition-actions">
+                                        <button class="action-btn and">且</button>
+                                        <button class="action-btn add">+</button>
+                                        <button class="action-btn remove">-</button>
+                                        <button class="action-btn delete">×</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="condition-group">
+                                <div class="condition-row">
+                                    <select class="condition-field">
+                                        <option>业务机构编码</option>
+                                        <option>商品编码</option>
+                                        <option>商品名称</option>
+                                        <option>采购员</option>
+                                        <option>往来单位编码</option>
+                                        <option selected>往来单位名称</option>
+                                    </select>
+                                    <select class="condition-operator">
+                                        <option>等于</option>
+                                        <option>不等于</option>
+                                        <option>包含</option>
+                                        <option>不包含</option>
+                                        <option>大于</option>
+                                        <option>小于</option>
+                                        <option>大于等于</option>
+                                        <option>小于等于</option>
+                                        <option selected>等于其他列</option>
+                                    </select>
+                                    <input type="text" class="condition-input" placeholder="请输入">
+                                    <div class="condition-actions">
+                                        <button class="action-btn and">且</button>
+                                        <button class="action-btn add">+</button>
+                                        <button class="action-btn remove">-</button>
+                                        <button class="action-btn delete">×</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="template-save">
+                        <button class="btn btn-sm">另存为模板</button>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn" id="cancel-advanced-query">取消</button>
+                        <button class="btn btn-primary" id="apply-advanced-query">查询</button>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 提示弹框 -->
+<div id="alert-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="width: 400px;">
+        <div class="modal-header">
+            <h3>提示</h3>
+            <button class="close-btn" id="close-alert">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="text-align: center; margin: 20px 0;">请根据查询出数据后再进行对比分析</p>
+        </div>
+        <div class="modal-footer" style="justify-content: flex-end;">
+            <button class="btn btn-primary" id="confirm-alert">确定</button>
+        </div>
+    </div>
+</div>
+
+<!-- 导出设置弹窗 -->
+<div id="export-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>导出设置</h3>
+            <button class="close-btn" id="close-export">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="export-settings">
+                <h4>选择导出字段</h4>
+                <div class="export-fields">
+                    <div class="field-section">
+                        <div class="field-header">
+                            <label>
+                                <input type="checkbox" id="select-all-fields"> 全选
+                            </label>
+                            <button class="btn btn-sm" id="select-none-fields" style="display: none;">全不选</button>
+                        </div>
+                        <div class="field-list">
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 业务机构编码
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 业务机构名称
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 销售单号
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 会计日
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 会员卡号
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 会员姓名
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 结算时间
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 商品编码
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 商品名称
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 规格
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 生产企业
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 产地
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 单位
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 上市许可持有人
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 剂型
+                                </label>
+                            </div>
+                            <div class="field-item">
+                                <label>
+                                    <input type="checkbox" class="field-checkbox" checked> 批准文号
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="export-info">
+                    <span>已选择 <strong id="selected-fields-count">16</strong> / 16 个字段，共 <strong id="export-data-count">5</strong> 条数据</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" id="cancel-export">取消</button>
+            <button class="btn btn-primary" id="confirm-export">导出</button>
+        </div>
+    </div>
+</div>
+
+<!-- 字段设置弹窗 -->
+<div id="column-settings-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>字段显示设置</h3>
+            <button class="close-btn" id="close-column-settings">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="column-settings">
+                <div class="settings-header">
+                    <label>
+                        <input type="checkbox" id="select-all-columns"> 全选
+                    </label>
+                    <button class="btn btn-sm" id="select-none-columns">全不选</button>
+                </div>
+                <div class="column-list">
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 序号
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 业务机构编码
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 业务机构名称
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 销售单号
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 会计日
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 会员卡号
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 会员姓名
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 结算时间
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 商品编码
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 商品名称
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 规格
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 生产企业
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 产地
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 单位
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 上市许可持有人
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 剂型
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 批准文号
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 数量
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 生产批号
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 有效期至
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 货位
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 实价金额
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 进价
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 成本金额
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 毛利
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 毛利率
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 标准数量
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 标准实价
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 拆零数量
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 组剂数
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 让利比率
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 销项税率
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 进项税率
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 无税销售额
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 无税成本额
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 无税毛利率
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 营业员
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 供应商编码
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 供应商名称
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 商品库存
+                        </label>
+                    </div>
+                    <div class="column-item">
+                        <label>
+                            <input type="checkbox" class="column-checkbox" checked> 通用名
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" id="cancel-column-settings">取消</button>
+            <button class="btn btn-primary" id="confirm-column-settings">确定</button>
+        </div>
+    </div>
+</div>
+    
+    <!-- 对比分析弹框 -->
+    <div class="comparison-modal" id="comparisonModal">
+        <div class="modal-content">
+            <h3>对比分析条件选择</h3>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>列名</th>
+                            <th>操作符</th>
+                            <th>值</th>
+                            <th>值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>收款日期</td>
+                            <td>范围介于</td>
+                            <td><input type="date" value="2021-03-30"></td>
+                            <td><input type="date" value="2025-03-30"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="comparison-options">
+                <div class="quick-select">
+                    <h4>快速选择</h4>
+                    <div class="quick-buttons">
+                        <button class="quick-btn">前移30天</button>
+                        <button class="quick-btn">前移365天</button>
+                        <button class="quick-btn">后移30天</button>
+                        <button class="quick-btn">后移365天</button>
+                    </div>
+                </div>
+                <div class="custom-days">
+                    <h4>自定义天数</h4>
+                    <div class="custom-input">
+                        <input type="text" placeholder="请输入天数">
+                        <span>天</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary">确定</button>
+                <button class="btn btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+    <!-- 会员销售同比环比报表页面 -->
+    <div id="member-sales-comparison" class="page-content">
+        <div class="content-header">
+            <h2>会员销售同比环比报表</h2>
+            <div class="header-actions">
+                <a href="#" class="btn" style="display: none;">打印</a>
+            </div>
+        </div>
+
+        <!-- 筛选条件 -->
+        <div class="filter-section">
+            <div class="filter-row">
+                <div class="filter-item">
+                    <label>业务机构：</label>
+                    <div class="multi-select">
+                        <div class="multi-select-input">
+                            <span class="placeholder">请选择</span>
+                            <span class="clear-btn">×</span>
+                        </div>
+                        <div class="multi-select-dropdown">
+                            <div class="select-option select-all">选择全部</div>
+                            <div class="select-option" data-value="北京旗舰店">
+                                <span class="option-code">BJSQJD</span>
+                                <span class="option-name">北京旗舰店</span>
+                            </div>
+                            <div class="select-option" data-value="上海中心店">
+                                <span class="option-code">SHZXD</span>
+                                <span class="option-name">上海中心店</span>
+                            </div>
+                            <div class="select-option" data-value="广州天河店">
+                                <span class="option-code">GZTXD</span>
+                                <span class="option-name">广州天河店</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-item">
+                    <label>开始日期：</label>
+                    <input type="date" class="date-input">
+                </div>
+                <div class="filter-item">
+                    <label>结束日期：</label>
+                    <input type="date" class="date-input">
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary">查询</button>
+                    <button class="btn">重置</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片布局区域 -->
+        <div class="cards-container">
+            <!-- 金额卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>销售金额</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期金额</span>
+                        <span class="metric-value">¥1,250,000</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比金额</span>
+                            <span class="comparison-value">¥1,180,000</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比金额</span>
+                            <span class="comparison-value">¥1,050,000</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比增长</span>
+                            <span class="comparison-value positive">+5.93%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比增长</span>
+                            <span class="comparison-value positive">+18.10%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成本卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>成本</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期成本</span>
+                        <span class="metric-value">¥750,000</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比成本</span>
+                            <span class="comparison-value">¥720,000</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比成本</span>
+                            <span class="comparison-value">¥680,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 销售次数卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>销售次数</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期次数</span>
+                        <span class="metric-value">5,200</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比次数</span>
+                            <span class="comparison-value">4,950</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比次数</span>
+                            <span class="comparison-value">4,500</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比增长</span>
+                            <span class="comparison-value positive">+5.05%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比增长</span>
+                            <span class="comparison-value positive">+15.56%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客品次卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>客品次</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期客品次</span>
+                        <span class="metric-value">12,500</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比客品次</span>
+                            <span class="comparison-value">12,100</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比客品次</span>
+                            <span class="comparison-value">11,200</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比增长</span>
+                            <span class="comparison-value positive">+3.31%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比增长</span>
+                            <span class="comparison-value positive">+11.61%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客单价卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>客单价</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期客单价</span>
+                        <span class="metric-value">¥240.38</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比客单价</span>
+                            <span class="comparison-value">¥238.38</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比客单价</span>
+                            <span class="comparison-value">¥233.33</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比增长</span>
+                            <span class="comparison-value positive">+0.84%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比增长</span>
+                            <span class="comparison-value positive">+3.02%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客流量卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>客流量</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期客流量</span>
+                        <span class="metric-value">4,850</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比客流量</span>
+                            <span class="comparison-value">4,700</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比客流量</span>
+                            <span class="comparison-value">4,300</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比增长</span>
+                            <span class="comparison-value positive">+3.19%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比增长</span>
+                            <span class="comparison-value positive">+12.79%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 毛利卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>毛利</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期毛利</span>
+                        <span class="metric-value">¥500,000</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比毛利</span>
+                            <span class="comparison-value">¥460,000</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比毛利</span>
+                            <span class="comparison-value">¥370,000</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比增长</span>
+                            <span class="comparison-value positive">+8.70%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比增长</span>
+                            <span class="comparison-value positive">+35.14%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 毛利率卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>毛利率</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <span class="metric-label">本期毛利率</span>
+                        <span class="metric-value">40.00%</span>
+                    </div>
+                    <div class="comparison-metrics">
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比毛利率</span>
+                            <span class="comparison-value">38.98%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比毛利率</span>
+                            <span class="comparison-value">35.24%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">环比增长</span>
+                            <span class="comparison-value positive">+1.02%</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">同比增长</span>
+                            <span class="comparison-value positive">+4.76%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

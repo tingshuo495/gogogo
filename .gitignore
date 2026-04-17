@@ -1,0 +1,32 @@
+# 依赖
+node_modules/
+.pnp/
+.pnp.js
+
+# 构建输出
+dist/
+build/
+out/
+.output/
+.next/
+
+# 日志
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# 编辑器
+.idea/
+.vscode/
+!.trae/          # 保留 Trae 共享配置
+.trae/*.local.json # 忽略个人本地配置
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 系统
+.DS_Store
+Thumbs.db
