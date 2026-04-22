@@ -37,7 +37,13 @@
                 </div>
                 <div class="user-info">
                     <span class="notification">59</span>
-                    <span class="user-name">中国大药房六...</span>
+                    <div class="user-dropdown">
+                        <span class="user-name">中国大药房六...</span>
+                        <span class="dropdown-arrow">▼</span>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item" id="logout-btn">退出登录</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
@@ -146,17 +152,19 @@
                                 <li class="sub-submenu-item">
                                     <a href="#">销售概览</a>
                                 </li>
-                                <li class="sub-submenu-item">
-                                    <a href="#">销售明细</a>
-                                </li>
-                                <li class="sub-submenu-item">
-                                    <a href="#">销售趋势</a>
-                                </li>
                             </ul>
                         </li>
                         <li class="sub-menu-item has-submenu">
                             <a href="#">
                                 <span>会员报表</span>
+                                <span class="submenu-arrow">▼</span>
+                            </a>
+                            <ul class="sub-submenu">
+                            </ul>
+                        </li>
+                        <li class="sub-menu-item has-submenu">
+                            <a href="#">
+                                <span>商品报表</span>
                                 <span class="submenu-arrow">▼</span>
                             </a>
                             <ul class="sub-submenu">
@@ -590,30 +598,25 @@
                             </div>
                             
                             <!-- 分页 -->
-                            <div class="pagination">
+                            <div class="pagination" style="display: flex; align-items: center; gap: 5px; margin-top: 10px; justify-content: flex-end;">
                                 <span>共 800 条</span>
-                                <div class="page-numbers">
-                                    <a href="#" class="prev">&lt;</a>
-                                    <a href="#" class="active">1</a>
-                                    <a href="#">2</a>
-                                    <a href="#">3</a>
-                                    <a href="#">4</a>
-                                    <span>...</span>
-                                    <a href="#">24</a>
-                                    <a href="#" class="next">&gt;</a>
-                                </div>
-                                <div class="page-size">
-                                    <select>
-                                        <option>10条/页</option>
-                                        <option>20条/页</option>
-                                        <option>50条/页</option>
-                                    </select>
-                                </div>
-                                <div class="go-to-page">
-                                    <span>跳至</span>
-                                    <input type="text" size="3">
-                                    <span>页</span>
-                                </div>
+                                <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;">&lt;</button>
+                                <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; background-color: #1890ff; color: white;">1</button>
+                                <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;">2</button>
+                                <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;">3</button>
+                                <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;">4</button>
+                                <span>...</span>
+                                <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;">24</button>
+                                <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;">&gt;</button>
+                                <span>10条/页</span>
+                                <select class="select-input" style="width: 80px;">
+                                    <option value="10" selected>10条/页</option>
+                                    <option value="20">20条/页</option>
+                                    <option value="50">50条/页</option>
+                                </select>
+                                <span>跳转至</span>
+                                <input type="text" class="text-input" style="width: 50px; text-align: center;" value="1">
+                                <span>页</span>
                             </div>
                         </div>
                     </div>
@@ -1111,11 +1114,6 @@
 
                     <!-- 数据表格 -->
                     <div class="table-section" style="overflow: auto;">
-                        <div class="table-header">
-                            <div class="table-info">
-                                <span>共 <strong id="total-count">0</strong> 条记录</span>
-                            </div>
-                        </div>
                         <div class="table-container" style="overflow: auto;">
                             <table class="data-table">
                                 <thead>
@@ -1257,6 +1255,23 @@
                                 </tbody>
                             </table>
                         </div>
+                        
+                        <!-- 分页区域 -->
+                        <div class="pagination" style="display: flex; align-items: center; gap: 5px; margin-top: 10px; justify-content: flex-end;">
+                            <span>共 2 条</span>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&lt;</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; background-color: #1890ff; color: white;">1</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&gt;</button>
+                            <span>10条/页</span>
+                            <select class="select-input" style="width: 80px;">
+                                <option value="10" selected>10条/页</option>
+                                <option value="20">20条/页</option>
+                                <option value="50">50条/页</option>
+                            </select>
+                            <span>跳转至</span>
+                            <input type="text" class="text-input" style="width: 50px; text-align: center;" value="1">
+                            <span>页</span>
+                        </div>
                     </div>
                 </div>
                 
@@ -1376,6 +1391,347 @@
                     </div>
                 </div>
                 
+                <!-- 门店经营目录报表页面 -->
+                <div id="store-catalog-report" class="page-content">
+                    <div class="content-header">
+                        <h2>门店经营目录报表</h2>
+                        <div class="header-actions" style="display: none;">
+                            <div class="btn-dropdown">
+                                <button class="btn dropdown-toggle" id="export-btn">
+                                    导出 <span class="dropdown-arrow">▼</span>
+                                </button>
+                                <div class="dropdown-menu" id="export-dropdown">
+                                    <a href="#" class="dropdown-item" id="export-data">导出数据</a>
+                                    <a href="#" class="dropdown-item" id="view-export-records">查看导出记录</a>
+                                    <a href="#" class="dropdown-item" id="export-field-settings">导出字段设置</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 查询条件 -->
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-item">
+                                <label>状态：</label>
+                                <select class="select-input">
+                                    <option value="">全部</option>
+                                    <option value="enabled">启用</option>
+                                    <option value="disabled">不启用</option>
+                                </select>
+                            </div>
+                            <div class="filter-item">
+                                <label>业务机构：</label>
+                                <div class="multi-select">
+                                    <div class="multi-select-input">
+                                        <span class="placeholder">请选择</span>
+                                        <span class="clear-btn">×</span>
+                                    </div>
+                                    <div class="multi-select-dropdown">
+                                        <div class="select-option select-all">选择全部</div>
+                                        <div class="select-option" data-value="1">
+                                            <span class="option-code">1</span>
+                                            <span class="option-name">长沙仓库</span>
+                                        </div>
+                                        <div class="select-option" data-value="99">
+                                            <span class="option-code">99</span>
+                                            <span class="option-name">长业华府店</span>
+                                        </div>
+                                        <div class="select-option" data-value="101">
+                                            <span class="option-code">101</span>
+                                            <span class="option-name">101门店</span>
+                                        </div>
+                                        <div class="select-option" data-value="140">
+                                            <span class="option-code">140</span>
+                                            <span class="option-name">测试机构</span>
+                                        </div>
+                                        <div class="select-option" data-value="222">
+                                            <span class="option-code">222</span>
+                                            <span class="option-name">新新大药房1</span>
+                                        </div>
+                                        <div class="select-option" data-value="245">
+                                            <span class="option-code">245</span>
+                                            <span class="option-name">245新门店282A</span>
+                                        </div>
+                                        <div class="select-option" data-value="644">
+                                            <span class="option-code">644</span>
+                                            <span class="option-name">民福药业机构</span>
+                                        </div>
+                                        <div class="select-option" data-value="813">
+                                            <span class="option-code">813</span>
+                                            <span class="option-name">开心大药房前功</span>
+                                        </div>
+                                        <div class="select-option" data-value="902">
+                                            <span class="option-code">902</span>
+                                            <span class="option-name">小杨富贵店2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-item">
+                                <label>零售价格组编码：</label>
+                                <select class="select-input">
+                                    <option value="">全部</option>
+                                    <option value="xy">xy价格组</option>
+                                    <option value="default">默认价格a</option>
+                                    <option value="other">其他价格组</option>
+                                </select>
+                            </div>
+                            <div class="filter-actions">
+                                <button class="btn btn-primary">查询</button>
+                                <button class="btn">重置</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 业务机构表格 -->
+                    <div class="table-section" style="margin-bottom: 20px;">
+                        <div class="table-header" style="display: none;">
+                            <h3>业务机构列表</h3>
+                        </div>
+                        <div class="table-container" style="overflow-x: auto; overflow-y: auto; max-width: 100%; max-height: 300px;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>状态</th>
+                                        <th>业务机构编码</th>
+                                        <th>业务机构名称</th>
+                                        <th>省区</th>
+                                        <th>地址</th>
+                                        <th>业务机构类型</th>
+                                        <th>配送类型</th>
+                                        <th>配送周期</th>
+                                        <th>零售价格组</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><input type="checkbox" checked disabled></td>
+                                        <td>1</td>
+                                        <td>长沙仓库</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>加盟店</td>
+                                        <td>加价配送</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td><input type="checkbox" checked disabled></td>
+                                        <td>99</td>
+                                        <td>长业华府店</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>直营店</td>
+                                        <td>加价配送</td>
+                                        <td>8、15、22、29</td>
+                                        <td>xy价格组</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td><input type="checkbox" checked disabled></td>
+                                        <td>101</td>
+                                        <td>101门店</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>直营店</td>
+                                        <td>加价配送</td>
+                                        <td></td>
+                                        <td>默认价格a</td>
+                                    </tr>
+                                    <tr class="highlighted">
+                                        <td>4</td>
+                                        <td><input type="checkbox" checked disabled></td>
+                                        <td>140</td>
+                                        <td>测试机构</td>
+                                        <td>长沙市</td>
+                                        <td></td>
+                                        <td>直营店</td>
+                                        <td>同价配送</td>
+                                        <td></td>
+                                        <td>默认价格a</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td><input type="checkbox" disabled></td>
+                                        <td>222</td>
+                                        <td>新新大药房1</td>
+                                        <td>长沙市</td>
+                                        <td>长沙大街</td>
+                                        <td>直营店</td>
+                                        <td>同价配送</td>
+                                        <td></td>
+                                        <td>默认价格a</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td><input type="checkbox" disabled></td>
+                                        <td>245</td>
+                                        <td>245新门店282A</td>
+                                        <td>长沙市</td>
+                                        <td>金大大道</td>
+                                        <td>加盟店</td>
+                                        <td>加价配送</td>
+                                        <td></td>
+                                        <td>默认价格a</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td><input type="checkbox" checked disabled></td>
+                                        <td>644</td>
+                                        <td>民福药业机构</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>加盟店</td>
+                                        <td>加价配送</td>
+                                        <td></td>
+                                        <td>默认价格a</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td><input type="checkbox" checked disabled></td>
+                                        <td>813</td>
+                                        <td>开心大药房前功</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>直营店</td>
+                                        <td>同价配送</td>
+                                        <td></td>
+                                        <td>默认价格a</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td><input type="checkbox" checked disabled></td>
+                                        <td>902</td>
+                                        <td>小杨富贵店2</td>
+                                        <td>湘潭长沙</td>
+                                        <td></td>
+                                        <td>直营店</td>
+                                        <td>同价配送</td>
+                                        <td></td>
+                                        <td>默认价格a</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <!-- 商品列表表格 -->
+                    <div class="table-section">
+                        <div class="table-header" style="display: none;">
+                            <h3>商品列表</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>商品编码</th>
+                                        <th>商品名称</th>
+                                        <th>通用名称</th>
+                                        <th>规格</th>
+                                        <th>生产企业</th>
+                                        <th>单位</th>
+                                        <th>产地</th>
+                                        <th>商品性质</th>
+                                        <th>商品状态</th>
+                                        <th>重点品种标志</th>
+                                        <th>销售状态</th>
+                                        <th>配送状态</th>
+                                        <th>进入类型日期</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="highlighted">
+                                        <td>1</td>
+                                        <td>9000250</td>
+                                        <td>海之2</td>
+                                        <td>海</td>
+                                        <td>11</td>
+                                        <td>海南伊斯康制药股份有限公司-1</td>
+                                        <td>1</td>
+                                        <td>北以北为虚</td>
+                                        <td>普通商品</td>
+                                        <td>新品</td>
+                                        <td>门店</td>
+                                        <td>正常销售</td>
+                                        <td>正常配送</td>
+                                        <td>2025-05-19</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>79301</td>
+                                        <td>脑立清丸</td>
+                                        <td>脑立清丸</td>
+                                        <td>30丸*11袋</td>
+                                        <td>黑龙江森林药业有限公司</td>
+                                        <td>Kg</td>
+                                        <td>海南省</td>
+                                        <td>普通商品</td>
+                                        <td>新品</td>
+                                        <td>门店</td>
+                                        <td>正常销售</td>
+                                        <td>正常配送</td>
+                                        <td>2025-01-22</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>79302</td>
+                                        <td>硫酸氨基葡萄糖胶囊</td>
+                                        <td>硫酸氨基葡萄糖胶囊</td>
+                                        <td>500mg*11袋</td>
+                                        <td>联邦制药国际控股有限公司</td>
+                                        <td>盒</td>
+                                        <td>北京市</td>
+                                        <td>普通商品</td>
+                                        <td>新品</td>
+                                        <td>门店</td>
+                                        <td>正常销售</td>
+                                        <td>正常配送</td>
+                                        <td>2025-01-22</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>79303</td>
+                                        <td>美西律片</td>
+                                        <td>美西律片</td>
+                                        <td>充满型xxx</td>
+                                        <td>重庆康刻尔制药股份有限公司</td>
+                                        <td>人份</td>
+                                        <td>南阳市</td>
+                                        <td>普通商品</td>
+                                        <td>新品</td>
+                                        <td>门店</td>
+                                        <td>正常销售</td>
+                                        <td>正常配送</td>
+                                        <td>2025-01-22</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- 分页区域 -->
+                        <div class="pagination" style="display: flex; align-items: center; gap: 5px; margin-top: 10px; justify-content: flex-end;">
+                            <span>共 4 条</span>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&lt;</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; background-color: #1890ff; color: white;">1</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&gt;</button>
+                            <span>10条/页</span>
+                            <select class="select-input" style="width: 80px;">
+                                <option value="10" selected>10条/页</option>
+                                <option value="20">20条/页</option>
+                                <option value="50">50条/页</option>
+                            </select>
+                            <span>跳转至</span>
+                            <input type="text" class="text-input" style="width: 50px; text-align: center;" value="1">
+                            <span>页</span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 测试页面 -->
                 <div id="test-page" class="page-content">
                     <div class="content-header">
@@ -1394,7 +1750,7 @@
                             <a href="#" class="btn" style="display: none;">打印</a>
                         </div>
                     </div>
-
+                    
                     <!-- 筛选条件 -->
                     <div class="filter-section">
                         <div class="filter-row">
@@ -1444,7 +1800,7 @@
                             </div>
                         </div>
                     </div>
-
+                    
                     <!-- 列表字段显示区域 -->
                     <div class="table-section" style="margin-top: 30px;">
                         <div class="table-header" style="display: none;">
@@ -1459,24 +1815,12 @@
                                         <th>业务机构名称</th>
                                         <th>本期金额</th>
                                         <th>环比金额</th>
+                                        <th>同比金额</th>
                                         <th>环比增加金额</th>
                                         <th>环比金额增长率</th>
-                                        <th>同比金额</th>
-                                        <th>同比增加金额</th>
-                                        <th>同比金额增长率</th>
-                                        <th>本期毛利</th>
-                                        <th>环比毛利</th>
-                                        <th>环比毛利增加金额</th>
-                                        <th>环比毛利增加率</th>
-                                        <th>同比毛利</th>
-                                        <th>同比毛利增加金额</th>
                                         <th>本期成本</th>
                                         <th>环比成本</th>
                                         <th>同比成本</th>
-                                        <th>环比增加成本</th>
-                                        <th>环比成本增加率</th>
-                                        <th>同比增加成本</th>
-                                        <th>同比成本增加率</th>
                                         <th>本期销售次数</th>
                                         <th>环比销售次数</th>
                                         <th>同比销售次数</th>
@@ -1486,175 +1830,176 @@
                                         <th>同比销售次数增长率</th>
                                         <th>本期客品次</th>
                                         <th>环比客品次</th>
+                                        <th>同比客品次</th>
                                         <th>环比增加客品次</th>
                                         <th>环比客品次增加率</th>
-                                        <th>同比客品次</th>
                                         <th>同比增加客品次</th>
                                         <th>同比客品次增加率</th>
                                         <th>本期客单价</th>
                                         <th>环比客单价</th>
+                                        <th>同比客单价</th>
                                         <th>环比增加客单价</th>
                                         <th>环比客单价增加率</th>
-                                        <th>同比客单价</th>
                                         <th>同比增加客单价</th>
                                         <th>同比客单价增加率</th>
+                                        <th>本期毛利</th>
+                                        <th>环比毛利</th>
+                                        <th>同比毛利</th>
+                                        <th>环比毛利增加金额</th>
+                                        <th>环比毛利增加率</th>
+                                        <th>同比毛利增加金额</th>
+                                        <th>同比毛利增加率</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
+                                    <tr class="highlighted">
                                         <td>1</td>
                                         <td>BJSQJD</td>
                                         <td>北京旗舰店</td>
-                                        <td>¥1,250,000</td>
-                                        <td>¥1,180,000</td>
-                                        <td>¥70,000</td>
-                                        <td>+5.93%</td>
-                                        <td>¥1,050,000</td>
-                                        <td>¥200,000</td>
-                                        <td>+18.10%</td>
-                                        <td>¥500,000</td>
-                                        <td>¥460,000</td>
-                                        <td>¥40,000</td>
-                                        <td>+8.70%</td>
-                                        <td>¥370,000</td>
-                                        <td>¥130,000</td>
-                                        <td>¥750,000</td>
-                                        <td>¥720,000</td>
-                                        <td>¥680,000</td>
-                                        <td>¥30,000</td>
-                                        <td>+4.17%</td>
-                                        <td>¥70,000</td>
-                                        <td>+10.29%</td>
-                                        <td>5,200</td>
-                                        <td>4,950</td>
-                                        <td>4,500</td>
-                                        <td>250</td>
-                                        <td>+5.05%</td>
-                                        <td>700</td>
-                                        <td>+15.56%</td>
-                                        <td>12,500</td>
-                                        <td>12,100</td>
-                                        <td>400</td>
-                                        <td>+3.31%</td>
-                                        <td>11,200</td>
-                                        <td>1,300</td>
-                                        <td>+11.61%</td>
-                                        <td>¥240.38</td>
-                                        <td>¥238.38</td>
-                                        <td>¥2.00</td>
-                                        <td>+0.84%</td>
-                                        <td>¥233.33</td>
-                                        <td>¥7.05</td>
-                                        <td>+3.02%</td>
+                                        <td>¥123,456.78</td>
+                                        <td>¥112,345.67</td>
+                                        <td>¥101,234.56</td>
+                                        <td>¥11,111.11</td>
+                                        <td>9.89%</td>
+                                        <td>¥77,777.88</td>
+                                        <td>¥71,111.11</td>
+                                        <td>¥64,445.55</td>
+                                        <td>1,234</td>
+                                        <td>1,123</td>
+                                        <td>1,012</td>
+                                        <td>111</td>
+                                        <td>9.89%</td>
+                                        <td>222</td>
+                                        <td>21.95%</td>
+                                        <td>2.5</td>
+                                        <td>2.3</td>
+                                        <td>2.1</td>
+                                        <td>0.2</td>
+                                        <td>8.70%</td>
+                                        <td>0.4</td>
+                                        <td>19.05%</td>
+                                        <td>¥99.96</td>
+                                        <td>¥99.95</td>
+                                        <td>¥99.94</td>
+                                        <td>¥0.01</td>
+                                        <td>0.01%</td>
+                                        <td>¥0.02</td>
+                                        <td>0.02%</td>
+                                        <td>¥45,678.90</td>
+                                        <td>¥41,234.56</td>
+                                        <td>¥36,789.01</td>
+                                        <td>¥4,444.34</td>
+                                        <td>10.78%</td>
+                                        <td>¥8,889.89</td>
+                                        <td>24.16%</td>
                                     </tr>
                                     <tr>
                                         <td>2</td>
                                         <td>SHZXD</td>
                                         <td>上海中心店</td>
-                                        <td>¥980,000</td>
-                                        <td>¥920,000</td>
-                                        <td>¥60,000</td>
-                                        <td>+6.52%</td>
-                                        <td>¥850,000</td>
-                                        <td>¥130,000</td>
-                                        <td>+15.29%</td>
-                                        <td>¥392,000</td>
-                                        <td>¥368,000</td>
-                                        <td>¥24,000</td>
-                                        <td>+6.52%</td>
-                                        <td>¥323,000</td>
-                                        <td>¥69,000</td>
-                                        <td>¥588,000</td>
-                                        <td>¥552,000</td>
-                                        <td>¥527,000</td>
-                                        <td>¥36,000</td>
-                                        <td>+6.52%</td>
-                                        <td>¥61,000</td>
-                                        <td>+11.57%</td>
-                                        <td>4,100</td>
-                                        <td>3,900</td>
-                                        <td>3,600</td>
-                                        <td>200</td>
-                                        <td>+5.13%</td>
-                                        <td>500</td>
-                                        <td>+13.89%</td>
-                                        <td>9,800</td>
-                                        <td>9,500</td>
-                                        <td>300</td>
-                                        <td>+3.16%</td>
-                                        <td>8,900</td>
-                                        <td>900</td>
-                                        <td>+10.11%</td>
-                                        <td>¥239.02</td>
-                                        <td>¥235.90</td>
-                                        <td>¥3.12</td>
-                                        <td>+1.32%</td>
-                                        <td>¥236.11</td>
-                                        <td>¥2.91</td>
-                                        <td>+1.23%</td>
+                                        <td>¥98,765.43</td>
+                                        <td>¥87,654.32</td>
+                                        <td>¥76,543.21</td>
+                                        <td>¥11,111.11</td>
+                                        <td>12.68%</td>
+                                        <td>¥62,222.22</td>
+                                        <td>¥56,419.76</td>
+                                        <td>¥48,888.89</td>
+                                        <td>987</td>
+                                        <td>876</td>
+                                        <td>765</td>
+                                        <td>111</td>
+                                        <td>12.67%</td>
+                                        <td>222</td>
+                                        <td>29.02%</td>
+                                        <td>2.3</td>
+                                        <td>2.1</td>
+                                        <td>1.9</td>
+                                        <td>0.2</td>
+                                        <td>9.52%</td>
+                                        <td>0.4</td>
+                                        <td>21.05%</td>
+                                        <td>¥100.07</td>
+                                        <td>¥100.06</td>
+                                        <td>¥100.06</td>
+                                        <td>¥0.01</td>
+                                        <td>0.01%</td>
+                                        <td>¥0.01</td>
+                                        <td>0.01%</td>
+                                        <td>¥36,543.21</td>
+                                        <td>¥31,234.56</td>
+                                        <td>¥27,654.32</td>
+                                        <td>¥5,308.65</td>
+                                        <td>16.99%</td>
+                                        <td>¥8,888.89</td>
+                                        <td>32.15%</td>
                                     </tr>
                                     <tr>
                                         <td>3</td>
                                         <td>GZTXD</td>
                                         <td>广州天河店</td>
-                                        <td>¥850,000</td>
-                                        <td>¥790,000</td>
-                                        <td>¥60,000</td>
-                                        <td>+7.59%</td>
-                                        <td>¥720,000</td>
-                                        <td>¥130,000</td>
-                                        <td>+18.06%</td>
-                                        <td>¥340,000</td>
-                                        <td>¥316,000</td>
-                                        <td>¥24,000</td>
-                                        <td>+7.59%</td>
-                                        <td>¥273,600</td>
-                                        <td>¥66,400</td>
-                                        <td>¥510,000</td>
-                                        <td>¥474,000</td>
-                                        <td>¥446,400</td>
-                                        <td>¥36,000</td>
-                                        <td>+7.59%</td>
-                                        <td>¥63,600</td>
-                                        <td>+14.25%</td>
-                                        <td>3,500</td>
-                                        <td>3,300</td>
-                                        <td>3,000</td>
-                                        <td>200</td>
-                                        <td>+6.06%</td>
-                                        <td>500</td>
-                                        <td>+16.67%</td>
-                                        <td>8,200</td>
-                                        <td>7,800</td>
-                                        <td>400</td>
-                                        <td>+5.13%</td>
-                                        <td>7,400</td>
-                                        <td>800</td>
-                                        <td>+10.81%</td>
-                                        <td>¥242.86</td>
-                                        <td>¥239.39</td>
-                                        <td>¥3.47</td>
-                                        <td>+1.45%</td>
-                                        <td>¥240.00</td>
-                                        <td>¥2.86</td>
-                                        <td>+1.19%</td>
+                                        <td>¥76,543.21</td>
+                                        <td>¥65,432.10</td>
+                                        <td>¥54,321.09</td>
+                                        <td>¥11,111.11</td>
+                                        <td>16.98%</td>
+                                        <td>¥47,888.89</td>
+                                        <td>¥41,975.32</td>
+                                        <td>¥34,197.64</td>
+                                        <td>765</td>
+                                        <td>654</td>
+                                        <td>543</td>
+                                        <td>111</td>
+                                        <td>16.97%</td>
+                                        <td>222</td>
+                                        <td>40.88%</td>
+                                        <td>2.1</td>
+                                        <td>1.9</td>
+                                        <td>1.7</td>
+                                        <td>0.2</td>
+                                        <td>10.53%</td>
+                                        <td>0.4</td>
+                                        <td>23.53%</td>
+                                        <td>¥100.06</td>
+                                        <td>¥100.05</td>
+                                        <td>¥100.04</td>
+                                        <td>¥0.01</td>
+                                        <td>0.01%</td>
+                                        <td>¥0.02</td>
+                                        <td>0.02%</td>
+                                        <td>¥28,654.32</td>
+                                        <td>¥23,456.78</td>
+                                        <td>¥20,123.45</td>
+                                        <td>¥5,197.54</td>
+                                        <td>22.16%</td>
+                                        <td>¥8,530.87</td>
+                                        <td>42.39%</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
+
                         <!-- 分页区域 -->
-                        <div class="pagination" style="margin-top: 20px; text-align: right;">
-                            <span class="page-info">共 3 条记录</span>
-                            <div class="page-controls">
-                                <button class="page-btn" disabled>上一页</button>
-                                <button class="page-btn active">1</button>
-                                <button class="page-btn" disabled>下一页</button>
-                            </div>
+                        <div class="pagination" style="display: flex; align-items: center; gap: 5px; margin-top: 10px; justify-content: flex-end;">
+                            <span>共 3 条</span>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&lt;</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; background-color: #1890ff; color: white;">1</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>2</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&gt;</button>
+                            <span>10条/页</span>
+                            <select class="select-input" style="width: 80px;">
+                                <option value="10" selected>10条/页</option>
+                                <option value="20">20条/页</option>
+                                <option value="50">50条/页</option>
+                            </select>
+                            <span>跳转至</span>
+                            <input type="text" class="text-input" style="width: 50px; text-align: center;" value="1">
+                            <span>页</span>
                         </div>
                     </div>
-
+                    
                     <!-- 卡片布局区域 -->
-                    <div class="cards-container" style="margin-top: 30px;">
+                    <div class="cards-container">
                         <!-- 金额卡片 -->
                         <div class="card">
                             <div class="card-header">
@@ -1663,24 +2008,16 @@
                             <div class="card-body">
                                 <div class="metric">
                                     <span class="metric-label">本期金额</span>
-                                    <span class="metric-value">¥1,250,000</span>
+                                    <span class="metric-value">¥298,765.42</span>
                                 </div>
                                 <div class="comparison-metrics">
-                                    <div class="comparison-item" style="display: none;">
-                                        <span class="comparison-label">环比金额</span>
-                                        <span class="comparison-value">¥1,180,000</span>
-                                    </div>
-                                    <div class="comparison-item" style="display: none;">
-                                        <span class="comparison-label">同比金额</span>
-                                        <span class="comparison-value">¥1,050,000</span>
-                                    </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比增长</span>
-                                        <span class="comparison-value positive">+5.93%</span>
+                                        <span class="comparison-value positive">+12.56%</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比增长</span>
-                                        <span class="comparison-value positive">+18.10%</span>
+                                        <span class="comparison-value positive">+28.73%</span>
                                     </div>
                                 </div>
                             </div>
@@ -1694,16 +2031,24 @@
                             <div class="card-body">
                                 <div class="metric">
                                     <span class="metric-label">本期成本</span>
-                                    <span class="metric-value">¥750,000</span>
+                                    <span class="metric-value">¥187,888.99</span>
                                 </div>
                                 <div class="comparison-metrics">
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比成本</span>
-                                        <span class="comparison-value">¥720,000</span>
+                                        <span class="comparison-value">¥169,506.19</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比成本</span>
-                                        <span class="comparison-value">¥680,000</span>
+                                        <span class="comparison-value">¥147,532.08</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">环比增长</span>
+                                        <span class="comparison-value positive">+10.85%</span>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <span class="comparison-label">同比增长</span>
+                                        <span class="comparison-value positive">+27.35%</span>
                                     </div>
                                 </div>
                             </div>
@@ -1717,24 +2062,24 @@
                             <div class="card-body">
                                 <div class="metric">
                                     <span class="metric-label">本期次数</span>
-                                    <span class="metric-value">5,200</span>
+                                    <span class="metric-value">2,986</span>
                                 </div>
                                 <div class="comparison-metrics">
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比次数</span>
-                                        <span class="comparison-value">4,950</span>
+                                        <span class="comparison-value">2,653</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比次数</span>
-                                        <span class="comparison-value">4,500</span>
+                                        <span class="comparison-value">2,310</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比增长</span>
-                                        <span class="comparison-value positive">+5.05%</span>
+                                        <span class="comparison-value positive">+12.55%</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比增长</span>
-                                        <span class="comparison-value positive">+15.56%</span>
+                                        <span class="comparison-value positive">+29.26%</span>
                                     </div>
                                 </div>
                             </div>
@@ -1748,24 +2093,24 @@
                             <div class="card-body">
                                 <div class="metric">
                                     <span class="metric-label">本期客品次</span>
-                                    <span class="metric-value">12,500</span>
+                                    <span class="metric-value">6.9</span>
                                 </div>
                                 <div class="comparison-metrics">
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比客品次</span>
-                                        <span class="comparison-value">12,100</span>
+                                        <span class="comparison-value">6.3</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比客品次</span>
-                                        <span class="comparison-value">11,200</span>
+                                        <span class="comparison-value">5.7</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比增长</span>
-                                        <span class="comparison-value positive">+3.31%</span>
+                                        <span class="comparison-value positive">+9.52%</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比增长</span>
-                                        <span class="comparison-value positive">+11.61%</span>
+                                        <span class="comparison-value positive">+21.05%</span>
                                     </div>
                                 </div>
                             </div>
@@ -1779,58 +2124,382 @@
                             <div class="card-body">
                                 <div class="metric">
                                     <span class="metric-label">本期客单价</span>
-                                    <span class="metric-value">¥240.38</span>
+                                    <span class="metric-value">¥100.06</span>
                                 </div>
                                 <div class="comparison-metrics">
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比客单价</span>
-                                        <span class="comparison-value">¥238.38</span>
+                                        <span class="comparison-value">¥100.05</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比客单价</span>
-                                        <span class="comparison-value">¥233.33</span>
+                                        <span class="comparison-value">¥100.47</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比增长</span>
-                                        <span class="comparison-value positive">+0.84%</span>
+                                        <span class="comparison-value positive">+0.01%</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比增长</span>
-                                        <span class="comparison-value positive">+3.02%</span>
+                                        <span class="comparison-value negative">-0.41%</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 毛利率卡片 -->
+                        <!-- 毛利卡片 -->
                         <div class="card">
                             <div class="card-header">
-                                <h3>毛利率</h3>
+                                <h3>毛利</h3>
                             </div>
                             <div class="card-body">
                                 <div class="metric">
-                                    <span class="metric-label">本期毛利率</span>
-                                    <span class="metric-value">40.00%</span>
+                                    <span class="metric-label">本期毛利</span>
+                                    <span class="metric-value">¥110,876.43</span>
                                 </div>
                                 <div class="comparison-metrics">
                                     <div class="comparison-item">
-                                        <span class="comparison-label">环比毛利率</span>
-                                        <span class="comparison-value">38.98%</span>
+                                        <span class="comparison-label">环比毛利</span>
+                                        <span class="comparison-value">¥95,925.90</span>
                                     </div>
                                     <div class="comparison-item">
-                                        <span class="comparison-label">同比毛利率</span>
-                                        <span class="comparison-value">35.24%</span>
+                                        <span class="comparison-label">同比毛利</span>
+                                        <span class="comparison-value">¥84,566.78</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比增长</span>
-                                        <span class="comparison-value positive">+1.02%</span>
+                                        <span class="comparison-value positive">+15.59%</span>
                                     </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">同比增长</span>
-                                        <span class="comparison-value positive">+4.76%</span>
+                                        <span class="comparison-value positive">+31.11%</span>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 商品销售排名表页面 -->
+                <div id="product-sales-ranking" class="page-content">
+                    <div class="content-header">
+                        <h2>商品销售排名表</h2>
+                        <div class="header-actions">
+                            <button class="btn" id="advanced-query-btn">高级查询</button>
+                            <div class="btn-dropdown">
+                                <button class="btn dropdown-toggle" id="export-btn">
+                                    导出 <span class="dropdown-arrow">▼</span>
+                                </button>
+                                <div class="dropdown-menu" id="export-dropdown">
+                                    <a href="#" class="dropdown-item" id="export-data">导出数据</a>
+                                    <a href="#" class="dropdown-item" id="view-export-records">查看导出记录</a>
+                                    <a href="#" class="dropdown-item" id="export-field-settings">导出字段设置</a>
+                                </div>
+                            </div>
+                            <a href="#" class="btn" style="display: none;">打印</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 筛选条件 -->
+                    <div class="filter-section">
+                        <div class="filter-content">
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label>商品编码：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入">
+                                </div>
+                                <div class="filter-item">
+                                    <label>商品名称：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入">
+                                </div>
+                                <div class="filter-item">
+                                    <label>月份：</label>
+                                    <select class="select-input">
+                                        <option value="">全部</option>
+                                        <option value="1">1月</option>
+                                        <option value="2">2月</option>
+                                        <option value="3">3月</option>
+                                        <option value="4">4月</option>
+                                        <option value="5">5月</option>
+                                        <option value="6">6月</option>
+                                        <option value="7">7月</option>
+                                        <option value="8">8月</option>
+                                        <option value="9">9月</option>
+                                        <option value="10">10月</option>
+                                        <option value="11">11月</option>
+                                        <option value="12">12月</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label>年份：</label>
+                                    <select class="select-input">
+                                        <option value="">全部</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2026">2026</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label>生产企业编号：</label>
+                                    <input type="text" class="filter-input" placeholder="请输入">
+                                </div>
+                            </div>
+                            <div class="filter-actions">
+                                <button class="btn btn-primary">查询</button>
+                                <button class="btn">重置</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 高级查询 -->
+                    <div class="advanced-query" style="display: none; margin-top: 20px; padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
+                        <h4 style="margin-top: 0; margin-bottom: 15px;">高级查询</h4>
+                        <div class="filter-row">
+                            <div class="filter-item">
+                                <label>销售区域：</label>
+                                <select class="select-input">
+                                    <option value="">全部</option>
+                                    <option value="north">北区</option>
+                                    <option value="south">南区</option>
+                                    <option value="east">东区</option>
+                                    <option value="west">西区</option>
+                                </select>
+                            </div>
+                            <div class="filter-item">
+                                <label>商品类别：</label>
+                                <select class="select-input">
+                                    <option value="">全部</option>
+                                    <option value="medicine">药品</option>
+                                    <option value="device">医疗器械</option>
+                                    <option value="health">保健品</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+                            <div class="filter-item">
+                                <label>销售渠道：</label>
+                                <select class="select-input">
+                                    <option value="">全部</option>
+                                    <option value="online">线上</option>
+                                    <option value="offline">线下</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 图表区域 -->
+                    <div class="chart-section">
+                        <h3>销售排名趋势</h3>
+                        <div class="chart-container">
+                            <div id="sales-chart" style="height: 300px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; padding: 20px; color: white;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                                    <div>
+                                        <h4 style="margin: 0; font-size: 16px;">Top 5 商品销售排名</h4>
+                                        <p style="margin: 5px 0; font-size: 12px; opacity: 0.8;">2026年4月</p>
+                                    </div>
+                                    <div style="display: flex; gap: 10px;">
+                                        <div style="display: flex; align-items: center; gap: 5px;">
+                                            <span style="width: 12px; height: 12px; background-color: #ffffff; border-radius: 2px;"></span>
+                                            <span style="font-size: 12px;">销售金额</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="height: 200px; display: flex; align-items: flex-end; justify-content: space-around;">
+                                    <!-- 商品1 -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                                        <div style="width: 60px; background-color: rgba(255, 255, 255, 0.8); border-radius: 4px 4px 0 0; transition: height 0.5s ease; height: 120px; margin-bottom: 10px;"></div>
+                                        <div style="text-align: center;">
+                                            <div style="font-size: 12px; font-weight: bold;">海之</div>
+                                            <div style="font-size: 10px; opacity: 0.8;">¥1,200</div>
+                                        </div>
+                                    </div>
+                                    <!-- 商品2 -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                                        <div style="width: 60px; background-color: rgba(255, 255, 255, 0.8); border-radius: 4px 4px 0 0; transition: height 0.5s ease; height: 98px; margin-bottom: 10px;"></div>
+                                        <div style="text-align: center;">
+                                            <div style="font-size: 12px; font-weight: bold;">脑立清</div>
+                                            <div style="font-size: 10px; opacity: 0.8;">¥980</div>
+                                        </div>
+                                    </div>
+                                    <!-- 商品3 -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                                        <div style="width: 60px; background-color: rgba(255, 255, 255, 0.8); border-radius: 4px 4px 0 0; transition: height 0.5s ease; height: 85px; margin-bottom: 10px;"></div>
+                                        <div style="text-align: center;">
+                                            <div style="font-size: 12px; font-weight: bold;">感冒清</div>
+                                            <div style="font-size: 10px; opacity: 0.8;">¥850</div>
+                                        </div>
+                                    </div>
+                                    <!-- 商品4 -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                                        <div style="width: 60px; background-color: rgba(255, 255, 255, 0.8); border-radius: 4px 4px 0 0; transition: height 0.5s ease; height: 76px; margin-bottom: 10px;"></div>
+                                        <div style="text-align: center;">
+                                            <div style="font-size: 12px; font-weight: bold;">板蓝根</div>
+                                            <div style="font-size: 10px; opacity: 0.8;">¥760</div>
+                                        </div>
+                                    </div>
+                                    <!-- 商品5 -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                                        <div style="width: 60px; background-color: rgba(255, 255, 255, 0.8); border-radius: 4px 4px 0 0; transition: height 0.5s ease; height: 65px; margin-bottom: 10px;"></div>
+                                        <div style="text-align: center;">
+                                            <div style="font-size: 12px; font-weight: bold;">藿香正气水</div>
+                                            <div style="font-size: 10px; opacity: 0.8;">¥650</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 数据表格 -->
+                    <div class="table-section">
+                        <div class="table-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>商品销售排名数据</h3>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <label>排名方式：</label>
+                    <select id="sort-select" class="select-input" style="width: 120px;">
+                        <option value="amount">按金额排名</option>
+                        <option value="quantity" selected>按数量排名</option>
+                    </select>
+                </div>
+            </div>
+                        <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>排名</th>
+                                        <th>商品编码</th>
+                                        <th>商品名称</th>
+                                        <th>规格</th>
+                                        <th>单位</th>
+                                        <th>生产企业</th>
+                                        <th>数量</th>
+                                        <th>金额</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="highlighted">
+                                        <td>1</td>
+                                        <td>000020</td>
+                                        <td>海之</td>
+                                        <td>1:1</td>
+                                        <td>盒</td>
+                                        <td>海南同洲制药股份有限公司</td>
+                                        <td>120</td>
+                                        <td>¥1,200.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>79301</td>
+                                        <td>脑立清</td>
+                                        <td>100片</td>
+                                        <td>瓶</td>
+                                        <td>株洲千金药业股份有限公司</td>
+                                        <td>98</td>
+                                        <td>¥980.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>79302</td>
+                                        <td>感冒清</td>
+                                        <td>50片</td>
+                                        <td>盒</td>
+                                        <td>广州白云山制药股份有限公司</td>
+                                        <td>85</td>
+                                        <td>¥850.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>79303</td>
+                                        <td>板蓝根</td>
+                                        <td>10袋</td>
+                                        <td>包</td>
+                                        <td>云南白药集团股份有限公司</td>
+                                        <td>76</td>
+                                        <td>¥760.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>79304</td>
+                                        <td>藿香正气水</td>
+                                        <td>10ml*10支</td>
+                                        <td>盒</td>
+                                        <td>太极集团有限公司</td>
+                                        <td>65</td>
+                                        <td>¥650.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>79305</td>
+                                        <td>布洛芬缓释胶囊</td>
+                                        <td>0.3g*10粒</td>
+                                        <td>盒</td>
+                                        <td>中美天津史克制药有限公司</td>
+                                        <td>58</td>
+                                        <td>¥580.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>79306</td>
+                                        <td>阿莫西林胶囊</td>
+                                        <td>0.25g*24粒</td>
+                                        <td>盒</td>
+                                        <td>哈药集团制药总厂</td>
+                                        <td>52</td>
+                                        <td>¥520.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>79307</td>
+                                        <td>盐酸伐地那非片</td>
+                                        <td>20mg*1片</td>
+                                        <td>盒</td>
+                                        <td>拜耳医药保健有限公司</td>
+                                        <td>45</td>
+                                        <td>¥4,500.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>79308</td>
+                                        <td>复方氨酚烷胺胶囊</td>
+                                        <td>10粒</td>
+                                        <td>盒</td>
+                                        <td>仁和药业股份有限公司</td>
+                                        <td>42</td>
+                                        <td>¥420.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>79309</td>
+                                        <td>维生素C片</td>
+                                        <td>0.1g*100片</td>
+                                        <td>瓶</td>
+                                        <td>华北制药股份有限公司</td>
+                                        <td>38</td>
+                                        <td>¥380.00</td>
+                                    </tr>
+                                    <!-- 汇总行 -->
+                                    <tr style="background-color: #f5f5f5; font-weight: bold;">
+                                        <td colspan="6">合计</td>
+                                        <td>624</td>
+                                        <td>¥8,680.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" style="display: flex; align-items: center; gap: 5px; margin-top: 10px; justify-content: flex-end;">
+                            <span>共 10 条</span>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;">&lt;</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; background-color: #1890ff; color: white;">1</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>2</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&gt;</button>
+                            <span>10条/页</span>
+                            <select class="select-input" style="width: 80px;">
+                                <option value="10" selected>10条/页</option>
+                                <option value="20">20条/页</option>
+                                <option value="50">50条/页</option>
+                            </select>
+                            <span>跳转至</span>
+                            <input type="text" class="text-input" style="width: 50px; text-align: center;" value="1">
+                            <span>页</span>
                         </div>
                     </div>
                 </div>
@@ -2225,13 +2894,20 @@
                         </div>
 
                         <!-- 分页区域 -->
-                        <div class="pagination" style="margin-top: 20px; text-align: right;">
-                            <span class="page-info">共 3 条记录</span>
-                            <div class="page-controls">
-                                <button class="page-btn" disabled>上一页</button>
-                                <button class="page-btn active">1</button>
-                                <button class="page-btn" disabled>下一页</button>
-                            </div>
+                        <div class="pagination" style="display: flex; align-items: center; gap: 5px; margin-top: 10px; justify-content: flex-end;">
+                            <span>共 3 条</span>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&lt;</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; background-color: #1890ff; color: white;">1</button>
+                            <button class="btn" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; padding: 0;" disabled>&gt;</button>
+                            <span>10条/页</span>
+                            <select class="select-input" style="width: 80px;">
+                                <option value="10" selected>10条/页</option>
+                                <option value="20">20条/页</option>
+                                <option value="50">50条/页</option>
+                            </select>
+                            <span>跳转至</span>
+                            <input type="text" class="text-input" style="width: 50px; text-align: center;" value="1">
+                            <span>页</span>
                         </div>
                     </div>
 
@@ -2248,14 +2924,6 @@
                                     <span class="metric-value">¥1,250,000</span>
                                 </div>
                                 <div class="comparison-metrics">
-                                    <div class="comparison-item">
-                                        <span class="comparison-label">环比金额</span>
-                                        <span class="comparison-value">¥1,180,000</span>
-                                    </div>
-                                    <div class="comparison-item">
-                                        <span class="comparison-label">同比金额</span>
-                                        <span class="comparison-value">¥1,050,000</span>
-                                    </div>
                                     <div class="comparison-item">
                                         <span class="comparison-label">环比增长</span>
                                         <span class="comparison-value positive">+5.93%</span>
@@ -3297,20 +3965,12 @@
                     </div>
                     <div class="comparison-metrics">
                         <div class="comparison-item">
-                            <span class="comparison-label">环比金额</span>
-                            <span class="comparison-value">¥1,180,000</span>
-                        </div>
-                        <div class="comparison-item">
-                            <span class="comparison-label">同比金额</span>
-                            <span class="comparison-value">¥1,050,000</span>
-                        </div>
-                        <div class="comparison-item">
                             <span class="comparison-label">环比增长</span>
                             <span class="comparison-value positive">+5.93%</span>
                         </div>
                         <div class="comparison-item">
                             <span class="comparison-label">同比增长</span>
-                            <span class="comparison-value positive">+18.10%</span>
+                            <span class="comparison-value positive">+19.05%</span>
                         </div>
                     </div>
                 </div>

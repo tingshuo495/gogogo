@@ -493,7 +493,7 @@ function initSalesComparisonQuery() {
             // 添加当前行的选中状态
             row.classList.add('selected');
             // 更新卡片数据
-            updateSalesCardsFromSelectedRow(row);
+            updateSalesComparisonCardsFromRow(row);
         });
     });
     
@@ -552,6 +552,856 @@ function initSalesComparisonQuery() {
                 dropdown.classList.remove('show');
             }
         };
+    }
+}
+
+// 初始化门店经营目录报表页面
+function initStoreCatalogReport() {
+    const page = document.getElementById('store-catalog-report');
+    if (!page) return;
+    
+    // 初始化业务机构多选下拉组件
+    const multiSelect = page.querySelector('.multi-select');
+    let options = [];
+    let selectedOptions = [];
+    let updateMultiSelectInput = function() {};
+    
+    if (multiSelect) {
+        const input = multiSelect.querySelector('.multi-select-input');
+        const dropdown = multiSelect.querySelector('.multi-select-dropdown');
+        const placeholder = input.querySelector('.placeholder');
+        const clearBtn = input.querySelector('.clear-btn');
+        options = multiSelect.querySelectorAll('.select-option');
+        
+        // 点击输入框显示/隐藏下拉菜单
+        input.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // 点击选项
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                if (option.classList.contains('select-all')) {
+                    // 全选/取消全选
+                    const isSelected = option.classList.contains('selected');
+                    options.forEach(opt => {
+                        if (opt !== option) {
+                            opt.classList.toggle('selected', !isSelected);
+                        }
+                    });
+                    option.classList.toggle('selected', !isSelected);
+                    selectedOptions = isSelected ? [] : Array.from(options).filter(opt => opt !== option).map(opt => opt.dataset.value);
+                } else {
+                    const value = option.dataset.value;
+                    if (option.classList.contains('selected')) {
+                        option.classList.remove('selected');
+                        selectedOptions = selectedOptions.filter(v => v !== value);
+                        // 取消全选状态
+                        const selectAllOption = multiSelect.querySelector('.select-option.select-all');
+                        selectAllOption.classList.remove('selected');
+                    } else {
+                        option.classList.add('selected');
+                        selectedOptions.push(value);
+                        // 检查是否全选
+                        const allOptions = multiSelect.querySelectorAll('.select-option:not(.select-all)');
+                        const allSelected = Array.from(allOptions).every(opt => opt.classList.contains('selected'));
+                        if (allSelected) {
+                            const selectAllOption = multiSelect.querySelector('.select-option.select-all');
+                            selectAllOption.classList.add('selected');
+                        }
+                    }
+                }
+                updateMultiSelectInput();
+            });
+        });
+        
+        // 点击清除按钮
+        clearBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedOptions = [];
+            options.forEach(option => option.classList.remove('selected'));
+            updateMultiSelectInput();
+        });
+        
+        // 更新输入框显示
+        updateMultiSelectInput = function() {
+            if (selectedOptions.length > 0) {
+                placeholder.textContent = selectedOptions.join(', ');
+                clearBtn.style.display = 'inline';
+            } else {
+                placeholder.textContent = '请选择';
+                clearBtn.style.display = 'none';
+            }
+        };
+        
+        // 点击页面其他地方关闭下拉菜单
+        document.addEventListener('click', () => {
+            dropdown.style.display = 'none';
+        });
+        
+        // 阻止事件冒泡
+        dropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    }
+    
+    // 为业务机构列表添加点击事件
+    const orgRows = page.querySelectorAll('.table-section:nth-child(3) tbody tr');
+    orgRows.forEach(row => {
+        row.addEventListener('click', function() {
+            // 移除所有行的高亮状态
+            orgRows.forEach(r => r.classList.remove('highlighted'));
+            // 添加当前行的高亮状态
+            this.classList.add('highlighted');
+            
+            // 获取当前业务机构编码
+            const orgCode = this.querySelector('td:nth-child(3)').textContent.trim();
+            
+            // 根据业务机构编码更新商品列表
+            updateProductList(orgCode);
+        });
+    });
+    
+    // 初始化查询按钮
+    const queryBtn = page.querySelector('.btn-primary');
+    if (queryBtn) {
+        queryBtn.addEventListener('click', () => {
+            // 获取查询条件
+            const status = page.querySelector('select:first-child').value;
+            const selectedOrgs = multiSelect ? Array.from(multiSelect.querySelectorAll('.select-option.selected:not(.select-all)')).map(opt => opt.dataset.value) : [];
+            const priceGroup = page.querySelector('select:nth-child(2)').value;
+            
+            // 筛选业务机构列表
+            filterOrgList(status, selectedOrgs, priceGroup);
+        });
+    }
+    
+    // 初始化重置按钮
+    const resetBtn = page.querySelector('.btn:not(.btn-primary)');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            // 重置状态选择
+            page.querySelector('select:first-child').value = '';
+            
+            // 重置业务机构选择
+            if (multiSelect) {
+                selectedOptions = [];
+                options.forEach(option => option.classList.remove('selected'));
+                updateMultiSelectInput();
+            }
+            
+            // 重置零售价格组编码选择
+            page.querySelector('select:nth-child(2)').value = '';
+            
+            // 重置业务机构列表
+            resetOrgList();
+        });
+    }
+}
+
+// 筛选业务机构列表
+function filterOrgList(status, selectedOrgs, priceGroup) {
+    const orgRows = document.querySelectorAll('#store-catalog-report .table-section:nth-child(3) tbody tr');
+    let hasVisibleRow = false;
+    
+    orgRows.forEach(row => {
+        const orgCode = row.querySelector('td:nth-child(3)').textContent.trim();
+        const orgPriceGroup = row.querySelector('td:nth-child(10)').textContent.trim();
+        
+        // 检查是否满足筛选条件
+        const statusMatch = !status; // 状态筛选暂时未实现，因为表格中没有明确的状态字段
+        const orgMatch = !selectedOrgs.length || selectedOrgs.includes(orgCode);
+        const priceGroupMatch = !priceGroup || 
+            (priceGroup === 'xy' && orgPriceGroup.includes('xy价格组')) ||
+            (priceGroup === 'default' && orgPriceGroup.includes('默认价格a')) ||
+            (priceGroup === 'other' && orgPriceGroup && !orgPriceGroup.includes('xy价格组') && !orgPriceGroup.includes('默认价格a'));
+        
+        if (statusMatch && orgMatch && priceGroupMatch) {
+            row.style.display = '';
+            hasVisibleRow = true;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    
+    // 如果没有匹配的行，显示提示
+    if (!hasVisibleRow) {
+        alert('没有找到符合条件的业务机构');
+    }
+}
+
+// 重置业务机构列表
+function resetOrgList() {
+    const orgRows = document.querySelectorAll('#store-catalog-report .table-section:nth-child(3) tbody tr');
+    orgRows.forEach(row => {
+        row.style.display = '';
+    });
+}
+
+// 初始化导出设置弹窗
+function initExportModal() {
+    const modal = document.getElementById('export-modal');
+    if (!modal) return;
+    
+    // 关闭按钮点击事件
+    const closeBtn = document.getElementById('close-export');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    }
+    
+    // 取消按钮点击事件
+    const cancelBtn = document.getElementById('cancel-export');
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    }
+    
+    // 导出按钮点击事件
+    const confirmBtn = document.getElementById('confirm-export');
+    if (confirmBtn) {
+        confirmBtn.addEventListener('click', () => {
+            // 模拟导出操作
+            alert('导出功能已触发');
+            modal.style.display = 'none';
+        });
+    }
+}
+
+// 初始化商品销售排名表页面
+function initProductSalesRanking() {
+    const page = document.getElementById('product-sales-ranking');
+    if (!page) return;
+    
+    // 初始化导出弹窗
+    initExportModal();
+    
+    // 初始化高级查询按钮
+    const advancedQueryBtn = page.querySelector('#advanced-query-btn');
+    if (advancedQueryBtn) {
+        advancedQueryBtn.addEventListener('click', () => {
+            const advancedQuery = page.querySelector('.advanced-query');
+            if (advancedQuery) {
+                advancedQuery.style.display = advancedQuery.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+    }
+    
+    // 初始化导出下拉菜单
+    const exportBtn = page.querySelector('#export-btn');
+    const exportDropdown = page.querySelector('#export-dropdown');
+    if (exportBtn && exportDropdown) {
+        exportBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            exportDropdown.style.display = exportDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // 点击页面其他地方关闭下拉菜单
+        document.addEventListener('click', () => {
+            exportDropdown.style.display = 'none';
+        });
+        
+        // 阻止事件冒泡
+        exportDropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+        
+        // 初始化导出字段设置按钮
+        const exportFieldSettingsBtn = page.querySelector('#export-field-settings');
+        if (exportFieldSettingsBtn) {
+            exportFieldSettingsBtn.onclick = function(e) {
+                e.preventDefault();
+                const modal = document.getElementById('export-modal');
+                if (modal) {
+                    // 清空现有字段列表
+                    const fieldList = modal.querySelector('.field-list');
+                    if (fieldList) {
+                        fieldList.innerHTML = '';
+                    }
+                    
+                    // 添加商品销售排名表的字段
+                    const fields = [
+                        '排名',
+                        '商品编码',
+                        '商品名称',
+                        '规格',
+                        '单位',
+                        '生产企业',
+                        '数量',
+                        '金额'
+                    ];
+                    
+                    fields.forEach(field => {
+                        const fieldItem = document.createElement('div');
+                        fieldItem.className = 'field-item';
+                        fieldItem.innerHTML = `
+                            <label>
+                                <input type="checkbox" class="field-checkbox" checked> ${field}
+                            </label>
+                        `;
+                        fieldList.appendChild(fieldItem);
+                    });
+                    
+                    // 更新字段计数
+                    const selectedFieldsCount = modal.querySelector('#selected-fields-count');
+                    if (selectedFieldsCount) {
+                        selectedFieldsCount.textContent = fields.length;
+                    }
+                    
+                    const exportDataCount = modal.querySelector('#export-data-count');
+                    if (exportDataCount) {
+                        exportDataCount.textContent = '5'; // 模拟数据条数
+                    }
+                    
+                    // 显示模态框
+                    modal.style.display = 'flex';
+                }
+                
+                // 关闭下拉菜单
+                exportDropdown.style.display = 'none';
+            };
+        }
+    }
+    
+    // 初始化查询按钮
+    const queryBtn = page.querySelector('.btn-primary');
+    if (queryBtn) {
+        queryBtn.addEventListener('click', () => {
+            // 获取查询条件
+            const productCode = page.querySelector('input[placeholder="请输入"]:nth-child(2)').value.trim();
+            const productName = page.querySelector('input[placeholder="请输入"]:nth-child(5)').value.trim();
+            const month = page.querySelector('select:nth-child(1)').value;
+            const year = page.querySelector('select:nth-child(2)').value;
+            const manufacturerCode = page.querySelector('input[placeholder="请输入"]:nth-child(8)').value.trim();
+            
+            // 筛选商品销售排名数据
+            const rows = page.querySelectorAll('.data-table tbody tr:not(:last-child)');
+            let visibleCount = 0;
+            let totalQuantity = 0;
+            let totalAmount = 0;
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                const rowProductCode = cells[1].textContent.trim();
+                const rowProductName = cells[2].textContent.trim();
+                const rowQuantity = parseInt(cells[6].textContent.trim());
+                const rowAmount = parseFloat(cells[7].textContent.trim().replace(/[¥,]/g, ''));
+                
+                // 检查是否符合筛选条件
+                const matchProductCode = !productCode || rowProductCode.includes(productCode);
+                const matchProductName = !productName || rowProductName.includes(productName);
+                
+                // 这里简化处理，实际应用中可能需要根据真实数据结构进行月份和年份的筛选
+                // const matchMonth = !month || rowMonth === month;
+                // const matchYear = !year || rowYear === year;
+                // const matchManufacturerCode = !manufacturerCode || rowManufacturerCode.includes(manufacturerCode);
+                
+                if (matchProductCode && matchProductName) {
+                    row.style.display = '';
+                    visibleCount++;
+                    totalQuantity += rowQuantity;
+                    totalAmount += rowAmount;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // 按照当前选择的排名方式进行排序
+            const sortSelect = page.querySelector('#sort-select');
+            if (sortSelect) {
+                const sortBy = sortSelect.value;
+                const tbody = page.querySelector('.data-table tbody');
+                const totalRow = tbody.querySelector('tr:last-child'); // 保存合计行
+                const visibleRows = Array.from(tbody.querySelectorAll('tr:not(:last-child)')).filter(row => row.style.display !== 'none');
+                
+                // 排序逻辑
+                visibleRows.sort((a, b) => {
+                    const aCells = a.querySelectorAll('td');
+                    const bCells = b.querySelectorAll('td');
+                    
+                    if (sortBy === 'amount') {
+                        const aValue = parseFloat(aCells[7].textContent.trim().replace(/[¥,]/g, ''));
+                        const bValue = parseFloat(bCells[7].textContent.trim().replace(/[¥,]/g, ''));
+                        return bValue - aValue; // 降序
+                    } else if (sortBy === 'quantity') {
+                        const aValue = parseInt(aCells[6].textContent.trim());
+                        const bValue = parseInt(bCells[6].textContent.trim());
+                        return bValue - aValue; // 降序
+                    }
+                    return 0;
+                });
+                
+                // 清空tbody并重新插入行
+                tbody.innerHTML = '';
+                
+                // 重新排序行并更新排名
+                visibleRows.forEach((row, index) => {
+                    const cells = row.querySelectorAll('td');
+                    cells[0].textContent = index + 1; // 更新排名
+                    tbody.appendChild(row);
+                });
+                
+                // 将合计行添加到表格底部
+                if (totalRow) {
+                    tbody.appendChild(totalRow);
+                }
+                
+                // 更新销售排名趋势图表
+                updateSalesChart(sortBy, visibleRows);
+            }
+            
+            // 更新合计栏
+            const totalRow = page.querySelector('.data-table tbody tr:last-child');
+            if (totalRow) {
+                const totalCells = totalRow.querySelectorAll('td');
+                if (totalCells.length >= 8) {
+                    totalCells[6].textContent = totalQuantity;
+                    totalCells[7].textContent = `¥${totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                }
+            }
+            
+            // 更新分页信息
+            const pagination = page.querySelector('.pagination');
+            if (pagination) {
+                const recordCountElement = pagination.querySelector('span:last-child');
+                if (recordCountElement) {
+                    recordCountElement.textContent = `共 ${visibleCount} 条记录`;
+                }
+            }
+            
+            // 提示用户查询结果
+            alert(`查询完成，共找到 ${visibleCount} 条符合条件的记录\n合计数量: ${totalQuantity}\n合计金额: ¥${totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+        });
+    }
+    
+    // 初始化重置按钮
+    const resetBtn = page.querySelector('.btn:not(.btn-primary)');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            // 重置所有查询条件
+            page.querySelectorAll('input').forEach(input => {
+                input.value = '';
+            });
+            page.querySelectorAll('select').forEach(select => {
+                if (select.id !== 'sort-select') {
+                    select.value = '';
+                }
+            });
+            
+            // 显示所有行并计算总计
+            const tbody = page.querySelector('.data-table tbody');
+            const totalRow = tbody.querySelector('tr:last-child'); // 保存合计行
+            const rows = Array.from(tbody.querySelectorAll('tr:not(:last-child)'));
+            let totalQuantity = 0;
+            let totalAmount = 0;
+            
+            rows.forEach(row => {
+                row.style.display = '';
+                const cells = row.querySelectorAll('td');
+                const rowQuantity = parseInt(cells[6].textContent.trim());
+                const rowAmount = parseFloat(cells[7].textContent.trim().replace(/[¥,]/g, ''));
+                totalQuantity += rowQuantity;
+                totalAmount += rowAmount;
+            });
+            
+            // 按照当前选择的排名方式重新排序
+            const sortSelect = page.querySelector('#sort-select');
+            if (sortSelect) {
+                const sortBy = sortSelect.value;
+                
+                // 排序逻辑
+                rows.sort((a, b) => {
+                    const aCells = a.querySelectorAll('td');
+                    const bCells = b.querySelectorAll('td');
+                    
+                    if (sortBy === 'amount') {
+                        const aValue = parseFloat(aCells[7].textContent.trim().replace(/[¥,]/g, ''));
+                        const bValue = parseFloat(bCells[7].textContent.trim().replace(/[¥,]/g, ''));
+                        return bValue - aValue; // 降序
+                    } else if (sortBy === 'quantity') {
+                        const aValue = parseInt(aCells[6].textContent.trim());
+                        const bValue = parseInt(bCells[6].textContent.trim());
+                        return bValue - aValue; // 降序
+                    }
+                    return 0;
+                });
+                
+                // 清空tbody并重新插入行
+                tbody.innerHTML = '';
+                
+                // 重新排序行并更新排名
+                rows.forEach((row, index) => {
+                    const cells = row.querySelectorAll('td');
+                    cells[0].textContent = index + 1; // 更新排名
+                    tbody.appendChild(row);
+                });
+                
+                // 将合计行添加到表格底部
+                if (totalRow) {
+                    const totalCells = totalRow.querySelectorAll('td');
+                    if (totalCells.length >= 8) {
+                        totalCells[6].textContent = totalQuantity;
+                        totalCells[7].textContent = `¥${totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    }
+                    tbody.appendChild(totalRow);
+                }
+                
+                // 更新销售排名趋势图表
+                updateSalesChart(sortBy, rows);
+            }
+            
+            // 重置分页信息
+            const pagination = page.querySelector('.pagination');
+            if (pagination) {
+                const recordCountElement = pagination.querySelector('span:last-child');
+                if (recordCountElement) {
+                    recordCountElement.textContent = '共 10 条记录';
+                }
+            }
+        });
+    }
+    
+    // 初始化排序功能
+    const sortSelect = page.querySelector('#sort-select');
+    if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+            const sortBy = sortSelect.value;
+            sortTable(sortBy);
+        });
+        
+        // 页面加载时默认按数量排序
+        const sortBy = sortSelect.value;
+        sortTable(sortBy);
+        
+        // 初始化图表
+        const tbody = page.querySelector('.data-table tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr:not(:last-child)'));
+        updateSalesChart(sortSelect.value, rows);
+    }
+    
+    // 初始化分页控件
+    initPagination();
+    
+    // 分页控件初始化函数
+    function initPagination() {
+        const pagination = page.querySelector('.pagination');
+        if (!pagination) return;
+        
+        // 获取分页元素
+        const prevBtn = pagination.querySelector('button:nth-child(2)'); // 上一页按钮
+        const nextBtn = pagination.querySelector('button:nth-child(5)'); // 下一页按钮
+        const pageBtns = pagination.querySelectorAll('button:nth-child(n+3):nth-child(-n+4)'); // 页码按钮
+        const pageSizeSelect = pagination.querySelector('select'); // 每页显示条数选择
+        const jumpInput = pagination.querySelector('input'); // 跳转输入框
+        
+        // 模拟当前页码和总页数（只显示前10条，所以总页数为1）
+        let currentPage = 1;
+        const totalPages = 1;
+        
+        // 禁用上一页和下一页按钮
+        if (prevBtn) {
+            prevBtn.disabled = true;
+        }
+        if (nextBtn) {
+            nextBtn.disabled = true;
+        }
+        
+        // 禁用第2页按钮
+        if (pageBtns.length > 1) {
+            pageBtns[1].disabled = true;
+        }
+        
+        // 上一页按钮点击事件
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                // 因为总页数为1，所以上一页按钮被禁用，此事件不会触发
+            });
+        }
+        
+        // 下一页按钮点击事件
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                // 因为总页数为1，所以下一页按钮被禁用，此事件不会触发
+            });
+        }
+        
+        // 页码按钮点击事件
+        pageBtns.forEach((btn, index) => {
+            if (index === 0) { // 只处理第1页按钮
+                btn.addEventListener('click', () => {
+                    currentPage = 1;
+                    updatePaginationUI();
+                    // 这里可以添加实际的分页逻辑
+                    alert(`跳转到第 ${currentPage} 页`);
+                });
+            }
+        });
+        
+        // 每页显示条数变更事件
+        if (pageSizeSelect) {
+            pageSizeSelect.addEventListener('change', () => {
+                const pageSize = pageSizeSelect.value;
+                // 这里可以添加实际的分页逻辑
+                alert(`每页显示 ${pageSize} 条`);
+            });
+        }
+        
+        // 跳转功能
+        // 添加回车键事件
+        if (jumpInput) {
+            jumpInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const pageNum = parseInt(jumpInput.value);
+                    if (pageNum === 1) {
+                        currentPage = pageNum;
+                        updatePaginationUI();
+                        // 这里可以添加实际的分页逻辑
+                        alert(`跳转到第 ${currentPage} 页`);
+                    } else {
+                        alert(`请输入有效的页码（1）`);
+                        jumpInput.value = currentPage;
+                    }
+                }
+            });
+        }
+        
+        // 更新分页UI
+        function updatePaginationUI() {
+            // 更新页码按钮状态
+            pageBtns.forEach((btn, index) => {
+                if (index === 0) { // 只处理第1页按钮
+                    btn.style.backgroundColor = '#1890ff';
+                    btn.style.color = 'white';
+                } else {
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                }
+            });
+            
+            // 更新跳转输入框
+            if (jumpInput) {
+                jumpInput.value = currentPage;
+            }
+        }
+    }
+    
+    // 排序表格数据
+    function sortTable(sortBy) {
+        const tbody = page.querySelector('.data-table tbody');
+        const totalRow = tbody.querySelector('tr:last-child'); // 保存合计行
+        const rows = Array.from(tbody.querySelectorAll('tr:not(:last-child)'));
+        
+        // 排序逻辑
+        rows.sort((a, b) => {
+            const aCells = a.querySelectorAll('td');
+            const bCells = b.querySelectorAll('td');
+            
+            if (sortBy === 'amount') {
+                const aValue = parseFloat(aCells[7].textContent.trim().replace(/[¥,]/g, ''));
+                const bValue = parseFloat(bCells[7].textContent.trim().replace(/[¥,]/g, ''));
+                return bValue - aValue; // 降序
+            } else if (sortBy === 'quantity') {
+                const aValue = parseInt(aCells[6].textContent.trim());
+                const bValue = parseInt(bCells[6].textContent.trim());
+                return bValue - aValue; // 降序
+            }
+            return 0;
+        });
+        
+        // 清空tbody并重新插入行
+        tbody.innerHTML = '';
+        
+        // 重新排序行并更新排名
+        rows.forEach((row, index) => {
+            const cells = row.querySelectorAll('td');
+            cells[0].textContent = index + 1; // 更新排名
+            tbody.appendChild(row);
+        });
+        
+        // 计算并更新合计栏
+        let totalQuantity = 0;
+        let totalAmount = 0;
+        
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const rowQuantity = parseInt(cells[6].textContent.trim());
+            const rowAmount = parseFloat(cells[7].textContent.trim().replace(/[¥,]/g, ''));
+            totalQuantity += rowQuantity;
+            totalAmount += rowAmount;
+        });
+        
+        if (totalRow) {
+            const totalCells = totalRow.querySelectorAll('td');
+            if (totalCells.length >= 8) {
+                totalCells[6].textContent = totalQuantity;
+                totalCells[7].textContent = `¥${totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            }
+            // 将合计行添加到表格底部
+            tbody.appendChild(totalRow);
+        }
+        
+        // 更新销售排名趋势图表
+        updateSalesChart(sortBy, rows);
+    }
+    
+    // 更新销售排名趋势图表
+    function updateSalesChart(sortBy, rows) {
+        const chartContainer = document.getElementById('sales-chart');
+        if (!chartContainer) return;
+        
+        // 获取前5名商品
+        const top5Rows = rows.slice(0, 5);
+        
+        // 生成图表内容
+        let chartContent = `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <div>
+                    <h4 style="margin: 0; font-size: 16px;">Top 5 商品销售排名</h4>
+                    <p style="margin: 5px 0; font-size: 12px; opacity: 0.8;">2026年4月</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <span style="width: 12px; height: 12px; background-color: #ffffff; border-radius: 2px;"></span>
+                        <span style="font-size: 12px;">${sortBy === 'amount' ? '销售金额' : '销售数量'}</span>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 200px; display: flex; align-items: flex-end; justify-content: space-around;">
+        `;
+        
+        // 计算最大值用于缩放
+        let maxValue = 0;
+        top5Rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            if (sortBy === 'amount') {
+                const value = parseFloat(cells[7].textContent.trim().replace(/[¥,]/g, ''));
+                maxValue = Math.max(maxValue, value);
+            } else if (sortBy === 'quantity') {
+                const value = parseInt(cells[6].textContent.trim());
+                maxValue = Math.max(maxValue, value);
+            }
+        });
+        
+        // 添加每个商品的条形图
+        top5Rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const productName = cells[2].textContent.trim();
+            let value, displayValue;
+            
+            if (sortBy === 'amount') {
+                value = parseFloat(cells[7].textContent.trim().replace(/[¥,]/g, ''));
+                displayValue = `¥${value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            } else if (sortBy === 'quantity') {
+                value = parseInt(cells[6].textContent.trim());
+                displayValue = value.toString();
+            }
+            
+            // 计算条形高度（最大高度为150px）
+            const barHeight = maxValue > 0 ? (value / maxValue) * 150 : 0;
+            
+            chartContent += `
+                <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                    <div style="width: 60px; background-color: rgba(255, 255, 255, 0.8); border-radius: 4px 4px 0 0; transition: height 0.5s ease; height: ${barHeight}px; margin-bottom: 10px;"></div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 12px; font-weight: bold;">${productName}</div>
+                        <div style="font-size: 10px; opacity: 0.8;">${displayValue}</div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        chartContent += `
+            </div>
+        `;
+        
+        // 更新图表内容
+        chartContainer.innerHTML = chartContent;
+    }
+}
+
+// 根据业务机构编码更新商品列表
+function updateProductList(orgCode) {
+    // 模拟数据，实际应用中应该从后端获取数据
+    const productData = {
+        '1': [
+            { id: 1, code: '9000250', name: '海之2', genericName: '海', spec: '11', manufacturer: '海南伊斯康制药股份有限公司-1', unit: '1', origin: '北以北为虚', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-05-19' },
+            { id: 2, code: '79301', name: '脑立清丸', genericName: '脑立清丸', spec: '30丸*11袋', manufacturer: '黑龙江森林药业有限公司', unit: 'Kg', origin: '海南省', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ],
+        '99': [
+            { id: 1, code: '79302', name: '硫酸氨基葡萄糖胶囊', genericName: '硫酸氨基葡萄糖胶囊', spec: '500mg*11袋', manufacturer: '联邦制药国际控股有限公司', unit: '盒', origin: '北京市', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' },
+            { id: 2, code: '79303', name: '美西律片', genericName: '美西律片', spec: '充满型xxx', manufacturer: '重庆康刻尔制药股份有限公司', unit: '人份', origin: '南阳市', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ],
+        '101': [
+            { id: 1, code: '9000250', name: '海之2', genericName: '海', spec: '11', manufacturer: '海南伊斯康制药股份有限公司-1', unit: '1', origin: '北以北为虚', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-05-19' },
+            { id: 2, code: '79303', name: '美西律片', genericName: '美西律片', spec: '充满型xxx', manufacturer: '重庆康刻尔制药股份有限公司', unit: '人份', origin: '南阳市', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ],
+        '140': [
+            { id: 1, code: '79301', name: '脑立清丸', genericName: '脑立清丸', spec: '30丸*11袋', manufacturer: '黑龙江森林药业有限公司', unit: 'Kg', origin: '海南省', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' },
+            { id: 2, code: '79302', name: '硫酸氨基葡萄糖胶囊', genericName: '硫酸氨基葡萄糖胶囊', spec: '500mg*11袋', manufacturer: '联邦制药国际控股有限公司', unit: '盒', origin: '北京市', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ],
+        '222': [
+            { id: 1, code: '9000250', name: '海之2', genericName: '海', spec: '11', manufacturer: '海南伊斯康制药股份有限公司-1', unit: '1', origin: '北以北为虚', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-05-19' }
+        ],
+        '245': [
+            { id: 1, code: '79301', name: '脑立清丸', genericName: '脑立清丸', spec: '30丸*11袋', manufacturer: '黑龙江森林药业有限公司', unit: 'Kg', origin: '海南省', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ],
+        '644': [
+            { id: 1, code: '79302', name: '硫酸氨基葡萄糖胶囊', genericName: '硫酸氨基葡萄糖胶囊', spec: '500mg*11袋', manufacturer: '联邦制药国际控股有限公司', unit: '盒', origin: '北京市', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ],
+        '813': [
+            { id: 1, code: '79303', name: '美西律片', genericName: '美西律片', spec: '充满型xxx', manufacturer: '重庆康刻尔制药股份有限公司', unit: '人份', origin: '南阳市', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ],
+        '902': [
+            { id: 1, code: '9000250', name: '海之2', genericName: '海', spec: '11', manufacturer: '海南伊斯康制药股份有限公司-1', unit: '1', origin: '北以北为虚', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-05-19' },
+            { id: 2, code: '79301', name: '脑立清丸', genericName: '脑立清丸', spec: '30丸*11袋', manufacturer: '黑龙江森林药业有限公司', unit: 'Kg', origin: '海南省', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' },
+            { id: 3, code: '79302', name: '硫酸氨基葡萄糖胶囊', genericName: '硫酸氨基葡萄糖胶囊', spec: '500mg*11袋', manufacturer: '联邦制药国际控股有限公司', unit: '盒', origin: '北京市', nature: '普通商品', status: '新品', flag: '门店', saleStatus: '正常销售', deliveryStatus: '正常配送', entryDate: '2025-01-22' }
+        ]
+    };
+    
+    // 获取商品列表的tbody元素
+    const productTbody = document.querySelector('#store-catalog-report .table-section:nth-child(4) tbody');
+    
+    // 清空商品列表
+    productTbody.innerHTML = '';
+    
+    // 获取当前业务机构的商品数据
+    const products = productData[orgCode] || [];
+    
+    // 生成商品列表
+    products.forEach((product, index) => {
+        const row = document.createElement('tr');
+        if (index === 0) {
+            row.classList.add('highlighted');
+        }
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${product.code}</td>
+            <td>${product.name}</td>
+            <td>${product.genericName}</td>
+            <td>${product.spec}</td>
+            <td>${product.manufacturer}</td>
+            <td>${product.unit}</td>
+            <td>${product.origin}</td>
+            <td>${product.nature}</td>
+            <td>${product.status}</td>
+            <td>${product.flag}</td>
+            <td>${product.saleStatus}</td>
+            <td>${product.deliveryStatus}</td>
+            <td>${product.entryDate}</td>
+        `;
+        productTbody.appendChild(row);
+    });
+    
+    // 更新分页信息
+    const pagination = document.querySelector('#store-catalog-report .table-section:nth-child(4) .pagination');
+    if (pagination) {
+        const pageInfo = pagination.querySelector('.page-info');
+        if (pageInfo) {
+            pageInfo.textContent = `共 ${products.length} 条记录`;
+        }
     }
 }
 
@@ -872,16 +1722,124 @@ function initDefaultSelection() {
 // 更新右上表格数据
 function updateTopRightTable(selectedRow) {
     // 这里可以根据选中的左侧表格行数据更新右上表格
-    // 目前使用模拟数据
     console.log('Updating top right table based on selected row');
     
-    // 示例：根据选中的月份更新日期数据
+    // 获取选中行的业务机构和月份
+    const orgCell = selectedRow.querySelector('td:nth-child(2)');
     const monthCell = selectedRow.querySelector('td:nth-child(3)');
-    if (monthCell) {
+    
+    if (orgCell && monthCell) {
+        const orgText = orgCell.textContent;
         const monthText = monthCell.textContent;
+        console.log('Selected organization:', orgText);
         console.log('Selected month:', monthText);
-        // 这里可以根据月份生成对应的日期数据
+        
+        // 获取右上表格
+        const topRightTable = document.getElementById('top-right-table');
+        const tbody = topRightTable.querySelector('tbody');
+        
+        // 清空现有数据
+        tbody.innerHTML = '';
+        
+        // 生成测试数据
+        const testData = generateDailyTaskData(orgText, monthText);
+        
+        // 填充数据到表格
+        testData.forEach((item, index) => {
+            const row = document.createElement('tr');
+            if (index === 0) {
+                row.classList.add('selected');
+            }
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${item.date}</td>
+                <td>${item.target}</td>
+                <td>${item.amount}</td>
+                <td>${item.rate}</td>
+            `;
+            tbody.appendChild(row);
+        });
+        
+        // 重新绑定右上表格行点击事件
+        bindTopRightTableClickEvents();
+        
+        // 初始化默认选中第一行
+        const topRightFirstRow = tbody.querySelector('tr:first-child');
+        if (topRightFirstRow) {
+            updateBottomRightTable(topRightFirstRow);
+        }
     }
+}
+
+// 生成每日销售任务测试数据
+function generateDailyTaskData(org, month) {
+    // 解析月份，获取年月
+    const monthMatch = month.match(/(\d+)年(\d+)月/);
+    if (!monthMatch) return [];
+    
+    const year = parseInt(monthMatch[1]);
+    const monthNum = parseInt(monthMatch[2]);
+    
+    // 计算当月天数
+    const daysInMonth = new Date(year, monthNum, 0).getDate();
+    
+    // 生成测试数据
+    const data = [];
+    
+    // 根据业务机构和月份生成不同的测试数据
+    let baseTarget = 0;
+    let baseAmount = 0;
+    
+    if (org === '西南区域中心') {
+        baseTarget = 1600; // 50000 / 31
+        baseAmount = 1500; // 45000 / 31
+    } else if (org === '北京分公司') {
+        // 根据月份调整数据
+        if (monthNum === 1) {
+            baseAmount = 35; // 1076 / 31
+        } else if (monthNum === 2) {
+            baseAmount = 7; // 196 / 29
+        } else if (monthNum === 3) {
+            baseAmount = 846; // 26241 / 31
+        } else if (monthNum === 4) {
+            baseAmount = 5; // 144 / 30
+        }
+    }
+    
+    for (let day = 1; day <= daysInMonth; day++) {
+        // 生成日期
+        const date = `${year}-${String(monthNum).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        
+        // 生成随机数据，在基础值上下浮动
+        const target = baseTarget > 0 ? (baseTarget + (Math.random() * 200 - 100)).toFixed(2) : '0.00';
+        const amount = baseAmount > 0 ? (baseAmount + (Math.random() * baseAmount * 0.3 - baseAmount * 0.15)).toFixed(2) : '0.00';
+        const rate = baseTarget > 0 ? ((parseFloat(amount) / parseFloat(target) * 100)).toFixed(2) + '%' : '0.00%';
+        
+        data.push({
+            date,
+            target,
+            amount,
+            rate
+        });
+    }
+    
+    return data;
+}
+
+// 绑定右上表格行点击事件
+function bindTopRightTableClickEvents() {
+    // 右上表格行点击事件
+    const topRightTableRows = document.querySelectorAll('#top-right-table tbody tr');
+    topRightTableRows.forEach(row => {
+        row.addEventListener('click', function() {
+            // 移除所有右上表格行的选中状态
+            topRightTableRows.forEach(r => r.classList.remove('selected'));
+            // 添加当前行的选中状态
+            this.classList.add('selected');
+            // 更新右下表格数据
+            updateBottomRightTable(this);
+        });
+    });
 }
 
 // 更新右下表格数据
@@ -2229,7 +3187,7 @@ function updateSubMenu(menuText) {
             break;
         case '报表中心':
             subMenuTitle = '报表中心';
-            subMenuItems = ['零售报表', '销售报表', '会员报表'];
+            subMenuItems = ['零售报表', '销售报表', '会员报表', '商品报表'];
             break;
         case '营销':
             subMenuTitle = '营销中心';
@@ -2340,24 +3298,6 @@ function updateSubMenu(menuText) {
             subSubLi1.appendChild(subSubA1);
             subSubMenu.appendChild(subSubLi1);
             
-            // 销售明细
-            const subSubLi2 = document.createElement('li');
-            subSubLi2.className = 'sub-submenu-item';
-            const subSubA2 = document.createElement('a');
-            subSubA2.href = '#';
-            subSubA2.textContent = '销售明细';
-            subSubLi2.appendChild(subSubA2);
-            subSubMenu.appendChild(subSubLi2);
-            
-            // 销售趋势
-            const subSubLi3 = document.createElement('li');
-            subSubLi3.className = 'sub-submenu-item';
-            const subSubA3 = document.createElement('a');
-            subSubA3.href = '#';
-            subSubA3.textContent = '销售趋势';
-            subSubLi3.appendChild(subSubA3);
-            subSubMenu.appendChild(subSubLi3);
-            
             // 创建带箭头的二级菜单链接
             const a = document.createElement('a');
             a.href = '#';
@@ -2384,6 +3324,44 @@ function updateSubMenu(menuText) {
             subSubA1.textContent = '会员销售同比环比报表';
             subSubLi1.appendChild(subSubA1);
             subSubMenu.appendChild(subSubLi1);
+            
+            // 创建带箭头的二级菜单链接
+            const a = document.createElement('a');
+            a.href = '#';
+            const spanText = document.createElement('span');
+            spanText.textContent = item;
+            const spanArrow = document.createElement('span');
+            spanArrow.className = 'submenu-arrow';
+            spanArrow.textContent = '▼';
+            a.appendChild(spanText);
+            a.appendChild(spanArrow);
+            li.appendChild(a);
+            li.appendChild(subSubMenu);
+        } else if (menuText === '报表中心' && index === 3) {
+            li.className += ' has-submenu';
+            // 为商品报表添加三级菜单
+            const subSubMenu = document.createElement('ul');
+            subSubMenu.className = 'sub-submenu';
+            
+            // 门店经营目录报表
+            const subSubLi1 = document.createElement('li');
+            subSubLi1.className = 'sub-submenu-item';
+            const subSubA1 = document.createElement('a');
+            subSubA1.href = '#';
+            subSubA1.textContent = '门店经营目录报表';
+            subSubA1.setAttribute('data-page', 'store-catalog-report');
+            subSubLi1.appendChild(subSubA1);
+            subSubMenu.appendChild(subSubLi1);
+            
+            // 商品销售排名表
+            const subSubLi2 = document.createElement('li');
+            subSubLi2.className = 'sub-submenu-item';
+            const subSubA2 = document.createElement('a');
+            subSubA2.href = '#';
+            subSubA2.textContent = '商品销售排名表';
+            subSubA2.setAttribute('data-page', 'product-sales-ranking');
+            subSubLi2.appendChild(subSubA2);
+            subSubMenu.appendChild(subSubLi2);
             
             // 创建带箭头的二级菜单链接
             const a = document.createElement('a');
@@ -2474,9 +3452,17 @@ function handleSubMenuClick(e) {
         } else if (menuText === '会员销售同比环比报表') {
             switchPage('member-sales-comparison');
             initMemberSalesComparison();
-        } else if (menuText === '销售概览' || menuText === '销售明细' || menuText === '销售趋势') {
+        } else if (menuText === '销售同比环比查询') {
             switchPage('test-page');
+            initSalesComparisonQuery();
+        } else if (menuText === '门店经营目录报表') {
+            switchPage('store-catalog-report');
+            initStoreCatalogReport();
+        } else if (menuText === '商品销售排名表') {
+            switchPage('product-sales-ranking');
+            initProductSalesRanking();
         } else {
+            // 子菜单未增加主页内容显示的功能，则显示空白测试页面
             switchPage('test-page');
         }
     } else if (menuItem) {
@@ -2487,7 +3473,7 @@ function handleSubMenuClick(e) {
         
         // 处理页面切换
         const menuText = target.textContent.trim();
-        if (menuText === '零售报表' || menuText === '销售报表') {
+        if (menuText === '零售报表' || menuText === '销售报表' || menuText === '会员报表' || menuText === '商品报表') {
             // 展开/折叠三级菜单
             const subSubMenu = menuItem.querySelector('.sub-submenu');
             if (subSubMenu) {
@@ -5522,57 +6508,57 @@ function updateCardsFromSelectedRow(row) {
     const cells = row.querySelectorAll('td');
     
     // 提取数据
-    const businessOrg = cells[0].textContent.trim();
-    const currentAmount = cells[1].textContent.trim();
-    const monthOnMonthAmount = cells[2].textContent.trim();
-    const yearOnYearAmount = cells[3].textContent.trim();
-    const monthOnMonthGrowthAmount = cells[4].textContent.trim();
-    const monthOnMonthGrowthRate = cells[5].textContent.trim();
-    const currentCost = cells[6].textContent.trim();
-    const monthOnMonthCost = cells[7].textContent.trim();
-    const yearOnYearCost = cells[8].textContent.trim();
-    const currentSalesCount = cells[9].textContent.trim();
-    const monthOnMonthSalesCount = cells[10].textContent.trim();
-    const yearOnYearSalesCount = cells[11].textContent.trim();
-    const monthOnMonthCountGrowth = cells[12].textContent.trim();
-    const monthOnMonthCountGrowthRate = cells[13].textContent.trim();
-    const yearOnYearCountGrowth = cells[14].textContent.trim();
-    const yearOnYearCountGrowthRate = cells[15].textContent.trim();
-    const currentCustomerItems = cells[16].textContent.trim();
-    const monthOnMonthCustomerItems = cells[17].textContent.trim();
-    const yearOnYearCustomerItems = cells[18].textContent.trim();
-    const monthOnMonthCustomerItemsGrowth = cells[19].textContent.trim();
-    const monthOnMonthCustomerItemsGrowthRate = cells[20].textContent.trim();
-    const yearOnYearCustomerItemsGrowth = cells[21].textContent.trim();
-    const yearOnYearCustomerItemsGrowthRate = cells[22].textContent.trim();
-    const currentCustomerPrice = cells[23].textContent.trim();
-    const monthOnMonthCustomerPrice = cells[24].textContent.trim();
-    const yearOnYearCustomerPrice = cells[25].textContent.trim();
-    const monthOnMonthCustomerPriceGrowth = cells[26].textContent.trim();
-    const monthOnMonthCustomerPriceGrowthRate = cells[27].textContent.trim();
-    const yearOnYearCustomerPriceGrowth = cells[28].textContent.trim();
-    const yearOnYearCustomerPriceGrowthRate = cells[29].textContent.trim();
-    const currentCustomerFlow = cells[30].textContent.trim();
-    const monthOnMonthCustomerFlow = cells[31].textContent.trim();
-    const yearOnYearCustomerFlow = cells[32].textContent.trim();
-    const monthOnMonthCustomerFlowGrowth = cells[33].textContent.trim();
-    const monthOnMonthCustomerFlowGrowthRate = cells[34].textContent.trim();
-    const yearOnYearCustomerFlowGrowth = cells[35].textContent.trim();
-    const yearOnYearCustomerFlowGrowthRate = cells[36].textContent.trim();
-    const currentGrossProfit = cells[37].textContent.trim();
-    const monthOnMonthGrossProfit = cells[38].textContent.trim();
-    const yearOnYearGrossProfit = cells[39].textContent.trim();
-    const monthOnMonthGrossProfitGrowth = cells[40].textContent.trim();
-    const monthOnMonthGrossProfitGrowthRate = cells[41].textContent.trim();
-    const yearOnYearGrossProfitGrowth = cells[42].textContent.trim();
-    const yearOnYearGrossProfitGrowthRate = cells[43].textContent.trim();
-    const currentGrossProfitRate = cells[44].textContent.trim();
-    const monthOnMonthGrossProfitRate = cells[45].textContent.trim();
-    const yearOnYearGrossProfitRate = cells[46].textContent.trim();
-    const monthOnMonthGrossProfitRateGrowth = cells[47].textContent.trim();
-    const monthOnMonthGrossProfitRateGrowthRate = cells[48].textContent.trim();
-    const yearOnYearGrossProfitRateGrowth = cells[49].textContent.trim();
-    const yearOnYearGrossProfitRateGrowthRate = cells[50].textContent.trim();
+    const businessOrg = cells[2].textContent.trim();
+    const currentAmount = cells[3].textContent.trim();
+    const monthOnMonthAmount = cells[4].textContent.trim();
+    const yearOnYearAmount = cells[5].textContent.trim();
+    const monthOnMonthGrowthAmount = cells[6].textContent.trim();
+    const monthOnMonthGrowthRate = cells[7].textContent.trim();
+    const currentCost = cells[8].textContent.trim();
+    const monthOnMonthCost = cells[9].textContent.trim();
+    const yearOnYearCost = cells[10].textContent.trim();
+    const currentSalesCount = cells[11].textContent.trim();
+    const monthOnMonthSalesCount = cells[12].textContent.trim();
+    const yearOnYearSalesCount = cells[13].textContent.trim();
+    const monthOnMonthCountGrowth = cells[14].textContent.trim();
+    const monthOnMonthCountGrowthRate = cells[15].textContent.trim();
+    const yearOnYearCountGrowth = cells[16].textContent.trim();
+    const yearOnYearCountGrowthRate = cells[17].textContent.trim();
+    const currentCustomerItems = cells[18].textContent.trim();
+    const monthOnMonthCustomerItems = cells[19].textContent.trim();
+    const yearOnYearCustomerItems = cells[20].textContent.trim();
+    const monthOnMonthCustomerItemsGrowth = cells[21].textContent.trim();
+    const monthOnMonthCustomerItemsGrowthRate = cells[22].textContent.trim();
+    const yearOnYearCustomerItemsGrowth = cells[23].textContent.trim();
+    const yearOnYearCustomerItemsGrowthRate = cells[24].textContent.trim();
+    const currentCustomerPrice = cells[25].textContent.trim();
+    const monthOnMonthCustomerPrice = cells[26].textContent.trim();
+    const yearOnYearCustomerPrice = cells[27].textContent.trim();
+    const monthOnMonthCustomerPriceGrowth = cells[28].textContent.trim();
+    const monthOnMonthCustomerPriceGrowthRate = cells[29].textContent.trim();
+    const yearOnYearCustomerPriceGrowth = cells[30].textContent.trim();
+    const yearOnYearCustomerPriceGrowthRate = cells[31].textContent.trim();
+    const currentCustomerFlow = cells[32].textContent.trim();
+    const monthOnMonthCustomerFlow = cells[33].textContent.trim();
+    const yearOnYearCustomerFlow = cells[34].textContent.trim();
+    const monthOnMonthCustomerFlowGrowth = cells[35].textContent.trim();
+    const monthOnMonthCustomerFlowGrowthRate = cells[36].textContent.trim();
+    const yearOnYearCustomerFlowGrowth = cells[37].textContent.trim();
+    const yearOnYearCustomerFlowGrowthRate = cells[38].textContent.trim();
+    const currentGrossProfit = cells[39].textContent.trim();
+    const monthOnMonthGrossProfit = cells[40].textContent.trim();
+    const yearOnYearGrossProfit = cells[41].textContent.trim();
+    const monthOnMonthGrossProfitGrowth = cells[42].textContent.trim();
+    const monthOnMonthGrossProfitGrowthRate = cells[43].textContent.trim();
+    const yearOnYearGrossProfitGrowth = cells[44].textContent.trim();
+    const yearOnYearGrossProfitGrowthRate = cells[45].textContent.trim();
+    const currentGrossProfitRate = cells[46].textContent.trim();
+    const monthOnMonthGrossProfitRate = cells[47].textContent.trim();
+    const yearOnYearGrossProfitRate = cells[48].textContent.trim();
+    const monthOnMonthGrossProfitRateGrowth = cells[49].textContent.trim();
+    const monthOnMonthGrossProfitRateGrowthRate = cells[50].textContent.trim();
+    const yearOnYearGrossProfitRateGrowth = cells[51].textContent.trim();
+    const yearOnYearGrossProfitRateGrowthRate = cells[52].textContent.trim();
     
     // 更新卡片数据
     
@@ -5581,11 +6567,13 @@ function updateCardsFromSelectedRow(row) {
     if (salesAmountCard) {
         salesAmountCard.querySelector('.metric-value').textContent = currentAmount;
         const comparisonItems = salesAmountCard.querySelectorAll('.comparison-item');
-        if (comparisonItems.length >= 4) {
-            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthAmount;
-            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearAmount;
-            comparisonItems[2].querySelector('.comparison-value').textContent = monthOnMonthGrowthRate;
-            comparisonItems[3].querySelector('.comparison-value').textContent = yearOnYearGrossProfitGrowthRate;
+        if (comparisonItems.length >= 2) {
+            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthGrowthRate;
+            // 计算销售金额的同比增长率
+            const currentAmountValue = parseFloat(currentAmount.replace(/[¥,]/g, ''));
+            const yearOnYearAmountValue = parseFloat(yearOnYearAmount.replace(/[¥,]/g, ''));
+            const yearOnYearGrowthRate = yearOnYearAmountValue > 0 ? ((currentAmountValue - yearOnYearAmountValue) / yearOnYearAmountValue * 100).toFixed(2) + '%' : '0.00%';
+            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearGrowthRate;
         }
     }
     
@@ -5690,6 +6678,142 @@ function updateMemberSalesComparisonCards() {
     // 可以在这里添加实际的数据更新逻辑
 }
 
+// 根据选中的表格行更新销售同比环比查询卡片数据
+function updateSalesComparisonCardsFromRow(row) {
+    // 获取表格单元格数据
+    const cells = row.querySelectorAll('td');
+    
+    // 提取数据
+    const businessOrg = cells[2].textContent.trim();
+    const currentAmount = cells[3].textContent.trim();
+    const monthOnMonthAmount = cells[4].textContent.trim();
+    const yearOnYearAmount = cells[5].textContent.trim();
+    const monthOnMonthGrowthAmount = cells[6].textContent.trim();
+    const monthOnMonthGrowthRate = cells[7].textContent.trim();
+    const currentCost = cells[8].textContent.trim();
+    const monthOnMonthCost = cells[9].textContent.trim();
+    const yearOnYearCost = cells[10].textContent.trim();
+    const currentSalesCount = cells[11].textContent.trim();
+    const monthOnMonthSalesCount = cells[12].textContent.trim();
+    const yearOnYearSalesCount = cells[13].textContent.trim();
+    const monthOnMonthCountGrowth = cells[14].textContent.trim();
+    const monthOnMonthCountGrowthRate = cells[15].textContent.trim();
+    const yearOnYearCountGrowth = cells[16].textContent.trim();
+    const yearOnYearCountGrowthRate = cells[17].textContent.trim();
+    const currentCustomerItems = cells[18].textContent.trim();
+    const monthOnMonthCustomerItems = cells[19].textContent.trim();
+    const yearOnYearCustomerItems = cells[20].textContent.trim();
+    const monthOnMonthCustomerItemsGrowth = cells[21].textContent.trim();
+    const monthOnMonthCustomerItemsGrowthRate = cells[22].textContent.trim();
+    const yearOnYearCustomerItemsGrowth = cells[23].textContent.trim();
+    const yearOnYearCustomerItemsGrowthRate = cells[24].textContent.trim();
+    const currentCustomerPrice = cells[25].textContent.trim();
+    const monthOnMonthCustomerPrice = cells[26].textContent.trim();
+    const yearOnYearCustomerPrice = cells[27].textContent.trim();
+    const monthOnMonthCustomerPriceGrowth = cells[28].textContent.trim();
+    const monthOnMonthCustomerPriceGrowthRate = cells[29].textContent.trim();
+    const yearOnYearCustomerPriceGrowth = cells[30].textContent.trim();
+    const yearOnYearCustomerPriceGrowthRate = cells[31].textContent.trim();
+    const currentGrossProfit = cells[32].textContent.trim();
+    const monthOnMonthGrossProfit = cells[33].textContent.trim();
+    const yearOnYearGrossProfit = cells[34].textContent.trim();
+    const monthOnMonthGrossProfitGrowth = cells[35].textContent.trim();
+    const monthOnMonthGrossProfitGrowthRate = cells[36].textContent.trim();
+    const yearOnYearGrossProfitGrowth = cells[37].textContent.trim();
+    const yearOnYearGrossProfitGrowthRate = cells[38].textContent.trim();
+    
+    // 更新卡片数据
+    
+    // 销售金额卡片
+    const salesAmountCard = document.querySelector('#test-page .cards-container .card:nth-child(1)');
+    if (salesAmountCard) {
+        salesAmountCard.querySelector('.metric-value').textContent = currentAmount;
+        const comparisonItems = salesAmountCard.querySelectorAll('.comparison-item');
+        if (comparisonItems.length >= 2) {
+            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthGrowthRate;
+            // 计算销售金额的同比增长率
+            const currentAmountValue = parseFloat(currentAmount.replace(/[¥,]/g, ''));
+            const yearOnYearAmountValue = parseFloat(yearOnYearAmount.replace(/[¥,]/g, ''));
+            const yearOnYearGrowthRate = yearOnYearAmountValue > 0 ? ((currentAmountValue - yearOnYearAmountValue) / yearOnYearAmountValue * 100).toFixed(2) + '%' : '0.00%';
+            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearGrowthRate;
+        }
+    }
+    
+    // 成本卡片
+    const costCard = document.querySelector('#test-page .cards-container .card:nth-child(2)');
+    if (costCard) {
+        costCard.querySelector('.metric-value').textContent = currentCost;
+        const comparisonItems = costCard.querySelectorAll('.comparison-item');
+        if (comparisonItems.length >= 4) {
+            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthCost;
+            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearCost;
+            // 计算成本的环比增长率
+            const currentCostValue = parseFloat(currentCost.replace(/[¥,]/g, ''));
+            const monthOnMonthCostValue = parseFloat(monthOnMonthCost.replace(/[¥,]/g, ''));
+            const monthOnMonthCostGrowthRate = monthOnMonthCostValue > 0 ? ((currentCostValue - monthOnMonthCostValue) / monthOnMonthCostValue * 100).toFixed(2) + '%' : '0.00%';
+            comparisonItems[2].querySelector('.comparison-value').textContent = monthOnMonthCostGrowthRate;
+            // 计算成本的同比增长率
+            const yearOnYearCostValue = parseFloat(yearOnYearCost.replace(/[¥,]/g, ''));
+            const yearOnYearCostGrowthRate = yearOnYearCostValue > 0 ? ((currentCostValue - yearOnYearCostValue) / yearOnYearCostValue * 100).toFixed(2) + '%' : '0.00%';
+            comparisonItems[3].querySelector('.comparison-value').textContent = yearOnYearCostGrowthRate;
+        }
+    }
+    
+    // 销售次数卡片
+    const salesCountCard = document.querySelector('#test-page .cards-container .card:nth-child(3)');
+    if (salesCountCard) {
+        salesCountCard.querySelector('.metric-value').textContent = currentSalesCount;
+        const comparisonItems = salesCountCard.querySelectorAll('.comparison-item');
+        if (comparisonItems.length >= 4) {
+            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthSalesCount;
+            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearSalesCount;
+            comparisonItems[2].querySelector('.comparison-value').textContent = monthOnMonthCountGrowthRate;
+            comparisonItems[3].querySelector('.comparison-value').textContent = yearOnYearCountGrowthRate;
+        }
+    }
+    
+    // 客品次卡片
+    const customerItemsCard = document.querySelector('#test-page .cards-container .card:nth-child(4)');
+    if (customerItemsCard) {
+        customerItemsCard.querySelector('.metric-value').textContent = currentCustomerItems;
+        const comparisonItems = customerItemsCard.querySelectorAll('.comparison-item');
+        if (comparisonItems.length >= 4) {
+            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthCustomerItems;
+            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearCustomerItems;
+            comparisonItems[2].querySelector('.comparison-value').textContent = monthOnMonthCustomerItemsGrowthRate;
+            comparisonItems[3].querySelector('.comparison-value').textContent = yearOnYearCustomerItemsGrowthRate;
+        }
+    }
+    
+    // 客单价卡片
+    const customerPriceCard = document.querySelector('#test-page .cards-container .card:nth-child(5)');
+    if (customerPriceCard) {
+        customerPriceCard.querySelector('.metric-value').textContent = currentCustomerPrice;
+        const comparisonItems = customerPriceCard.querySelectorAll('.comparison-item');
+        if (comparisonItems.length >= 4) {
+            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthCustomerPrice;
+            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearCustomerPrice;
+            comparisonItems[2].querySelector('.comparison-value').textContent = monthOnMonthCustomerPriceGrowthRate;
+            comparisonItems[3].querySelector('.comparison-value').textContent = yearOnYearCustomerPriceGrowthRate;
+        }
+    }
+    
+    // 毛利卡片
+    const grossProfitCard = document.querySelector('#test-page .cards-container .card:nth-child(6)');
+    if (grossProfitCard) {
+        grossProfitCard.querySelector('.metric-value').textContent = currentGrossProfit;
+        const comparisonItems = grossProfitCard.querySelectorAll('.comparison-item');
+        if (comparisonItems.length >= 4) {
+            comparisonItems[0].querySelector('.comparison-value').textContent = monthOnMonthGrossProfit;
+            comparisonItems[1].querySelector('.comparison-value').textContent = yearOnYearGrossProfit;
+            comparisonItems[2].querySelector('.comparison-value').textContent = monthOnMonthGrossProfitGrowthRate;
+            comparisonItems[3].querySelector('.comparison-value').textContent = yearOnYearGrossProfitGrowthRate;
+        }
+    }
+    
+    console.log('销售同比环比查询卡片数据已更新为选中行的数据');
+}
+
 // 筛选会员销售同比环比报表详细数据列表
 function filterMemberSalesComparisonTable(selectedOrgs, startDate, endDate) {
     // 获取表格行
@@ -5762,4 +6886,26 @@ function initAlertModalEvents() {
 window.addEventListener('DOMContentLoaded', () => {
     initApp();
     initAlertModalEvents();
+    initUserFunctions();
 });
+
+// 初始化用户相关功能
+function initUserFunctions() {
+    // 获取退出登录按钮
+    const logoutBtn = document.getElementById('logout-btn');
+    
+    // 添加点击事件处理函数
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // 显示确认对话框
+            if (confirm('确定要退出登录吗？')) {
+                // 这里可以添加退出登录的逻辑，例如清除cookie、session等
+                
+                // 重定向到登录页面
+                window.location.href = 'login.html';
+            }
+        });
+    }
+}
