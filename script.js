@@ -270,6 +270,247 @@ function initNavigation() {
     initSubMenuEvents();
 }
 
+// 切换自定义日期范围显示/隐藏
+function toggleCustomDateRange(show) {
+    const customDateRange = document.getElementById('custom-date-range');
+    if (customDateRange) {
+        customDateRange.style.display = show ? 'block' : 'none';
+    }
+}
+
+// 根据对比维度更新类型字段显示
+function updateCouponTypeDisplay(compareType) {
+    const typeCurrent = document.getElementById('coupon-type-current');
+    const typeCompare = document.getElementById('coupon-type-compare');
+    const typeYear = document.getElementById('coupon-type-year');
+    
+    if (!typeCurrent || !typeCompare || !typeYear) return;
+    
+    switch(compareType) {
+        case 'month':
+            typeCurrent.textContent = '2026-04月份';
+            typeCompare.textContent = '2026-03月份';
+            typeYear.textContent = '2026-02月份';
+            break;
+        case 'quarter':
+            typeCurrent.textContent = '2026-2季度';
+            typeCompare.textContent = '2026-1季度';
+            typeYear.textContent = '2025-4季度';
+            break;
+        case 'year':
+            typeCurrent.textContent = '2026年';
+            typeCompare.textContent = '2025年';
+            typeYear.textContent = '2024年';
+            break;
+        case 'custom':
+            typeCurrent.textContent = '本期';
+            typeCompare.textContent = '对比期';
+            typeYear.textContent = '-';
+            break;
+        default:
+            typeCurrent.textContent = '本期';
+            typeCompare.textContent = '环比';
+            typeYear.textContent = '同比';
+    }
+}
+
+// 会员用券效果数据
+const couponData = [
+    {
+        type: '2026-04月份',
+        income: '¥1,187,500',
+        incomeValue: 1187500,
+        profit: '¥562,500',
+        profitValue: 562500,
+        orders: '1,250',
+        ordersValue: 1250,
+        repurchase: '20.0%',
+        repurchaseValue: 20.0,
+        change: { income: '8.8%', profit: '8.7%', orders: '8.7%', repurchase: '0.0%' },
+        compareText: '较环比增长'
+    },
+    {
+        type: '2026-03月份',
+        income: '¥1,092,500',
+        incomeValue: 1092500,
+        profit: '¥517,500',
+        profitValue: 517500,
+        orders: '1,150',
+        ordersValue: 1150,
+        repurchase: '20.0%',
+        repurchaseValue: 20.0,
+        change: { income: '4.5%', profit: '4.3%', orders: '4.5%', repurchase: '0.0%' },
+        compareText: '较环比增长'
+    },
+    {
+        type: '2025年',
+        income: '¥902,500',
+        incomeValue: 902500,
+        profit: '¥427,500',
+        profitValue: 427500,
+        orders: '950',
+        ordersValue: 950,
+        repurchase: '18.5%',
+        repurchaseValue: 18.5,
+        change: { income: '31.5%', profit: '31.6%', orders: '31.6%', repurchase: '8.1%' },
+        compareText: '较同比增长'
+    }
+];
+
+// 当前选中的行索引
+let selectedCouponRowIndex = 0;
+// 标记是否已初始化
+let couponEffectInitialized = false;
+
+// 选择会员用券效果表格行
+function selectCouponRow(rowIndex) {
+    const rows = document.querySelectorAll('.coupon-data-row');
+    const data = couponData[rowIndex];
+    
+    if (!data) return;
+    
+    // 更新选中行样式
+    rows.forEach((row, index) => {
+        if (index === rowIndex) {
+            row.style.backgroundColor = '#e6f7ff';
+            row.style.borderLeft = '3px solid #1890ff';
+        } else {
+            // 恢复默认样式（奇偶行交替背景）
+            row.style.backgroundColor = index % 2 === 1 ? '#fafafa' : '';
+            row.style.borderLeft = 'none';
+        }
+    });
+    
+    // 更新汇总卡片数据
+    updateCouponCards(data);
+    
+    // 保存当前选中的索引
+    selectedCouponRowIndex = rowIndex;
+}
+
+// 更新会员用券效果汇总卡片
+function updateCouponCards(data) {
+    // 更新实收额卡片
+    const incomeLabel = document.getElementById('coupon-card-income-label');
+    const incomeValue = document.getElementById('coupon-card-income-value');
+    const incomeChange = document.getElementById('coupon-card-income-change');
+    const incomeCompare = document.getElementById('coupon-card-income-compare');
+    
+    if (incomeLabel) incomeLabel.textContent = data.type + '实收额';
+    if (incomeValue) {
+        incomeValue.style.opacity = '0';
+        setTimeout(() => {
+            incomeValue.textContent = data.income;
+            incomeValue.style.opacity = '1';
+        }, 150);
+    }
+    if (incomeChange) incomeChange.textContent = '↑ ' + data.change.income;
+    if (incomeCompare) incomeCompare.textContent = data.compareText;
+    
+    // 更新毛利额卡片
+    const profitLabel = document.getElementById('coupon-card-profit-label');
+    const profitValue = document.getElementById('coupon-card-profit-value');
+    const profitChange = document.getElementById('coupon-card-profit-change');
+    const profitCompare = document.getElementById('coupon-card-profit-compare');
+    
+    if (profitLabel) profitLabel.textContent = data.type + '毛利额';
+    if (profitValue) {
+        profitValue.style.opacity = '0';
+        setTimeout(() => {
+            profitValue.textContent = data.profit;
+            profitValue.style.opacity = '1';
+        }, 150);
+    }
+    if (profitChange) profitChange.textContent = '↑ ' + data.change.profit;
+    if (profitCompare) profitCompare.textContent = data.compareText;
+    
+    // 更新订单数卡片
+    const ordersLabel = document.getElementById('coupon-card-orders-label');
+    const ordersValue = document.getElementById('coupon-card-orders-value');
+    const ordersChange = document.getElementById('coupon-card-orders-change');
+    const ordersCompare = document.getElementById('coupon-card-orders-compare');
+    
+    if (ordersLabel) ordersLabel.textContent = data.type + '用券订单数';
+    if (ordersValue) {
+        ordersValue.style.opacity = '0';
+        setTimeout(() => {
+            ordersValue.textContent = data.orders;
+            ordersValue.style.opacity = '1';
+        }, 150);
+    }
+    if (ordersChange) ordersChange.textContent = '↑ ' + data.change.orders;
+    if (ordersCompare) ordersCompare.textContent = data.compareText;
+    
+    // 更新复购会员占比卡片
+    const repurchaseLabel = document.getElementById('coupon-card-repurchase-label');
+    const repurchaseValue = document.getElementById('coupon-card-repurchase-value');
+    const repurchaseChange = document.getElementById('coupon-card-repurchase-change');
+    const repurchaseCompare = document.getElementById('coupon-card-repurchase-compare');
+    
+    if (repurchaseLabel) repurchaseLabel.textContent = data.type + '复购会员占比';
+    if (repurchaseValue) {
+        repurchaseValue.style.opacity = '0';
+        setTimeout(() => {
+            repurchaseValue.textContent = data.repurchase;
+            repurchaseValue.style.opacity = '1';
+        }, 150);
+    }
+    if (repurchaseChange) repurchaseChange.textContent = '↑ ' + data.change.repurchase;
+    if (repurchaseCompare) repurchaseCompare.textContent = data.compareText;
+    
+    // 添加卡片动画效果
+    animateCouponCards();
+}
+
+// 汇总卡片动画效果
+function animateCouponCards() {
+    const cards = ['coupon-card-income', 'coupon-card-profit', 'coupon-card-orders', 'coupon-card-repurchase'];
+    
+    cards.forEach((cardId, index) => {
+        const card = document.getElementById(cardId);
+        if (card) {
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 100 + index * 50);
+        }
+    });
+}
+
+// 初始化会员用券效果页面交互
+function initMemberCouponEffect() {
+    const page = document.getElementById('member-coupon-effect');
+    if (!page) return;
+    
+    // 如果已经初始化过，只更新选中状态即可，避免重复绑定事件
+    if (couponEffectInitialized) {
+        selectCouponRow(selectedCouponRowIndex);
+        return;
+    }
+    
+    // 初始化表格行交互效果
+    const rows = page.querySelectorAll('.coupon-data-row');
+    rows.forEach((row, index) => {
+        row.addEventListener('mouseenter', function() {
+            if (index !== selectedCouponRowIndex) {
+                this.style.backgroundColor = '#f0f5ff';
+            }
+        });
+        
+        row.addEventListener('mouseleave', function() {
+            if (index !== selectedCouponRowIndex) {
+                this.style.backgroundColor = index % 2 === 1 ? '#fafafa' : '';
+            }
+        });
+    });
+    
+    // 标记已初始化
+    couponEffectInitialized = true;
+    
+    // 默认选中第一行
+    selectCouponRow(0);
+}
+
 // 页面切换函数
 function switchPage(pageId) {
     // 隐藏所有页面
@@ -320,6 +561,12 @@ function initPage(pageId) {
                 break;
             case 'member-sales-comparison':
                 initMemberSalesComparison();
+                break;
+            case 'member-coupon-effect':
+                initMemberCouponEffect();
+                break;
+            case 'inventory-comprehensive-report':
+                initInventoryComprehensiveReport();
                 break;
             case 'home-page':
                 initHomePage();
@@ -3187,7 +3434,7 @@ function updateSubMenu(menuText) {
             break;
         case '报表中心':
             subMenuTitle = '报表中心';
-            subMenuItems = ['零售报表', '销售报表', '会员报表', '商品报表'];
+            subMenuItems = ['零售报表', '销售报表', '会员报表', '商品报表', '库存报表'];
             break;
         case '营销':
             subMenuTitle = '营销中心';
@@ -3325,6 +3572,15 @@ function updateSubMenu(menuText) {
             subSubLi1.appendChild(subSubA1);
             subSubMenu.appendChild(subSubLi1);
             
+            // 会员用券效果同比环比
+            const subSubLi2 = document.createElement('li');
+            subSubLi2.className = 'sub-submenu-item';
+            const subSubA2 = document.createElement('a');
+            subSubA2.href = '#';
+            subSubA2.textContent = '会员用券效果同比环比';
+            subSubLi2.appendChild(subSubA2);
+            subSubMenu.appendChild(subSubLi2);
+            
             // 创建带箭头的二级菜单链接
             const a = document.createElement('a');
             a.href = '#';
@@ -3362,6 +3618,34 @@ function updateSubMenu(menuText) {
             subSubA2.setAttribute('data-page', 'product-sales-ranking');
             subSubLi2.appendChild(subSubA2);
             subSubMenu.appendChild(subSubLi2);
+            
+            // 创建带箭头的二级菜单链接
+            const a = document.createElement('a');
+            a.href = '#';
+            const spanText = document.createElement('span');
+            spanText.textContent = item;
+            const spanArrow = document.createElement('span');
+            spanArrow.className = 'submenu-arrow';
+            spanArrow.textContent = '▼';
+            a.appendChild(spanText);
+            a.appendChild(spanArrow);
+            li.appendChild(a);
+            li.appendChild(subSubMenu);
+        } else if (menuText === '报表中心' && index === 4) {
+            li.className += ' has-submenu';
+            // 为库存报表添加三级菜单
+            const subSubMenu = document.createElement('ul');
+            subSubMenu.className = 'sub-submenu';
+            
+            // 商品零售采购库存综合报表
+            const subSubLi1 = document.createElement('li');
+            subSubLi1.className = 'sub-submenu-item';
+            const subSubA1 = document.createElement('a');
+            subSubA1.href = '#';
+            subSubA1.textContent = '商品零售采购库存综合报表';
+            subSubA1.setAttribute('data-page', 'inventory-comprehensive-report');
+            subSubLi1.appendChild(subSubA1);
+            subSubMenu.appendChild(subSubLi1);
             
             // 创建带箭头的二级菜单链接
             const a = document.createElement('a');
@@ -3445,6 +3729,8 @@ function handleSubMenuClick(e) {
             switchPage('store-receipt-report');
         } else if (menuText === '零售明细') {
             switchPage('retail-detail');
+        } else if (menuText === '商品零售采购库存综合报表') {
+            switchPage('inventory-comprehensive-report');
         } else if (menuText === '会员销售明细') {
             switchPage('member-sales-detail');
         } else if (menuText === '门店销售任务情况报表') {
@@ -3452,6 +3738,8 @@ function handleSubMenuClick(e) {
         } else if (menuText === '会员销售同比环比报表') {
             switchPage('member-sales-comparison');
             initMemberSalesComparison();
+        } else if (menuText === '会员用券效果同比环比') {
+            switchPage('member-coupon-effect');
         } else if (menuText === '销售同比环比查询') {
             switchPage('test-page');
             initSalesComparisonQuery();
@@ -5113,6 +5401,17 @@ function filterTableData(container) {
     
     // 为钻取分析按钮添加点击事件
     initDrillDownButtons();
+    
+    // 更新分页控件显示的记录总数
+    const pagination = container ? container.querySelector('.pagination') : document.querySelector('.pagination');
+    if (pagination) {
+        const recordCountSpan = pagination.querySelector('span:first-child');
+        if (recordCountSpan) {
+            // 统计当前可见的行数（排除空白行和汇总行）
+            const visibleRows = container ? container.querySelectorAll('table tbody tr:not([style*="display: none"]):not(.empty-row)') : document.querySelectorAll('table tbody tr:not([style*="display: none"]):not(.empty-row)');
+            recordCountSpan.textContent = `共 ${visibleRows.length} 条`;
+        }
+    }
 }
 
 // 获取多选下拉组件的选中值
@@ -6101,17 +6400,68 @@ function initDrillDownResult() {
     const compareBtn = document.getElementById('drill-down-comparison-btn');
     if (compareBtn) {
         compareBtn.addEventListener('click', function() {
-            // 显示对比分析弹框
-            const comparisonModal = document.getElementById('comparisonModal');
-            if (comparisonModal) {
-                // 显示弹框
-                comparisonModal.classList.add('show');
+            // 执行钻取分析结果页面的对比分析逻辑
+            console.log('执行钻取分析结果页面的对比分析');
+            
+            // 获取钻取分析结果页面的子查询条件勾选状态
+            const drillDownResult = document.getElementById('drillDownResult');
+            const drillDownCheckboxes = drillDownResult.querySelectorAll('.sub-query-conditions input[type="checkbox"]');
+            const selectedConditions = [];
+            
+            drillDownCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedConditions.push(checkbox.nextSibling.textContent.trim());
+                }
+            });
+            
+            console.log('钻取分析结果页面选中的子查询条件:', selectedConditions);
+            
+            // 关闭钻取分析结果窗口
+            drillDownResult.classList.remove('show');
+            // 重置钻取层级
+            drillDownLevel = 0;
+            
+            // 切换到门店收款决策报表页面
+            switchPage('store-receipt-report');
+            
+            // 延迟执行，确保页面已经切换完成
+            setTimeout(function() {
+                // 在主页中勾选对应的子查询条件
+                const storeReceiptReport = document.getElementById('store-receipt-report');
+                const mainCheckboxes = storeReceiptReport.querySelectorAll('.sub-query-conditions input[type="checkbox"]');
                 
-                // 为弹框中的按钮添加事件监听器（使用钻取分析专用的事件处理）
-                initDrillDownComparisonModalEvents();
-            }
+                mainCheckboxes.forEach(checkbox => {
+                    const conditionText = checkbox.nextSibling.textContent.trim();
+                    if (selectedConditions.includes(conditionText)) {
+                        checkbox.checked = true;
+                    }
+                });
+                
+                console.log('已在主页中勾选对应的子查询条件');
+                
+                // 设置从钻取分析结果页面返回的标志
+                window.fromDrillDownComparison = true;
+                
+                // 触发主页的对比分析按钮点击事件
+                const mainComparisonBtn = document.getElementById('store-receipt-comparison-btn');
+                if (mainComparisonBtn) {
+                    mainComparisonBtn.click();
+                }
+                
+                // 延迟执行，确保对比分析弹框已经显示
+                setTimeout(function() {
+                    // 触发对比分析弹框的确定按钮点击事件，直接查询出对比分析主页数据
+                    const mainComparisonModal = document.getElementById('comparisonModal');
+                    const mainConfirmBtn = mainComparisonModal.querySelector('.btn-primary');
+                    if (mainConfirmBtn) {
+                        mainConfirmBtn.click();
+                    }
+                }, 500);
+            }, 100);
         });
     }
+
+
 }
 
 // 初始化钻取分析结果页面的对比分析弹框事件
@@ -6269,6 +6619,7 @@ function initApp() {
     initDrillDownModal();
     initDrillDownResult();
     initDrillDownButtons();
+    initMemberSalesComparison();
 }
 
 // 全局点击事件监听器，用于关闭下拉菜单
@@ -6906,6 +7257,184 @@ function initUserFunctions() {
                 // 重定向到登录页面
                 window.location.href = 'login.html';
             }
+        });
+    }
+}
+
+// 初始化商品零售采购库存综合报表页面
+function initInventoryComprehensiveReport() {
+    const page = document.getElementById('inventory-comprehensive-report');
+    if (!page) return;
+    
+    // 页签切换功能
+    const tabItems = page.querySelectorAll('.tab-item');
+    const tabPanes = page.querySelectorAll('.tab-pane');
+    
+    tabItems.forEach(tab => {
+        tab.addEventListener('click', function() {
+            // 移除所有页签的active状态
+            tabItems.forEach(item => item.classList.remove('active'));
+            tabPanes.forEach(pane => pane.classList.remove('active'));
+            
+            // 添加当前页签的active状态
+            this.classList.add('active');
+            
+            // 显示对应的内容区域
+            const tabId = this.getAttribute('data-tab');
+            const targetPane = page.querySelector('#' + tabId);
+            if (targetPane) {
+                targetPane.classList.add('active');
+            }
+        });
+    });
+    
+    // 初始化multi-select下拉控件
+    const multiSelects = page.querySelectorAll('.multi-select');
+    multiSelects.forEach(select => {
+        const input = select.querySelector('.multi-select-input');
+        const dropdown = select.querySelector('.multi-select-dropdown');
+        const placeholder = input.querySelector('.placeholder');
+        const clearBtn = input.querySelector('.clear-btn');
+        const options = select.querySelectorAll('.select-option');
+        let selectedOptions = [];
+        
+        // 点击输入框显示/隐藏下拉菜单
+        input.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // 点击选项
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                if (option.classList.contains('select-all')) {
+                    // 全选/取消全选
+                    const isSelected = option.classList.contains('selected');
+                    options.forEach(opt => {
+                        if (opt !== option) {
+                            opt.classList.toggle('selected', !isSelected);
+                        }
+                    });
+                    option.classList.toggle('selected', !isSelected);
+                } else {
+                    // 单个选项选择
+                    option.classList.toggle('selected');
+                    
+                    // 检查是否全选
+                    const allSelected = Array.from(options).every(opt => opt.classList.contains('selected') || opt.classList.contains('select-all'));
+                    const noneSelected = Array.from(options).filter(opt => !opt.classList.contains('select-all')).every(opt => !opt.classList.contains('selected'));
+                    const selectAllOption = select.querySelector('.select-all');
+                    if (selectAllOption) {
+                        if (allSelected) {
+                            selectAllOption.classList.add('selected');
+                        } else if (noneSelected) {
+                            selectAllOption.classList.remove('selected');
+                        } else {
+                            selectAllOption.classList.remove('selected');
+                        }
+                    }
+                }
+                
+                // 更新显示
+                updateMultiSelectInput();
+            });
+        });
+        
+        // 更新输入框显示
+        function updateMultiSelectInput() {
+            selectedOptions = Array.from(options).filter(opt => opt.classList.contains('selected') && !opt.classList.contains('select-all'));
+            if (selectedOptions.length > 0) {
+                if (selectedOptions.length <= 3) {
+                    placeholder.textContent = selectedOptions.map(opt => opt.querySelector('.option-name').textContent).join('; ');
+                } else {
+                    placeholder.textContent = `已选择 ${selectedOptions.length} 项`;
+                }
+                clearBtn.style.display = 'block';
+            } else {
+                placeholder.textContent = '请选择';
+                clearBtn.style.display = 'none';
+            }
+        }
+        
+        // 清除按钮
+        clearBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            options.forEach(opt => opt.classList.remove('selected'));
+            updateMultiSelectInput();
+        });
+        
+        // 点击外部关闭下拉菜单
+        document.addEventListener('click', () => {
+            dropdown.style.display = 'none';
+        });
+    });
+    
+    // 查询按钮点击事件
+    const queryBtn = page.querySelector('#query-btn');
+    if (queryBtn) {
+        queryBtn.addEventListener('click', function() {
+            // 获取表单值
+            const productCode = page.querySelector('#product-code').value.trim();
+            
+            // 获取业务机构 multi-select 的值
+            const businessOrgSelect = page.querySelector('#business-org-select');
+            let businessOrgValues = [];
+            if (businessOrgSelect) {
+                const selectedOptions = businessOrgSelect.querySelectorAll('.select-option.selected:not(.select-all)');
+                selectedOptions.forEach(option => {
+                    businessOrgValues.push(option.dataset.value);
+                });
+            }
+            
+            const startDate = page.querySelector('#start-date').value.trim();
+            const endDate = page.querySelector('#end-date').value.trim();
+            
+            // 验证必填字段
+            const errors = [];
+            if (!productCode) {
+                errors.push('商品编码');
+            }
+            if (businessOrgValues.length === 0) {
+                errors.push('业务机构');
+            }
+            if (!startDate) {
+                errors.push('开始时间');
+            }
+            if (!endDate) {
+                errors.push('结束时间');
+            }
+            
+            // 如果有错误，显示弹窗拦截
+            if (errors.length > 0) {
+                alert('请填写以下必填字段：\n' + errors.join('\n'));
+                return;
+            }
+            
+            // 如果验证通过，执行查询
+            alert('查询条件验证通过，正在查询...\n业务机构: ' + businessOrgValues.join(', '));
+            // 这里可以添加实际的查询逻辑
+        });
+    }
+    
+    // 重置按钮点击事件
+    const resetBtn = page.querySelector('#reset-btn');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+            page.querySelector('#product-code').value = '';
+            page.querySelector('#start-date').value = '';
+            page.querySelector('#end-date').value = '';
+            page.querySelector('#batch-no').value = '';
+            
+            // 重置所有 multi-select
+            const multiSelects = page.querySelectorAll('.multi-select');
+            multiSelects.forEach(select => {
+                const options = select.querySelectorAll('.select-option');
+                options.forEach(opt => opt.classList.remove('selected'));
+                const placeholder = select.querySelector('.placeholder');
+                const clearBtn = select.querySelector('.clear-btn');
+                placeholder.textContent = '请选择';
+                clearBtn.style.display = 'none';
+            });
         });
     }
 }

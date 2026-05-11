@@ -1003,7 +1003,7 @@ body {
 
 /* 左侧区域 */
 .left-section {
-    width: 600px;
+    width: 250px;
     margin-right: 20px;
     border-right: 1px solid #e0e0e0;
     padding-right: 20px;
@@ -1198,6 +1198,278 @@ table tr:hover {
 
 .drill-down:hover {
     text-decoration: underline;
+}
+
+/* 页签样式 */
+.tabs-container {
+    background-color: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.tabs-header {
+    display: flex;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 8px 8px 0 8px;
+    position: relative;
+}
+
+.tab-item {
+    padding: 14px 32px;
+    cursor: pointer;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: transparent;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    user-select: none;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 8px 8px 0 0;
+    margin-right: 4px;
+}
+
+.tab-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #fff 0%, #e0e7ff 100%);
+    transition: width 0.3s ease;
+    border-radius: 3px 3px 0 0;
+}
+
+.tab-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tab-item:hover::before {
+    width: 60%;
+}
+
+.tab-item.active {
+    background-color: #fff;
+    color: #667eea;
+    font-weight: 600;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+}
+
+.tab-item.active::before {
+    width: 80%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.tab-item:last-child {
+    margin-right: 0;
+}
+
+.tabs-content {
+    padding: 24px;
+    background-color: #fff;
+    min-height: 400px;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+    animation: slideUpFade 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 页签表格容器 - 添加横向滚动 */
+.tab-table-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+}
+
+.tab-table-container::-webkit-scrollbar {
+    height: 8px;
+    background-color: #f1f1f1;
+    border-radius: 4px;
+}
+
+.tab-table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.tab-table-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.tab-table-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #5a6fd6 0%, #6a418a 100%);
+}
+
+.tab-table-container::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* 页签表格样式优化 */
+.tabs-container .data-table {
+    border-radius: 8px;
+    overflow: hidden;
+    min-width: 100%;
+    table-layout: auto;
+}
+
+.tabs-container .data-table thead {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+}
+
+.tabs-container .data-table th {
+    background-color: transparent;
+    color: #2c3e50;
+    font-weight: 600;
+    border-bottom: 2px solid #667eea;
+    padding: 14px 16px;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.tabs-container .data-table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.tabs-container .data-table tbody tr:hover {
+    background: linear-gradient(90deg, #f0f7ff 0%, #e8f4ff 100%);
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.tabs-container .data-table tbody tr:nth-child(even) {
+    background-color: #fafbfc;
+}
+
+.tabs-container .data-table tbody tr:nth-child(even):hover {
+    background: linear-gradient(90deg, #f0f7ff 0%, #e8f4ff 100%);
+}
+
+.tabs-container .data-table td {
+    padding: 14px 16px;
+    color: #34495e;
+}
+
+/* 页签分页样式优化 */
+.tabs-container .pagination {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-top: 2px solid #667eea;
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.tabs-container .pagination span {
+    color: #6c757d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tabs-container .pagination .btn {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tabs-container .pagination .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.tabs-container .pagination .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 页签空状态 */
+.tab-empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #adb5bd;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 8px;
+}
+
+.tab-empty-state .empty-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.4;
+    display: block;
+}
+
+.tab-empty-state .empty-text {
+    font-size: 16px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* 页签徽章样式 */
+.tab-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.tab-item.active .tab-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+}
+
+/* 页签图标样式 */
+.tab-icon {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.tab-item:hover .tab-icon {
+    transform: scale(1.2);
+}
+
+.tab-item.active .tab-icon {
+    transform: scale(1.1);
 }
 
 /* 分页 */
