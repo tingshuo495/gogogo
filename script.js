@@ -290,12 +290,12 @@ function updateCouponTypeDisplay(compareType) {
         case 'month':
             typeCurrent.textContent = '2026-04月份';
             typeCompare.textContent = '2026-03月份';
-            typeYear.textContent = '2026-02月份';
+            typeYear.textContent = '2025年';
             break;
         case 'quarter':
             typeCurrent.textContent = '2026-2季度';
             typeCompare.textContent = '2026-1季度';
-            typeYear.textContent = '2025-4季度';
+            typeYear.textContent = '2025年';
             break;
         case 'year':
             typeCurrent.textContent = '2026年';
@@ -359,8 +359,6 @@ const couponData = [
 
 // 当前选中的行索引
 let selectedCouponRowIndex = 0;
-// 标记是否已初始化
-let couponEffectInitialized = false;
 
 // 选择会员用券效果表格行
 function selectCouponRow(rowIndex) {
@@ -375,8 +373,8 @@ function selectCouponRow(rowIndex) {
             row.style.backgroundColor = '#e6f7ff';
             row.style.borderLeft = '3px solid #1890ff';
         } else {
-            // 恢复默认样式（奇偶行交替背景）
-            row.style.backgroundColor = index % 2 === 1 ? '#fafafa' : '';
+            // 恢复默认样式
+            row.style.backgroundColor = index === 1 ? '#fafafa' : '';
             row.style.borderLeft = 'none';
         }
     });
@@ -482,13 +480,7 @@ function initMemberCouponEffect() {
     const page = document.getElementById('member-coupon-effect');
     if (!page) return;
     
-    // 如果已经初始化过，只更新选中状态即可，避免重复绑定事件
-    if (couponEffectInitialized) {
-        selectCouponRow(selectedCouponRowIndex);
-        return;
-    }
-    
-    // 初始化表格行交互效果
+    // 初始化表格行悬停效果
     const rows = page.querySelectorAll('.coupon-data-row');
     rows.forEach((row, index) => {
         row.addEventListener('mouseenter', function() {
@@ -499,13 +491,10 @@ function initMemberCouponEffect() {
         
         row.addEventListener('mouseleave', function() {
             if (index !== selectedCouponRowIndex) {
-                this.style.backgroundColor = index % 2 === 1 ? '#fafafa' : '';
+                this.style.backgroundColor = index === 1 ? '#fafafa' : '';
             }
         });
     });
-    
-    // 标记已初始化
-    couponEffectInitialized = true;
     
     // 默认选中第一行
     selectCouponRow(0);
@@ -564,9 +553,6 @@ function initPage(pageId) {
                 break;
             case 'member-coupon-effect':
                 initMemberCouponEffect();
-                break;
-            case 'inventory-comprehensive-report':
-                initInventoryComprehensiveReport();
                 break;
             case 'home-page':
                 initHomePage();
@@ -3414,6 +3400,686 @@ function initTestPage() {
     console.log('Initializing test page');
 }
 
+// 签出验证弹框全局函数
+function openCheckoutModal() {
+    const modal = document.getElementById('checkout-modal');
+    if (modal) {
+        modal.style.display = 'flex';
+        // 清空之前的输入和错误提示
+        document.getElementById('checkout-username').value = '';
+        document.getElementById('checkout-password').value = '';
+        document.getElementById('checkout-error').style.display = 'none';
+    }
+}
+
+function closeCheckoutModal() {
+    const modal = document.getElementById('checkout-modal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+function validateCheckout() {
+    const username = document.getElementById('checkout-username').value.trim();
+    const password = document.getElementById('checkout-password').value.trim();
+    const errorEl = document.getElementById('checkout-error');
+    
+    // 验证：账号123，密码123
+    if (username === '123' && password === '123') {
+        // 验证通过，执行签出
+        const selectedRow = document.querySelector('#function-list table tbody tr.selected');
+        if (selectedRow) {
+            const now = new Date();
+            const timeStr = now.getFullYear() + '-' + 
+                           String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                           String(now.getDate()).padStart(2, '0') + ' ' + 
+                           String(now.getHours()).padStart(2, '0') + ':' + 
+                           String(now.getMinutes()).padStart(2, '0') + ':' + 
+                           String(now.getSeconds()).padStart(2, '0');
+            // 签出人显示为管理员
+            selectedRow.querySelector('.checkout-user').textContent = '管理员';
+            selectedRow.querySelector('.checkout-time').textContent = timeStr;
+            
+            // 更新按钮状态
+            const checkinBtn = document.getElementById('checkin-btn');
+            checkinBtn.disabled = false;
+            checkinBtn.classList.remove('btn-disabled');
+            
+            alert('签出成功');
+            closeCheckoutModal();
+        }
+    } else {
+        errorEl.style.display = 'block';
+    }
+}
+
+// 决策报表设计器页面初始化
+function initReportDesigner() {
+    const reportDesigner = document.getElementById('report-designer');
+    if (!reportDesigner) return;
+    
+    // 添加全局变量记录是否已选中功能列表中的某一行
+    let isFunctionListSelected = false;
+    
+    console.log('Initializing report designer');
+    
+    // 初始化字段配置按钮显示状态：只在报表设计页签显示
+    const fieldConfigWrapper = document.querySelector('.designer-right-panel-wrapper');
+    const activeMainTab = reportDesigner.querySelector('.designer-main-tabs .tab.active');
+    if (fieldConfigWrapper && activeMainTab) {
+        const activeTabId = activeMainTab.getAttribute('data-tab');
+        fieldConfigWrapper.style.display = (activeTabId === 'report-design') ? 'block' : 'none';
+    }
+    
+    // 主框架页签切换
+    const mainTabs = reportDesigner.querySelectorAll('.designer-main-tabs .tab');
+    const mainTabContents = reportDesigner.querySelectorAll('.tab-content');
+    
+    mainTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // 移除所有主页签的active状态
+            mainTabs.forEach(t => t.classList.remove('active'));
+            // 隐藏所有主内容区域
+            mainTabContents.forEach(c => c.classList.remove('active'));
+            
+            // 添加当前页签的active状态
+            tab.classList.add('active');
+            // 显示对应内容区域
+            const tabId = tab.getAttribute('data-tab');
+            const content = document.getElementById(tabId);
+            if (content) {
+                content.classList.add('active');
+            }
+            
+            // 控制字段配置按钮显示：只在报表设计页签显示
+            const fieldConfigWrapper = document.querySelector('.designer-right-panel-wrapper');
+            if (fieldConfigWrapper) {
+                fieldConfigWrapper.style.display = (tabId === 'report-design') ? 'block' : 'none';
+            }
+            
+            // 切换页签时的显示逻辑
+            const designerBody = document.getElementById('designer-body');
+            if (designerBody) {
+                if (tabId === 'function-list') {
+                    // 切换到功能列表页签时，隐藏报表设计主体区域
+                    designerBody.style.display = 'none';
+                } else if (tabId === 'report-design') {
+                    // 切换到报表设计页签时，如果已选中功能列表中的某一行，则显示报表设计主体区域
+                    if (isFunctionListSelected) {
+                        designerBody.style.display = 'flex';
+                    }
+                }
+            }
+        });
+    });
+    
+    // 报表设计子页签切换
+    const subTabs = reportDesigner.querySelectorAll('.designer-sub-tabs .sub-tab');
+    const subTabPanels = reportDesigner.querySelectorAll('.panel-content');
+    
+    subTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // 移除所有子页签的active状态
+            subTabs.forEach(t => t.classList.remove('active'));
+            // 隐藏所有子面板
+            subTabPanels.forEach(p => p.style.display = 'none');
+            
+            // 添加当前页签的active状态
+            tab.classList.add('active');
+            // 显示对应面板
+            const panelId = tab.getAttribute('data-subtab') + '-panel';
+            const panel = document.getElementById(panelId);
+            if (panel) {
+                panel.style.display = 'block';
+            }
+        });
+    });
+    
+    // 数据树展开/折叠
+    const treeNodes = reportDesigner.querySelectorAll('.tree-node');
+    treeNodes.forEach(node => {
+        const expandBtn = node.querySelector('.tree-expand');
+        const children = node.querySelector('.tree-children');
+        
+        if (expandBtn && children) {
+            expandBtn.addEventListener('click', () => {
+                expandBtn.classList.toggle('expanded');
+                children.classList.toggle('expanded');
+            });
+        }
+    });
+    
+    // 功能列表表格行选中交互
+    const functionListTable = reportDesigner.querySelector('#function-list table');
+    if (functionListTable) {
+        const tableRows = functionListTable.querySelectorAll('tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('click', () => {
+                // 移除所有行的选中状态
+                tableRows.forEach(r => r.classList.remove('selected'));
+                // 添加当前行的选中状态
+                row.classList.add('selected');
+                // 更新按钮状态
+                updateCheckoutButtons();
+                // 标记已选中功能列表中的某一行
+                isFunctionListSelected = true;
+                // 显示报表设计主体区域
+                const designerBody = document.getElementById('designer-body');
+                if (designerBody) {
+                    designerBody.style.display = 'flex';
+                }
+            });
+        });
+    }
+    
+    // 字段配置面板点击展开/收起
+    const panelTrigger = document.getElementById('panel-trigger');
+    const rightPanel = document.getElementById('designer-right-panel');
+    
+    if (panelTrigger && rightPanel) {
+        panelTrigger.addEventListener('click', () => {
+            rightPanel.classList.toggle('open');
+            panelTrigger.classList.toggle('active');
+        });
+    }
+    
+    // 修改按钮点击事件 - 修改报表设计页签内容（全局字段列修改）
+    const modifyBtn = document.getElementById('modify-btn');
+    if (modifyBtn) {
+        // 常用数据库列名选项
+        const commonColumnNames = [
+            'id', 'name', 'code', 'type', 'status', 'create_time', 'update_time',
+            'create_user', 'update_user', 'remark', 'sort', 'is_deleted',
+            'org_id', 'org_name', 'product_id', 'product_name', 'amount',
+            'price', 'quantity', 'date', 'time', 'year', 'month', 'day',
+            'begin_date', 'end_date', 'start_time', 'end_time', 'summary'
+        ];
+        
+        // 备选汇总项目下拉选项
+        const groupEnglishNames = ['SUM', 'AVG', 'COUNT', 'MAX', 'MIN', 'SUM_DISTINCT', 'COUNT_DISTINCT'];
+        const formulaTypes = ['SUM', 'AVG', 'COUNT', 'MAX', 'MIN', 'SUM(DISTINCT)', 'COUNT(DISTINCT)', 'CASE WHEN', 'IF', 'CONCAT', 'SUBSTRING', 'UPPER', 'LOWER'];
+        const displayFormats = ['', '0', '0.00', '#,##0', '#,##0.00', 'yyyy-MM-dd', 'yyyy-MM-dd HH:mm:ss', 'HH:mm:ss', '0%', '0.00%'];
+        const summaryControls = ['', 'Y', 'N', 'YES', 'NO', 'TRUE', 'FALSE'];
+        
+        // 可选数据字段(指标)下拉选项
+        const indicatorTypes = ['', 'NUMERIC', 'STRING', 'DATE', 'DATETIME', 'BOOLEAN', 'DECIMAL', 'INTEGER'];
+        const alignTypes = ['', 'LEFT', 'CENTER', 'RIGHT'];
+        const displayConditions = ['', 'AND', 'OR', 'NOT', 'IS NULL', 'IS NOT NULL', '>', '>=', '<', '<=', '=', '<>', 'LIKE', 'IN'];
+        
+        // 分析模型下拉选项
+        const summaryModes = ['', 'SUM', 'AVG', 'COUNT', 'MAX', 'MIN', 'GROUP_BY', 'DISTINCT'];
+        const queryConditionModes = ['', 'EQUALS', 'NOT_EQUALS', 'GREATER_THAN', 'LESS_THAN', 'CONTAINS', 'LIKE', 'IN', 'BETWEEN'];
+        const dataSources = ['', 'ORDER_DATA', 'SALE_DATA', 'INVENTORY_DATA', 'CUSTOMER_DATA', 'PRODUCT_DATA', 'FINANCE_DATA'];
+        
+        // 报表字段配置下拉选项
+        const defaultOperators = ['', '=', '>', '>=', '<', '<=', '<>', 'LIKE', 'IN', 'NOT IN', 'BETWEEN'];
+        const reportRestrictions = ['', 'NONE', 'READ_ONLY', 'HIDDEN', 'REQUIRED'];
+        
+        // 创建下拉框HTML
+        function createSelectHtml(options, currentValue) {
+            let selectHtml = `<select class="edit-select">`;
+            selectHtml += `<option value="">请选择</option>`;
+            options.forEach(opt => {
+                const selected = currentValue === opt ? 'selected' : '';
+                selectHtml += `<option value="${opt}" ${selected}>${opt}</option>`;
+            });
+            if (!options.includes(currentValue) && currentValue.trim() !== '') {
+                selectHtml += `<option value="${currentValue}" selected>${currentValue}</option>`;
+            }
+            selectHtml += `</select>`;
+            return selectHtml;
+        }
+        
+        modifyBtn.addEventListener('click', () => {
+            const reportDesignTab = document.querySelector('.designer-main-tabs .tab[data-tab="report-design"]');
+            const isReportDesignActive = reportDesignTab && reportDesignTab.classList.contains('active');
+            
+            // 获取报表设计内所有子页签的表格（包括未激活的）
+            const allTables = document.querySelectorAll('#report-design .panel-content table');
+            // 获取报表字段配置页面的表格
+            const fieldConfigTables = document.querySelectorAll('#designer-right-panel table');
+            
+            if (modifyBtn.textContent === '✎') {
+                // 进入编辑模式
+                modifyBtn.textContent = '✓';
+                modifyBtn.title = '保存';
+                
+                // 功能列表页签不进行修改（字段被保护）
+                
+                // 修改报表设计子页签表格
+                allTables.forEach((table, tableIndex) => {
+                    const rows = table.querySelectorAll('tbody tr');
+                    rows.forEach(row => {
+                        const cells = row.querySelectorAll('td');
+                        cells.forEach((cell, cellIndex) => {
+                            // 跳过复选框和按钮
+                            if (!cell.querySelector('input[type="checkbox"]') && 
+                                !cell.querySelector('button')) {
+                                const text = cell.textContent;
+                                
+                                // 备选数据源页签（第一个表格）的第2列（列名）使用下拉框
+                                if (tableIndex === 0 && cellIndex === 1) {
+                                    cell.innerHTML = createSelectHtml(commonColumnNames, text);
+                                }
+                                // 备选汇总项目页签（第二个表格）
+                                else if (tableIndex === 1) {
+                                    // 组英文名（第0列）
+                                    if (cellIndex === 0) {
+                                        cell.innerHTML = createSelectHtml(groupEnglishNames, text);
+                                    }
+                                    // 公式(或关联字段)（第2列）
+                                    else if (cellIndex === 2) {
+                                        cell.innerHTML = createSelectHtml(formulaTypes, text);
+                                    }
+                                    // 显示格式（第5列）
+                                    else if (cellIndex === 5) {
+                                        cell.innerHTML = createSelectHtml(displayFormats, text);
+                                    }
+                                    // 汇总管制（第8列）
+                                    else if (cellIndex === 8) {
+                                        cell.innerHTML = createSelectHtml(summaryControls, text);
+                                    }
+                                    else {
+                                        cell.innerHTML = `<input type="text" class="edit-input" value="${text}">`;
+                                    }
+                                }
+                                // 可选数据字段(指标)页签（第三个表格）
+                                else if (tableIndex === 2) {
+                                    // 指标类型（第1列）
+                                    if (cellIndex === 1) {
+                                        cell.innerHTML = createSelectHtml(indicatorTypes, text);
+                                    }
+                                    // 显示格式（第5列）
+                                    else if (cellIndex === 5) {
+                                        cell.innerHTML = createSelectHtml(displayFormats, text);
+                                    }
+                                    // 对齐方式（第6列）
+                                    else if (cellIndex === 6) {
+                                        cell.innerHTML = createSelectHtml(alignTypes, text);
+                                    }
+                                    // 显示条件（第10列）
+                                    else if (cellIndex === 10) {
+                                        cell.innerHTML = createSelectHtml(displayConditions, text);
+                                    }
+                                    else {
+                                        cell.innerHTML = `<input type="text" class="edit-input" value="${text}">`;
+                                    }
+                                }
+                                // 分析模型页签（第四个表格）
+                                else if (tableIndex === 3) {
+                                    // 汇总方式模型（第1列）
+                                    if (cellIndex === 1) {
+                                        cell.innerHTML = createSelectHtml(summaryModes, text);
+                                    }
+                                    // 查询条件模型（第2列）
+                                    else if (cellIndex === 2) {
+                                        cell.innerHTML = createSelectHtml(queryConditionModes, text);
+                                    }
+                                    // 引用数据源（第3列）
+                                    else if (cellIndex === 3) {
+                                        cell.innerHTML = createSelectHtml(dataSources, text);
+                                    }
+                                    else {
+                                        cell.innerHTML = `<input type="text" class="edit-input" value="${text}">`;
+                                    }
+                                }
+                                else {
+                                    cell.innerHTML = `<input type="text" class="edit-input" value="${text}">`;
+                                }
+                            }
+                        });
+                    });
+                });
+                
+                // 修改报表字段配置页面表格
+                fieldConfigTables.forEach(table => {
+                    const rows = table.querySelectorAll('tbody tr');
+                    rows.forEach(row => {
+                        const cells = row.querySelectorAll('td');
+                        cells.forEach((cell, cellIndex) => {
+                            // 启用所有复选框
+                            const checkbox = cell.querySelector('input[type="checkbox"]');
+                            if (checkbox) {
+                                checkbox.disabled = false;
+                            }
+                            
+                            // 跳过最终修改人（第17列）和最终修改时间（第18列）
+                            if (!cell.querySelector('input[type="checkbox"]') && 
+                                !cell.querySelector('button') &&
+                                cellIndex !== 17 && cellIndex !== 18) {
+                                const text = cell.textContent;
+                                // 数据类型列（第10列）使用下拉框
+                                if (cellIndex === 10) {
+                                    cell.innerHTML = createSelectHtml(indicatorTypes, text);
+                                }
+                                // 默认操作符列（第14列）使用下拉框
+                                else if (cellIndex === 14) {
+                                    cell.innerHTML = createSelectHtml(defaultOperators, text);
+                                }
+                                // 决策报表使用限制列（第16列）使用下拉框
+                                else if (cellIndex === 16) {
+                                    cell.innerHTML = createSelectHtml(reportRestrictions, text);
+                                }
+                                else {
+                                    cell.innerHTML = `<input type="text" class="edit-input" value="${text}">`;
+                                }
+                            }
+                        });
+                    });
+                });
+                
+                // 自动切换到备选数据源页签（仅在报表设计页签时）
+                if (isReportDesignActive) {
+                    const dataSourceTab = document.querySelector('.designer-sub-tabs .sub-tab[data-subtab="data-source"]');
+                    if (dataSourceTab) {
+                        dataSourceTab.click();
+                    }
+                }
+                
+                // 显示增删明细按钮
+                const addRowBtn = document.getElementById('add-row-btn');
+                const deleteRowBtn = document.getElementById('delete-row-btn');
+                if (addRowBtn) addRowBtn.style.display = '';
+                if (deleteRowBtn) deleteRowBtn.style.display = '';
+                
+                // 显示字段配置页面的增删明细按钮
+                const configAddRowBtn = document.getElementById('config-add-row-btn');
+                const configDeleteRowBtn = document.getElementById('config-delete-row-btn');
+                if (configAddRowBtn) configAddRowBtn.style.display = '';
+                if (configDeleteRowBtn) configDeleteRowBtn.style.display = '';
+            } else {
+                // 隐藏增删明细按钮
+                const addRowBtn = document.getElementById('add-row-btn');
+                const deleteRowBtn = document.getElementById('delete-row-btn');
+                if (addRowBtn) addRowBtn.style.display = 'none';
+                if (deleteRowBtn) deleteRowBtn.style.display = 'none';
+                
+                // 隐藏字段配置页面的增删明细按钮
+                const configAddRowBtn = document.getElementById('config-add-row-btn');
+                const configDeleteRowBtn = document.getElementById('config-delete-row-btn');
+                if (configAddRowBtn) configAddRowBtn.style.display = 'none';
+                if (configDeleteRowBtn) configDeleteRowBtn.style.display = 'none';
+                
+                // 保存修改
+                modifyBtn.textContent = '✎';
+                modifyBtn.title = '修改';
+                
+                // 保存报表设计子页签表格
+                allTables.forEach(table => {
+                    const inputs = table.querySelectorAll('.edit-input');
+                    inputs.forEach(input => {
+                        const td = input.parentElement;
+                        td.textContent = input.value;
+                    });
+                    
+                    const selects = table.querySelectorAll('.edit-select');
+                    selects.forEach(select => {
+                        const td = select.parentElement;
+                        td.textContent = select.value;
+                    });
+                });
+                
+                // 保存报表字段配置页面表格
+                fieldConfigTables.forEach(table => {
+                    const inputs = table.querySelectorAll('.edit-input');
+                    inputs.forEach(input => {
+                        const td = input.parentElement;
+                        td.textContent = input.value;
+                    });
+                    
+                    const selects = table.querySelectorAll('.edit-select');
+                    selects.forEach(select => {
+                        const td = select.parentElement;
+                        td.textContent = select.value;
+                    });
+                    
+                    // 禁用所有复选框
+                    const checkboxes = table.querySelectorAll('input[type="checkbox"]');
+                    checkboxes.forEach(checkbox => {
+                        checkbox.disabled = true;
+                    });
+                    
+                    // 自动更新最终修改人和最终修改时间
+                    const rows = table.querySelectorAll('tbody tr');
+                    const now = new Date();
+                    const timeStr = now.toLocaleString('zh-CN');
+                    rows.forEach(row => {
+                        const cells = row.querySelectorAll('td');
+                        // 更新最终修改人（第17列）
+                        if (cells[17]) {
+                            cells[17].textContent = '管理员';
+                        }
+                        // 更新最终修改时间（第18列）
+                        if (cells[18]) {
+                            cells[18].textContent = timeStr;
+                        }
+                    });
+                });
+                
+                alert('修改已保存');
+            }
+        });
+    }
+    
+    // 增明细按钮点击事件
+    const addRowBtn = document.getElementById('add-row-btn');
+    if (addRowBtn) {
+        addRowBtn.addEventListener('click', () => {
+            // 获取当前显示的表格（激活的panel-content）
+            const activePanel = document.querySelector('#report-design .panel-content:not([style*="display: none"])');
+            if (activePanel) {
+                const table = activePanel.querySelector('table');
+                if (table) {
+                    const tbody = table.querySelector('tbody');
+                    const headerCells = table.querySelectorAll('thead th');
+                    const newRow = document.createElement('tr');
+                    
+                    // 获取表格列数
+                    const colCount = headerCells.length;
+                    
+                    // 根据列数创建空白单元格
+                    for (let i = 0; i < colCount; i++) {
+                        const td = document.createElement('td');
+                        td.innerHTML = '<input type="text" class="edit-input" value="">';
+                        newRow.appendChild(td);
+                    }
+                    
+                    tbody.appendChild(newRow);
+                }
+            }
+        });
+    }
+    
+    // 删明细按钮点击事件
+    const deleteRowBtn = document.getElementById('delete-row-btn');
+    if (deleteRowBtn) {
+        deleteRowBtn.addEventListener('click', () => {
+            // 获取当前显示的表格（激活的panel-content）
+            const activePanel = document.querySelector('#report-design .panel-content:not([style*="display: none"])');
+            if (activePanel) {
+                const table = activePanel.querySelector('table');
+                if (table) {
+                    const tbody = table.querySelector('tbody');
+                    const rows = tbody.querySelectorAll('tr');
+                    
+                    // 删除最后一行（如果有多行）
+                    if (rows.length > 1) {
+                        rows[rows.length - 1].remove();
+                    } else {
+                        alert('至少保留一行数据');
+                    }
+                }
+            }
+        });
+    }
+    
+    // 字段配置页面增明细按钮点击事件
+    const configAddRowBtn = document.getElementById('config-add-row-btn');
+    if (configAddRowBtn) {
+        configAddRowBtn.addEventListener('click', () => {
+            const configTable = document.querySelector('#designer-right-panel .config-table-container table');
+            if (configTable) {
+                const tbody = configTable.querySelector('tbody');
+                const headerCells = configTable.querySelectorAll('thead th');
+                const newRow = document.createElement('tr');
+                
+                const colCount = headerCells.length;
+                
+                for (let i = 0; i < colCount; i++) {
+                    const td = document.createElement('td');
+                    const headerText = headerCells[i].textContent.trim();
+                    
+                    if (headerText === '序号') {
+                        td.innerHTML = '<input type="text" class="edit-input" value="">';
+                    } else if (headerText === '启用' || headerText === '是否强制' || headerText === '是否下拉' || 
+                               headerText === '是否自定义下拉脚本' || headerText === '默认显示' || headerText === '是否Having') {
+                        td.innerHTML = '<input type="checkbox" class="edit-checkbox">';
+                    } else if (headerText === '数据类型' || headerText === '默认操作符' || headerText === '决策报表使用限制') {
+                        td.innerHTML = createSelectHtml(headerText);
+                    } else if (headerText === '最终修改人' || headerText === '最终修改时间') {
+                        td.innerHTML = '<input type="text" class="edit-input" value="" readonly>';
+                    } else {
+                        td.innerHTML = '<input type="text" class="edit-input" value="">';
+                    }
+                    newRow.appendChild(td);
+                }
+                
+                tbody.appendChild(newRow);
+            }
+        });
+    }
+    
+    // 字段配置页面删明细按钮点击事件
+    const configDeleteRowBtn = document.getElementById('config-delete-row-btn');
+    if (configDeleteRowBtn) {
+        configDeleteRowBtn.addEventListener('click', () => {
+            const configTable = document.querySelector('#designer-right-panel .config-table-container table');
+            if (configTable) {
+                const tbody = configTable.querySelector('tbody');
+                const rows = tbody.querySelectorAll('tr');
+                
+                if (rows.length > 1) {
+                    rows[rows.length - 1].remove();
+                } else {
+                    alert('至少保留一行数据');
+                }
+            }
+        });
+    }
+    
+    // 签出按钮点击事件
+    const checkoutBtn = document.getElementById('checkout-btn');
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+            const selectedRow = document.querySelector('#function-list table tbody tr.selected');
+            if (selectedRow) {
+                const checkoutUser = selectedRow.querySelector('.checkout-user');
+                if (!checkoutUser || checkoutUser.textContent.trim() === '') {
+                    // 未签出状态，显示验证弹框
+                    openCheckoutModal();
+                } else {
+                    alert('该报表已被签出');
+                }
+            } else {
+                alert('请先选择一条报表记录');
+            }
+        });
+    }
+    
+    // 签入按钮点击事件
+    const checkinBtn = document.getElementById('checkin-btn');
+    if (checkinBtn) {
+        checkinBtn.addEventListener('click', () => {
+            const selectedRow = document.querySelector('#function-list table tbody tr.selected');
+            if (selectedRow) {
+                const checkoutUser = selectedRow.querySelector('.checkout-user');
+                if (checkoutUser && checkoutUser.textContent.trim() !== '') {
+                    // 执行签入
+                    selectedRow.querySelector('.checkout-user').textContent = '';
+                    selectedRow.querySelector('.checkout-time').textContent = '';
+                    updateCheckoutButtons();
+                    alert('签入成功');
+                }
+            }
+        });
+    }
+    
+    // 取消签出按钮点击事件
+    const cancelCheckoutBtn = document.getElementById('cancel-checkout-btn');
+    if (cancelCheckoutBtn) {
+        cancelCheckoutBtn.addEventListener('click', () => {
+            const selectedRow = document.querySelector('#function-list table tbody tr.selected');
+            if (selectedRow) {
+                const checkoutUser = selectedRow.querySelector('.checkout-user');
+                if (checkoutUser && checkoutUser.textContent.trim() !== '') {
+                    // 取消签出
+                    selectedRow.querySelector('.checkout-user').textContent = '';
+                    selectedRow.querySelector('.checkout-time').textContent = '';
+                    updateCheckoutButtons();
+                    alert('取消签出成功');
+                }
+            }
+        });
+    }
+    
+    // 更新按钮状态
+    function updateCheckoutButtons() {
+        const selectedRow = document.querySelector('#function-list table tbody tr.selected');
+        const checkinBtn = document.getElementById('checkin-btn');
+        
+        if (selectedRow) {
+            const checkoutUser = selectedRow.querySelector('.checkout-user');
+            if (checkoutUser && checkoutUser.textContent.trim() !== '') {
+                // 已签出状态
+                checkinBtn.disabled = false;
+                checkinBtn.classList.remove('btn-disabled');
+            } else {
+                // 未签出状态
+                checkinBtn.disabled = true;
+                checkinBtn.classList.add('btn-disabled');
+            }
+        } else {
+            checkinBtn.disabled = true;
+            checkinBtn.classList.add('btn-disabled');
+        }
+    }
+    
+    // 添加字段按钮点击事件
+    const addFieldBtns = reportDesigner.querySelectorAll('.add-field');
+    addFieldBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const fieldName = btn.parentElement.querySelector('span:last-of-type:not(.add-field)')?.textContent;
+            if (fieldName) {
+                // 简单实现：弹出提示
+                alert(`已添加字段: ${fieldName}`);
+            }
+        });
+    });
+    
+    // 模型应用按钮点击事件
+    const modelApplyBtns = reportDesigner.querySelectorAll('.model-item .btn');
+    modelApplyBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const modelName = btn.parentElement.querySelector('.model-info h5')?.textContent;
+            if (modelName) {
+                alert(`已应用分析模型: ${modelName}`);
+            }
+        });
+    });
+    
+    // 功能卡片点击事件
+    const functionCards = reportDesigner.querySelectorAll('.function-card');
+    functionCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const cardTitle = card.querySelector('h3')?.textContent;
+            if (cardTitle) {
+                alert(`已选择模板: ${cardTitle}`);
+            }
+        });
+    });
+}
+
 // 更新子菜单内容
 function updateSubMenu(menuText) {
     const subMenuHeader = document.querySelector('.sub-menu-header h3');
@@ -3434,7 +4100,7 @@ function updateSubMenu(menuText) {
             break;
         case '报表中心':
             subMenuTitle = '报表中心';
-            subMenuItems = ['零售报表', '销售报表', '会员报表', '商品报表', '库存报表'];
+            subMenuItems = ['零售报表', '销售报表', '会员报表', '商品报表', '平台服务'];
             break;
         case '营销':
             subMenuTitle = '营销中心';
@@ -3633,17 +4299,16 @@ function updateSubMenu(menuText) {
             li.appendChild(subSubMenu);
         } else if (menuText === '报表中心' && index === 4) {
             li.className += ' has-submenu';
-            // 为库存报表添加三级菜单
+            // 为平台服务添加三级菜单
             const subSubMenu = document.createElement('ul');
             subSubMenu.className = 'sub-submenu';
             
-            // 商品零售采购库存综合报表
+            // 决策报表设计器
             const subSubLi1 = document.createElement('li');
             subSubLi1.className = 'sub-submenu-item';
             const subSubA1 = document.createElement('a');
             subSubA1.href = '#';
-            subSubA1.textContent = '商品零售采购库存综合报表';
-            subSubA1.setAttribute('data-page', 'inventory-comprehensive-report');
+            subSubA1.textContent = '决策报表设计器';
             subSubLi1.appendChild(subSubA1);
             subSubMenu.appendChild(subSubLi1);
             
@@ -3729,8 +4394,6 @@ function handleSubMenuClick(e) {
             switchPage('store-receipt-report');
         } else if (menuText === '零售明细') {
             switchPage('retail-detail');
-        } else if (menuText === '商品零售采购库存综合报表') {
-            switchPage('inventory-comprehensive-report');
         } else if (menuText === '会员销售明细') {
             switchPage('member-sales-detail');
         } else if (menuText === '门店销售任务情况报表') {
@@ -3749,6 +4412,9 @@ function handleSubMenuClick(e) {
         } else if (menuText === '商品销售排名表') {
             switchPage('product-sales-ranking');
             initProductSalesRanking();
+        } else if (menuText === '决策报表设计器') {
+            switchPage('report-designer');
+            initReportDesigner();
         } else {
             // 子菜单未增加主页内容显示的功能，则显示空白测试页面
             switchPage('test-page');
@@ -3761,7 +4427,7 @@ function handleSubMenuClick(e) {
         
         // 处理页面切换
         const menuText = target.textContent.trim();
-        if (menuText === '零售报表' || menuText === '销售报表' || menuText === '会员报表' || menuText === '商品报表') {
+        if (menuText === '零售报表' || menuText === '销售报表' || menuText === '会员报表' || menuText === '商品报表' || menuText === '平台服务') {
             // 展开/折叠三级菜单
             const subSubMenu = menuItem.querySelector('.sub-submenu');
             if (subSubMenu) {
@@ -5401,17 +6067,6 @@ function filterTableData(container) {
     
     // 为钻取分析按钮添加点击事件
     initDrillDownButtons();
-    
-    // 更新分页控件显示的记录总数
-    const pagination = container ? container.querySelector('.pagination') : document.querySelector('.pagination');
-    if (pagination) {
-        const recordCountSpan = pagination.querySelector('span:first-child');
-        if (recordCountSpan) {
-            // 统计当前可见的行数（排除空白行和汇总行）
-            const visibleRows = container ? container.querySelectorAll('table tbody tr:not([style*="display: none"]):not(.empty-row)') : document.querySelectorAll('table tbody tr:not([style*="display: none"]):not(.empty-row)');
-            recordCountSpan.textContent = `共 ${visibleRows.length} 条`;
-        }
-    }
 }
 
 // 获取多选下拉组件的选中值
@@ -7257,184 +7912,6 @@ function initUserFunctions() {
                 // 重定向到登录页面
                 window.location.href = 'login.html';
             }
-        });
-    }
-}
-
-// 初始化商品零售采购库存综合报表页面
-function initInventoryComprehensiveReport() {
-    const page = document.getElementById('inventory-comprehensive-report');
-    if (!page) return;
-    
-    // 页签切换功能
-    const tabItems = page.querySelectorAll('.tab-item');
-    const tabPanes = page.querySelectorAll('.tab-pane');
-    
-    tabItems.forEach(tab => {
-        tab.addEventListener('click', function() {
-            // 移除所有页签的active状态
-            tabItems.forEach(item => item.classList.remove('active'));
-            tabPanes.forEach(pane => pane.classList.remove('active'));
-            
-            // 添加当前页签的active状态
-            this.classList.add('active');
-            
-            // 显示对应的内容区域
-            const tabId = this.getAttribute('data-tab');
-            const targetPane = page.querySelector('#' + tabId);
-            if (targetPane) {
-                targetPane.classList.add('active');
-            }
-        });
-    });
-    
-    // 初始化multi-select下拉控件
-    const multiSelects = page.querySelectorAll('.multi-select');
-    multiSelects.forEach(select => {
-        const input = select.querySelector('.multi-select-input');
-        const dropdown = select.querySelector('.multi-select-dropdown');
-        const placeholder = input.querySelector('.placeholder');
-        const clearBtn = input.querySelector('.clear-btn');
-        const options = select.querySelectorAll('.select-option');
-        let selectedOptions = [];
-        
-        // 点击输入框显示/隐藏下拉菜单
-        input.addEventListener('click', (e) => {
-            e.stopPropagation();
-            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-        });
-        
-        // 点击选项
-        options.forEach(option => {
-            option.addEventListener('click', () => {
-                if (option.classList.contains('select-all')) {
-                    // 全选/取消全选
-                    const isSelected = option.classList.contains('selected');
-                    options.forEach(opt => {
-                        if (opt !== option) {
-                            opt.classList.toggle('selected', !isSelected);
-                        }
-                    });
-                    option.classList.toggle('selected', !isSelected);
-                } else {
-                    // 单个选项选择
-                    option.classList.toggle('selected');
-                    
-                    // 检查是否全选
-                    const allSelected = Array.from(options).every(opt => opt.classList.contains('selected') || opt.classList.contains('select-all'));
-                    const noneSelected = Array.from(options).filter(opt => !opt.classList.contains('select-all')).every(opt => !opt.classList.contains('selected'));
-                    const selectAllOption = select.querySelector('.select-all');
-                    if (selectAllOption) {
-                        if (allSelected) {
-                            selectAllOption.classList.add('selected');
-                        } else if (noneSelected) {
-                            selectAllOption.classList.remove('selected');
-                        } else {
-                            selectAllOption.classList.remove('selected');
-                        }
-                    }
-                }
-                
-                // 更新显示
-                updateMultiSelectInput();
-            });
-        });
-        
-        // 更新输入框显示
-        function updateMultiSelectInput() {
-            selectedOptions = Array.from(options).filter(opt => opt.classList.contains('selected') && !opt.classList.contains('select-all'));
-            if (selectedOptions.length > 0) {
-                if (selectedOptions.length <= 3) {
-                    placeholder.textContent = selectedOptions.map(opt => opt.querySelector('.option-name').textContent).join('; ');
-                } else {
-                    placeholder.textContent = `已选择 ${selectedOptions.length} 项`;
-                }
-                clearBtn.style.display = 'block';
-            } else {
-                placeholder.textContent = '请选择';
-                clearBtn.style.display = 'none';
-            }
-        }
-        
-        // 清除按钮
-        clearBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            options.forEach(opt => opt.classList.remove('selected'));
-            updateMultiSelectInput();
-        });
-        
-        // 点击外部关闭下拉菜单
-        document.addEventListener('click', () => {
-            dropdown.style.display = 'none';
-        });
-    });
-    
-    // 查询按钮点击事件
-    const queryBtn = page.querySelector('#query-btn');
-    if (queryBtn) {
-        queryBtn.addEventListener('click', function() {
-            // 获取表单值
-            const productCode = page.querySelector('#product-code').value.trim();
-            
-            // 获取业务机构 multi-select 的值
-            const businessOrgSelect = page.querySelector('#business-org-select');
-            let businessOrgValues = [];
-            if (businessOrgSelect) {
-                const selectedOptions = businessOrgSelect.querySelectorAll('.select-option.selected:not(.select-all)');
-                selectedOptions.forEach(option => {
-                    businessOrgValues.push(option.dataset.value);
-                });
-            }
-            
-            const startDate = page.querySelector('#start-date').value.trim();
-            const endDate = page.querySelector('#end-date').value.trim();
-            
-            // 验证必填字段
-            const errors = [];
-            if (!productCode) {
-                errors.push('商品编码');
-            }
-            if (businessOrgValues.length === 0) {
-                errors.push('业务机构');
-            }
-            if (!startDate) {
-                errors.push('开始时间');
-            }
-            if (!endDate) {
-                errors.push('结束时间');
-            }
-            
-            // 如果有错误，显示弹窗拦截
-            if (errors.length > 0) {
-                alert('请填写以下必填字段：\n' + errors.join('\n'));
-                return;
-            }
-            
-            // 如果验证通过，执行查询
-            alert('查询条件验证通过，正在查询...\n业务机构: ' + businessOrgValues.join(', '));
-            // 这里可以添加实际的查询逻辑
-        });
-    }
-    
-    // 重置按钮点击事件
-    const resetBtn = page.querySelector('#reset-btn');
-    if (resetBtn) {
-        resetBtn.addEventListener('click', function() {
-            page.querySelector('#product-code').value = '';
-            page.querySelector('#start-date').value = '';
-            page.querySelector('#end-date').value = '';
-            page.querySelector('#batch-no').value = '';
-            
-            // 重置所有 multi-select
-            const multiSelects = page.querySelectorAll('.multi-select');
-            multiSelects.forEach(select => {
-                const options = select.querySelectorAll('.select-option');
-                options.forEach(opt => opt.classList.remove('selected'));
-                const placeholder = select.querySelector('.placeholder');
-                const clearBtn = select.querySelector('.clear-btn');
-                placeholder.textContent = '请选择';
-                clearBtn.style.display = 'none';
-            });
         });
     }
 }
